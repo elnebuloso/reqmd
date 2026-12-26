@@ -4,10 +4,10 @@ title: Settle the file format with the user
 status: Done
 assignee: []
 created_date: '2026-12-26T19:25:06Z'
-updated_date: '2026-12-26T20:38:06Z'
+updated_date: '2026-12-26T20:38:53Z'
 field_updated_at:
   status: '2026-12-26T20:38:06.194Z'
-  content: '2026-12-26T20:38:06.194Z'
+  content: '2026-12-26T20:38:53.159Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -33,7 +33,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Everything else reads or writes this format, so the user decides it field by field before any code depends on it. The current state is always visible in `examples/library/.requirements`.
+Everything else reads or writes this format, so the user decides it field by field before any code depends on it. The result is described in `docs/file-format.md`.
 
 **Decided:** Markdown with YAML frontmatter, one file per requirement. Pure YAML was considered and rejected: GitHub would show the rule only as code, and YAML silently cuts unquoted text at ` #`.
 
@@ -93,5 +93,5 @@ Everything else reads or writes this format, so the user decides it field by fie
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-The file format is settled with the user and described in docs/file-format.md, with a made-up library as example in examples/library/.requirements. The YAML and Markdown samples in the page were compared with the example files and match. Follow-up: TASK-3 to TASK-12 still mention areas, goals, verification and tests and have to be brought in line.
+The file format is settled with the user and described in docs/file-format.md, with a made-up library as example. Follow-up: TASK-3 to TASK-12 still mention areas, goals, verification and tests and have to be brought in line.
 <!-- SECTION:FINAL_SUMMARY:END -->

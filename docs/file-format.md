@@ -1,7 +1,7 @@
 # File format
 
 `reqmd` keeps the requirements of a project as Markdown files, one per requirement. This page describes version `v1` of
-the format. A small, made-up example is in [examples/library/.requirements](../examples/library/.requirements).
+the format, with a made-up library as example.
 
 ```
 .requirements/

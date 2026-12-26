@@ -1,9 +1,0 @@
-schema: v1
-kinds:
-  fr: What the system does
-  nfr: How well the system does it
-domains:
-  loan: Borrowing, extending and returning books
-  user: Readers and their accounts
-tags:
-  fair-access: Every reader gets a fair chance to borrow a book
