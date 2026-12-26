@@ -4,9 +4,9 @@ title: '`init` and `agent-instructions` make a project ready for agents'
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:24Z'
-updated_date: '2026-12-26T20:59:14Z'
+updated_date: '2026-12-26T21:16:26Z'
 field_updated_at:
-  content: '2026-12-26T20:59:14.011Z'
+  content: '2026-12-26T21:16:26.725Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -34,4 +34,5 @@ The guide for agents ships with the tool and so always fits the installed versio
 - [ ] #4 The instructions tell the agent to propose fitting domains and to let the user confirm them before the first rule is written
 - [ ] #5 The instructions say that a change of meaning needs `replace`, and that all successors of a split rule are written before the first one is built
 - [ ] #6 A fresh agent with only these instructions writes a requirement correctly
+- [ ] #7 The instructions say never to delete or rename the file of a rule, but to change its state, as `check` cannot notice either and a deleted number could be given twice
 <!-- AC:END -->
