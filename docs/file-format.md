@@ -122,6 +122,7 @@ replaces: [FR-LOAN-05]
 - An old rule that is still `planned` becomes `replaced` at once.
 - One rule can replace several, and several rules can replace one. When splitting a rule, write all successors before the
   first one is built. The old rule becomes `replaced` when all of them are built.
+- Every `replaced` rule is named in `replaces` by at least one other rule.
 - Rules that refer to the old one have to be adapted: point them to the new rule or remove the link.
 
 A typo is not a change of meaning and is simply corrected in the file.
