@@ -1,13 +1,13 @@
 ---
 id: TASK-15
 title: Release `reqmd` automatically and install it with a script
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-26T23:12:21Z'
-updated_date: '2026-12-26T23:23:09Z'
+updated_date: '2026-12-26T23:24:31Z'
 field_updated_at:
-  status: '2026-12-26T23:18:42.694Z'
-  content: '2026-12-26T23:23:09.382Z'
+  status: '2026-12-26T23:24:31.784Z'
+  content: '2026-12-26T23:24:31.784Z'
 labels: []
 dependencies: []
 priority: high
@@ -23,6 +23,10 @@ workflow_history:
     checked: {ac: [4, 5]}
   - at: '2026-12-26T23:23:09Z'
     checked: {ac: [3, 6, 7]}
+  - at: '2026-12-26T23:24:31Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2]}
 ---
 
 ## Description
@@ -53,8 +57,8 @@ Versions before the first automatic release have no binary and cannot be install
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A push to `main` with a `feat` or `fix` creates a GitHub release after lint and tests passed, any other push creates none
-- [ ] #2 A breaking change raises the minor version, never to 1.0.0
+- [x] #1 A push to `main` with a `feat` or `fix` creates a GitHub release after lint and tests passed, any other push creates none
+- [x] #2 A breaking change raises the minor version, never to 1.0.0
 - [x] #3 The release holds the static Linux x86_64 binary, its checksum and `install.sh`, and nothing is published if `reqmd --version` does not report the new version
 - [x] #4 `install.sh` runs with a plain `sh` and installs `latest` or a given version
 - [x] #5 A wrong checksum, an unknown version or another system ends with a clear error and leaves an installed `reqmd` untouched, covered by tests in `make test`
@@ -67,3 +71,14 @@ Versions before the first automatic release have no binary and cannot be install
 <!-- SECTION:NOTES:BEGIN -->
 Version 0.3.0 is the first automatic release. `latest` and `v0.3.0` were installed from GitHub without a login, `v0.2.0` ended with a clear error. A push with only `docs` still has to show that it releases nothing.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+CI publishes a version after lint and tests, and `scripts/install.sh` installs it from the GitHub release. `make install` is gone.
+
+- Proven on GitHub: the `feat` push released 0.3.0 with three files, the `docs` push after it released nothing.
+- Breaking changes: the real commit analyzer with `.releaserc.json` answers `minor` for `feat!` and for `BREAKING CHANGE`. No such release exists yet.
+- The machine of the user runs 0.3.0 from `~/.local/bin`, the old binary is uninstalled.
+- After a failed checksum the unfinished download stays as `.reqmd.new` in the install folder, not executable, and the next run overwrites it.
+<!-- SECTION:FINAL_SUMMARY:END -->
