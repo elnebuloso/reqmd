@@ -17,8 +17,14 @@ use project::Project;
 use related::Related;
 use requirement::{Id, Prefix, Requirement, State, read_draft};
 
+// The release build passes the version in, so no release has to change Cargo.toml.
+const VERSION: &str = match option_env!("REQMD_VERSION") {
+    Some(version) => version,
+    None => env!("CARGO_PKG_VERSION"),
+};
+
 #[derive(Parser)]
-#[command(version, about, arg_required_else_help = true)]
+#[command(version = VERSION, about, arg_required_else_help = true)]
 struct Cli {
     #[command(subcommand)]
     command: Command,

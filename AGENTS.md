@@ -6,8 +6,10 @@ tools were rejected: `backlog decision list`. The file format: `docs/file-format
 
 - **Commit and push to `origin` without asking.** This replaces the rule never to push on your own. Never force-push,
   amend pushed commits or hard-reset.
-- **Install only what passed:** `reqmd` is used by other projects on this machine, so a version is installed there only
-  after all tests are green.
+- **A pushed `feat` or `fix` is a release:** CI publishes it right after lint and tests, and everyone who installs `latest`
+  gets it. The version comes from the commits, `Cargo.toml` stays at `0.0.0-dev`. A breaking change raises the minor version.
+- **Install only what passed:** `reqmd` is used by other projects on this machine, so it is installed there only from a
+  release, with the script described in `README.md`.
 - **`reqmd` knows no project that uses it.** No name, requirement or special case of one goes into code, tests, docs,
   tasks or commits; examples are made up.
 - **A changed command changes its descriptions too.** Whoever adds or changes a command adapts `src/agent-instructions.md` and

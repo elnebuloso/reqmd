@@ -19,11 +19,22 @@ This is an early version, and the file format and commands may still change.
 
 ## Install
 
-You need Rust, installed with [rustup](https://rustup.rs). `make install` runs all tests first.
+There is a ready-made program for Linux on x86_64. This installs the latest version to `~/.local/bin`:
 
 ```sh
-git clone https://github.com/elnebuloso/reqmd.git
-cd reqmd && make install
+curl -fsSL https://github.com/elnebuloso/reqmd/releases/latest/download/install.sh | sh
+```
+
+Run it again to update. To get a certain version, name it. Versions before 0.3.0 cannot be installed this way:
+
+```sh
+curl -fsSL https://github.com/elnebuloso/reqmd/releases/latest/download/install.sh | sh -s -- v0.3.0
+```
+
+Set `REQMD_INSTALL_DIR` for another folder, for example for all users of a machine:
+
+```sh
+curl -fsSL https://github.com/elnebuloso/reqmd/releases/latest/download/install.sh | sudo REQMD_INSTALL_DIR=/usr/local/bin sh
 ```
 
 ## First steps

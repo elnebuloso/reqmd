@@ -1,9 +1,13 @@
 ---
 id: TASK-15
 title: Release `reqmd` automatically and install it with a script
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T23:12:21Z'
+updated_date: '2026-12-26T23:20:55Z'
+field_updated_at:
+  status: '2026-12-26T23:18:42.694Z'
+  content: '2026-12-26T23:20:55.223Z'
 labels: []
 dependencies: []
 priority: high
@@ -12,6 +16,11 @@ ordinal: 15000
 workflow_history:
   - at: '2026-12-26T23:12:23Z'
     status: To Do
+  - at: '2026-12-26T23:18:42Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-26T23:20:55Z'
+    checked: {ac: [4, 5]}
 ---
 
 ## Description
@@ -45,8 +54,8 @@ Versions before the first automatic release have no binary and cannot be install
 - [ ] #1 A push to `main` with a `feat` or `fix` creates a GitHub release after lint and tests passed, any other push creates none
 - [ ] #2 A breaking change raises the minor version, never to 1.0.0
 - [ ] #3 The release holds the static Linux x86_64 binary, its checksum and `install.sh`, and nothing is published if `reqmd --version` does not report the new version
-- [ ] #4 `install.sh` runs with a plain `sh` and installs `latest` or a given version
-- [ ] #5 A wrong checksum, an unknown version or another system ends with a clear error and leaves an installed `reqmd` untouched, covered by tests in `make test`
+- [x] #4 `install.sh` runs with a plain `sh` and installs `latest` or a given version
+- [x] #5 A wrong checksum, an unknown version or another system ends with a clear error and leaves an installed `reqmd` untouched, covered by tests in `make test`
 - [ ] #6 `make install` is gone, and `README.md` and `AGENTS.md` describe the new way
 - [ ] #7 On the machine of the user `reqmd` comes from the script, and the old binary in `~/.cargo/bin` is removed
 <!-- AC:END -->
