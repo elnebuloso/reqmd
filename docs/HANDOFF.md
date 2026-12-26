@@ -8,8 +8,11 @@
 
 ## Als Nächstes
 
-1. Mit dem Nutzer klären, was als Nächstes kommt, es gibt keine offene Aufgabe. Vorschlag: das Beurteilen verbessern, denn auch mit
-   `reqmd` übersieht etwa jeder zweite Lauf den Widerspruch.
+1. **TASK-14**: Agenten sollen vor dem Schreiben nachfragen, wenn zwei Regeln nur bei einer bestimmten Lesart zusammenpassen. Zuerst den
+   Plan mit Zahl der Läufe und Kosten vorlegen. Ein Lauf mit `reqmd` kostete in TASK-13 im Schnitt 0,57 US-Dollar.
+2. Skripte und Antworten aus TASK-13 liegen in `/home/dev/reqmd-messung`, erklärt in der `README.md` dort. Die Läufe mit Version 0.1.0
+   sind der Stand vor der Änderung. `tools/never.py` zeigt die 15 nie bemerkten Widersprüche. In 9 davon sprachen die Agenten die
+   Stelle an: 4, 15, 16, 17, 19, 26, 108, 122, 123.
 
 ## Offen beim Nutzer
 
