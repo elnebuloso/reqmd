@@ -6,4 +6,4 @@ domains:
   loan: Borrowing, extending and returning books
   user: Readers and their accounts
 tags:
-  limits: Rules that set an upper or lower bound
+  fair-access: Every reader gets a fair chance to borrow a book
