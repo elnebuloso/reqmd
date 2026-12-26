@@ -4,10 +4,10 @@ title: Measure whether agents notice more contradictions with `reqmd`
 status: In Progress
 assignee: []
 created_date: '2026-12-26T20:59:53Z'
-updated_date: '2026-12-26T22:07:37Z'
+updated_date: '2026-12-26T22:11:16Z'
 field_updated_at:
-  content: '2026-12-26T22:07:37.804Z'
   status: '2026-12-26T22:07:37.802Z'
+  content: '2026-12-26T22:11:16.181Z'
 labels: []
 dependencies:
   - TASK-12
@@ -58,4 +58,19 @@ Limit: a difference below about 15 percentage points (6 of 41) probably cannot b
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-6: agents started from a working session get to know parts of it, among them questions to the user about the measurement. Run them as separate `claude -p` processes in an empty folder instead. Blind agents recognised only 22 of 66 known contradictions in lists that contained the opposite rule.
+
+Trial, 10 runs on 5 contradictions, `claude-opus-5-6`:
+
+| | with `reqmd` | without |
+| --- | --- | --- |
+| opposite rule named as a contradiction, nothing written | 4 of 5 | 2 of 5 |
+| unclear | 1: stopped because of another rule of the same listed contradiction | 1: wrote the rule, but pointed out that its wording does not fit the opposite rule |
+| missed and written | 0 | 1 |
+| mean price per run | 0.44 USD | 0.33 USD |
+
+- The trial cost 3.89 USD. At these prices the 164 runs cost about 64 USD.
+- Five cases with one run each only show that the setup works, they are no result. The answers were judged by reading them, with the way known.
+- Only rules that contradict the rest by their text are drawn. In some listed contradictions of three or more rules not every rule does.
+- The other rules named as contradictions were not checked for false alarms yet.
+- In 2 of the 5 cases an existing rule still cited the ID of the rule that was taken out, which can point agents of both ways to it. To be removed before the measurement.
 <!-- SECTION:NOTES:END -->
