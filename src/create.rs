@@ -242,7 +242,7 @@ fn write(change: Change, draft: &Draft) -> Result<String, String> {
 }
 
 /// Never overwrites a file.
-fn write_new(path: &Path, content: &str) -> Result<(), String> {
+pub fn write_new(path: &Path, content: &str) -> Result<(), String> {
     fs::File::create_new(path)
         .and_then(|mut file| file.write_all(content.as_bytes()))
         .map_err(|e| format!("{}: {e}", path.display()))

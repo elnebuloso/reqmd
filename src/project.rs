@@ -38,11 +38,9 @@ pub struct Project {
 impl Project {
     /// Loads the project that `start` lies in, from the nearest folder above that has requirements.
     pub fn load(start: &Path) -> Result<Self, String> {
-        let root = start
-            .ancestors()
-            .map(|folder| folder.join(".requirements"))
-            .find(|folder| folder.join("config.yaml").is_file())
-            .ok_or("no `.requirements/config.yaml` in this folder or above")?;
+        let root = find_root(start).ok_or(
+            "no `.requirements/config.yaml` in this folder or above, set up a project with `reqmd init`",
+        )?;
         let show = |path: &Path| {
             path.strip_prefix(start)
                 .unwrap_or(path)
@@ -76,6 +74,14 @@ impl Project {
             unreadable,
         })
     }
+}
+
+/// The nearest `.requirements` in `start` or above.
+pub fn find_root(start: &Path) -> Option<PathBuf> {
+    start
+        .ancestors()
+        .map(|folder| folder.join(".requirements"))
+        .find(|folder| folder.join("config.yaml").is_file())
 }
 
 fn read_config(path: &Path) -> Result<Config, String> {

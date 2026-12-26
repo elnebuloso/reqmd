@@ -1,6 +1,7 @@
 mod change;
 mod check;
 mod create;
+mod init;
 mod project;
 mod related;
 mod requirement;
@@ -25,6 +26,17 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Explain to a coding agent how to work with requirements
+    AgentInstructions,
+    /// Set up requirements in this folder and point agents to them in AGENTS.md
+    Init,
+    #[command(flatten)]
+    Project(ProjectCommand),
+}
+
+/// Commands that need a project.
+#[derive(Subcommand)]
+enum ProjectCommand {
     /// A planned rule is built: set it to `active`
     Activate {
         id: Id,
@@ -113,30 +125,7 @@ fn main() -> ExitCode {
     let cli = Cli::parse();
     let result = std::env::current_dir()
         .map_err(|e| e.to_string())
-        .and_then(|folder| Project::load(&folder))
-        .and_then(|mut project| {
-            let mut output = match cli.command {
-                Command::Activate { id, reason } => {
-                    change::activate(&project, &id, reason.as_deref())?
-                }
-                Command::Check => check(&mut project),
-                Command::Create(args) => create::create(&project, &args)?,
-                Command::Discard {
-                    id,
-                    reason,
-                    replaced_reason,
-                } => change::discard(&project, &id, &reason, replaced_reason.as_deref())?,
-                Command::List(args) => list(&project, &args)?,
-                Command::Related { rule } => related(&project, &rule)?,
-                Command::Replace { args, reason } => {
-                    create::replace(&project, &args, reason.as_deref())?
-                }
-                Command::Retire { id, reason } => change::retire(&project, &id, &reason)?,
-                Command::Show { ids } => show(&project, &ids),
-            };
-            output.problems.append(&mut project.unreadable);
-            Ok(output)
-        });
+        .and_then(|folder| run(cli.command, &folder));
     let Output { text, problems } = match result {
         Ok(output) => output,
         Err(problem) => Output {
@@ -159,6 +148,41 @@ fn main() -> ExitCode {
     } else {
         ExitCode::FAILURE
     }
+}
+
+fn run(command: Command, folder: &Path) -> Result<Output, String> {
+    match command {
+        Command::AgentInstructions => Ok(Output {
+            text: include_str!("agent-instructions.md").to_string(),
+            problems: Vec::new(),
+        }),
+        Command::Init => init::init(folder),
+        Command::Project(command) => run_in_project(command, Project::load(folder)?),
+    }
+}
+
+fn run_in_project(command: ProjectCommand, mut project: Project) -> Result<Output, String> {
+    let mut output = match command {
+        ProjectCommand::Activate { id, reason } => {
+            change::activate(&project, &id, reason.as_deref())?
+        }
+        ProjectCommand::Check => check(&mut project),
+        ProjectCommand::Create(args) => create::create(&project, &args)?,
+        ProjectCommand::Discard {
+            id,
+            reason,
+            replaced_reason,
+        } => change::discard(&project, &id, &reason, replaced_reason.as_deref())?,
+        ProjectCommand::List(args) => list(&project, &args)?,
+        ProjectCommand::Related { rule } => related(&project, &rule)?,
+        ProjectCommand::Replace { args, reason } => {
+            create::replace(&project, &args, reason.as_deref())?
+        }
+        ProjectCommand::Retire { id, reason } => change::retire(&project, &id, &reason)?,
+        ProjectCommand::Show { ids } => show(&project, &ids),
+    };
+    output.problems.append(&mut project.unreadable);
+    Ok(output)
 }
 
 // Unlike `eprintln!` this does not panic when the reader has closed the pipe.
@@ -349,5 +373,17 @@ mod tests {
     #[test]
     fn command_line_definition_is_valid() {
         Cli::command().debug_assert();
+    }
+
+    #[test]
+    fn the_agent_instructions_mention_every_command() {
+        let instructions = include_str!("agent-instructions.md");
+        for command in Cli::command().get_subcommands() {
+            let name = command.get_name();
+            assert!(
+                name == "agent-instructions" || instructions.contains(&format!("reqmd {name}")),
+                "{name}"
+            );
+        }
     }
 }

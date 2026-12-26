@@ -1,0 +1,99 @@
+# Working with requirements in reqmd
+
+A requirement is one rule about what the system does (`fr`) or how well it does it (`nfr`). Each rule is one Markdown file
+in `.requirements`, and its file name is its ID, such as `FR-LOAN-12`: the kind, the domain and a number. The examples here
+come from a made-up library.
+
+`reqmd` shows you the rules a new one could contradict. Whether it does is for you to judge, and for the user to decide.
+
+## Find rules
+
+- `reqmd list` shows all rules in force or planned, `--domain loan`, `--tag <tag>` and `--state retired` narrow it down, and
+  `--full` prints them in full.
+- `reqmd show FR-LOAN-12` prints a rule with its relations from both sides.
+- `reqmd related FR-LOAN-12` prints the rules about the same thing. It also takes a draft: `reqmd related draft.md`.
+
+Look for rules before you change behaviour. If the change goes against one, ask the user whether the rule changes too.
+
+## Agree on domains first
+
+`.requirements/config.yaml` lists the allowed kinds, domains and tags, each with a sentence that says what belongs there:
+
+```yaml
+domains:
+  loan: Borrowing, extending and returning books
+```
+
+If no domain fits the new rule, propose one or a few to the user, each with its sentence. **Wait for the answer before you
+change `config.yaml` or write the rule**, as a domain becomes part of every ID and cannot be renamed later. If you cannot ask,
+end your work with the proposal. The same holds for a new kind or tag.
+
+## Write a rule
+
+1. Write a draft outside of `.requirements`, such as `draft.md`, in the language of the existing rules:
+
+   ```markdown
+   ---
+   title: A reserved book cannot be extended
+   state: planned
+   ---
+   A reader MUST NOT extend a loan while someone else has reserved the book.
+
+   ## Scenario: Reserved by another reader
+   - **Given** Ben has borrowed a book
+   - **And** Anna has reserved it
+   - **When** Ben extends his loan
+   - **Then** it is refused
+   ```
+
+   - `title` says what holds, not only the topic. The text up to the first heading is the rule: one rule per file.
+   - `state` is `planned` if the rule is not built yet, and `active` if it is.
+   - Scenarios are optional examples. The words `Scenario`, `Given`, `When`, `Then` and `And` stay English, other headings are not
+     allowed.
+   - Optional fields: `tags: [fair-access]`, and `relations:` with `exception_to: [FR-LOAN-03]` for an intended exception to
+     another rule or `uses: [FR-LOAN-03]` for a rule this one builds on. Write a relation in one of the two files only.
+   - Put a value in quotes if it contains `: ` or ` #`.
+2. Run `reqmd create draft.md --prefix FR-LOAN`. It writes nothing yet, but prints the related rules and creates
+   `draft.review.yaml`.
+3. Read every rule and fill in the list as its first lines explain. The reason names a concrete case and what both rules
+   demand in it.
+4. Run `reqmd create draft.md --prefix FR-LOAN --review draft.review.yaml`. It searches again and writes the rule under the next
+   number, unless a judgement forbids it.
+5. Delete the draft and the list.
+
+If a rule contradicts the draft, stop and ask the user which of the two holds. If one says the same already, tell the user and
+do not write the rule again. Change a judgement only if you were wrong about the rules, never just to get past the refusal.
+
+## Change a rule
+
+- **The meaning stays**, for example a typo: correct the file.
+- **The meaning changes:** never rewrite the old rule. Write a draft for the new rule that names the old one, and run
+  `reqmd replace draft.md --prefix FR-LOAN`, which works like `create`:
+
+  ```yaml
+  title: A loan lasts four weeks
+  state: planned
+  replaces: [FR-LOAN-05]
+  ```
+
+  The old rule stays `active` until the new one is built. If it becomes `replaced` right away, the command asks for `--reason`.
+- **One rule becomes several:** write all of them with `replace` before the first one is built. Otherwise the old rule is
+  `replaced` too early.
+
+## Change the state
+
+| Event | Command |
+| --- | --- |
+| a planned rule is built | `reqmd activate FR-LOAN-20` |
+| a rule no longer holds and has no successor | `reqmd retire FR-LOAN-03 --reason "..."` |
+| a planned rule will not be built | `reqmd discard FR-LOAN-20 --reason "..."` |
+
+Do not edit `state` by hand. The commands name the rules that still refer to one that no longer holds: adapt those.
+
+**Never delete or rename the file of a rule**, not even of one that no longer holds. `reqmd check` cannot notice it, and a
+deleted number could be given twice.
+
+## Check
+
+Run `reqmd check` after every change. It reports everything that violates the format. `reqmd init` sets up a project and brings
+the block in `AGENTS.md` up to date.
