@@ -1,12 +1,13 @@
 ---
 id: TASK-1
 title: Settle the file format with the user
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T19:25:06Z'
-updated_date: '2026-12-26T19:49:46Z'
+updated_date: '2026-12-26T19:59:43Z'
 field_updated_at:
   content: '2026-12-26T19:49:46.799Z'
+  status: '2026-12-26T19:59:43.605Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -16,6 +17,9 @@ ordinal: 1000
 workflow_history:
   - at: '2026-12-26T19:25:08Z'
     status: To Do
+  - at: '2026-12-26T19:59:43Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description

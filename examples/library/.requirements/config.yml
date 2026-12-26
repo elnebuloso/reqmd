@@ -1,0 +1,13 @@
+format: 1
+kinds:
+  FR: What the system does
+  NFR: How well the system does it
+areas:
+  LOAN: Borrowing, extending and returning books
+  USER: Readers and their accounts
+goals:
+  fair-access: Every reader gets a fair chance to borrow a book
+tags:
+  limits: Rules that set an upper or lower bound
+tests:
+  - "tests/**/*.rs"
