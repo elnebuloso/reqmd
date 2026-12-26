@@ -24,9 +24,3 @@
 - `reqmd --version` zeigt schon 0.1.0, obwohl die Version erst mit TASK-12 fertig ist. Die Nummer sagt also nicht, welcher
   Stand installiert ist. Im Zweifel `make install`.
 - `make install` ersetzt das `reqmd`, das auch andere Projekte auf diesem Rechner benutzen.
-
-## Regelvorschläge
-
-1. Zieldatei `AGENTS.md`, in die Liste oben:
-   > **Settle one decision at a time with the user.** Explain it in plain words with a short example, recommend one option and
-   > end with a single question. No list of open points at once.
