@@ -3,16 +3,16 @@
 ## Wo wir stehen
 
 - Das Dateiformat ist entschieden (`docs/file-format.md`), alle Tasks des MVP sind einzeln durchgesprochen.
-- `reqmd list`, `show`, `check`, `related`, `create` und `replace` laufen und sind installiert (TASK-1 bis TASK-6 fertig).
+- `reqmd list`, `show`, `check`, `related`, `create`, `replace`, `activate`, `retire` und `discard` laufen und sind installiert
+  (TASK-1 bis TASK-7 fertig).
 - `related` findet 33 von 41 bekannten Widersprüchen. `unrelated` bleibt, Agenten übersehen damit nicht mehr.
 - Die Anleitung in der Liste verlangt einen konkreten Fall je Urteil. Ohne Hinweis erkannten Agenten damit 36 statt 22 von 66
   Widersprüchen, meldeten aber mehr andere Regeln. Zahlen in TASK-6.
 
 ## Als Nächstes
 
-1. **TASK-7, Zustand ändern**, zuerst als Plan vorlegen. `with_state` in `src/requirement.rs` und `due_successor` in `src/check.rs`
-   sind dafür schon da.
-2. Danach TASK-11 und 12. TASK-13 misst nach dem MVP, ob das Tool etwas bringt.
+1. **TASK-11, `init` und `agent-instructions`**, zuerst als Plan vorlegen. Die Anleitung muss alle Befehle oben erklären.
+2. Danach TASK-12. TASK-13 misst nach dem MVP, ob das Tool etwas bringt.
 
 ## Offen beim Nutzer
 
