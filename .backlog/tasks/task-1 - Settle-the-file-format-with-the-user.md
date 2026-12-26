@@ -4,9 +4,9 @@ title: Settle the file format with the user
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:06Z'
-updated_date: '2026-12-26T19:30:49Z'
+updated_date: '2026-12-26T19:32:46Z'
 field_updated_at:
-  content: '2026-12-26T19:30:49.203Z'
+  content: '2026-12-26T19:32:46.023Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -26,6 +26,17 @@ Everything else reads or writes this format, so the user decides it field by fie
 **Decided:** Markdown with frontmatter, one file per requirement. The rule and its scenarios stay free text. `goal` names the one aim a rule serves, from a short fixed list each project defines. Relations are peers with a kind and a direction, not parents and children: `exception_to`, `uses`, `delimits` ("for X, Y applies"). A relation is written once and shown from both sides.
 
 **IDs, decided:** readable, a prefix and a number such as `FA-LOAN-12`, never given twice and never renamed. No UUIDs: people and agents write IDs in tests, commits and conversations. The file is named after the ID, so two branches that take the same number conflict in Git when they are merged, and one of them gets a new number.
+
+**Layout, decided:** one folder per kind of requirement next to the configuration, no folders per area:
+
+```
+.requirements/
+  config.toml
+  fr/FR-LOAN-12.md
+  nfr/NFR-LOAD-01.md
+```
+
+The folder is the first part of the ID in lower case. The same ID always lands in the same folder, so two branches that give it twice still conflict in Git.
 
 **States, decided:** `planned`, `active`, `replaced`, `retired`, `discarded`, a plain enum. `retired` and `discarded` require a field `reason`.
 
@@ -51,7 +62,7 @@ A reader MUST NOT extend a loan while someone else has reserved the book.
 
 **Open questions**
 
-3. **How are files laid out?** Options: flat; one folder per area. Recommendation: flat, `.requirements/<id>.md`. The prefix of the ID already names the area, and in one folder Git always reports two files with the same ID.
+3. **Which kinds does a new project start with?** Recommendation: `FR` and `NFR`, the usual English abbreviations of functional and non-functional requirement. The kinds are set in the configuration, so a project with other abbreviations keeps its IDs.
 4. **Where do ID prefixes, areas and goals live?** Recommendation: `.requirements/config.toml`, which also holds a format version, so an old `reqmd` refuses a newer format instead of damaging it.
 5. **Is exactly one goal required?** Recommendation: yes, the most important one.
 6. **Does `subjects` belong in the format?** It is unproven that it finds more than a word search. Recommendation: leave it out until a measurement shows it helps.
