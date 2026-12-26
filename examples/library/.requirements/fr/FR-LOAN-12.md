@@ -1,7 +1,6 @@
 ---
 title: A reserved book cannot be extended
 state: active
-goal: fair-access
 tags: [limits]
 relations:
   exception_to: [FR-LOAN-03]
