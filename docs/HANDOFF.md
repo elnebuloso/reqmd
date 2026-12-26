@@ -4,17 +4,18 @@
 
 - Das Dateiformat ist entschieden (`docs/file-format.md`), alle Tasks des MVP sind einzeln durchgesprochen.
 - `reqmd list`, `show` und `check` laufen und sind installiert (TASK-1 bis TASK-4 fertig).
+- `reqmd related` läuft und ist installiert. An TASK-5 fehlt nur noch die Messung (Kriterium 5).
 
 ## Als Nächstes
 
-1. **TASK-5, `related`**, zuerst als Plan vorlegen. Zustand, Verweise und Einlesen gibt es schon in `src/requirement.rs`
-   und `src/project.rs`.
+1. **TASK-5 messen**, sobald die Sammlung da ist: Mindestens 32 der 41 Widersprüche müssen unter den 20 besten Treffern sein.
+   Reicht es nicht, zuerst zusammengesetzte Wörter ansehen (`Ausleihfrist` findet `Ausleihe` nicht).
 2. Danach TASK-6, 7, 11, 12. TASK-13 misst nach dem MVP, ob das Tool etwas bringt.
 
 ## Offen beim Nutzer
 
-- **Die Sammlung mit 476 Regeln und die Liste der 41 Widersprüche** liefert der Nutzer später. Ohne sie lässt sich TASK-5
-  bauen, aber nicht abschließen. Auch TASK-6 und TASK-13 brauchen sie. Daran erinnern, sobald TASK-5 gebaut ist.
+- **Die Sammlung mit 476 Regeln und die Liste der 41 Widersprüche.** TASK-5 lässt sich ohne sie nicht abschließen, auch TASK-6
+  und TASK-13 brauchen sie. `related` ist gebaut, sie wird also jetzt gebraucht.
 
 ## Stolperfallen
 
