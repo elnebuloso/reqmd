@@ -11,6 +11,17 @@ tools were rejected: `backlog decision list`. The file format: TASK-1.
 - **`reqmd` knows no project that uses it.** No name, requirement or special case of one goes into code, tests, docs,
   tasks or commits; examples are made up.
 
+## Bugs and issues
+
+GitHub issues are the inbox, Backlog.md is the work plan. An issue says what is wrong, a task says how it gets solved, and
+the progress is kept only in the task.
+
+1. Bugs are reported as GitHub issues, with made-up examples like everywhere else.
+2. The user decides whether an issue is taken on. If not, it is closed with the reason.
+3. A small fix is made right away, without a task. Anything that needs a plan becomes a task that links the issue:
+   `backlog task create "<title>" --type bug --ref <issue URL>`.
+4. The commit that solves it says `Fixes #<number>` in its body, so GitHub closes the issue on the push to `main`.
+
 <!-- BACKLOG.MD GUIDELINES START -->
 <!-- backlog.md-instructions-version: 2.0.0 -->
 <h2>Backlog.md</h2>
