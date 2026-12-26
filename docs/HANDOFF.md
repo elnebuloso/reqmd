@@ -3,11 +3,13 @@
 ## Wo wir stehen
 
 - Das MVP ist fertig, Version 0.1.0 ist markiert und installiert. TASK-13 ist gemessen: Mit `reqmd` bemerkten Agenten den Widerspruch in
-  38 von 80 Läufen, ohne in 17 von 80. Zahlen und Grenzen stehen in TASK-13 und `decision-1`.
+  38 von 80 Läufen, ohne in 17 von 80. Der Nutzer führt `reqmd` deshalb weiter. Zahlen und Grenzen stehen in
+  TASK-13 und `decision-1`.
 
 ## Als Nächstes
 
-1. Der Nutzer entscheidet, ob `reqmd` weitergeführt wird. Danach TASK-13 abschließen.
+1. Mit dem Nutzer klären, was als Nächstes kommt, es gibt keine offene Aufgabe. Vorschlag: das Beurteilen verbessern, denn auch mit
+   `reqmd` übersieht etwa jeder zweite Lauf den Widerspruch.
 
 ## Offen beim Nutzer
 
