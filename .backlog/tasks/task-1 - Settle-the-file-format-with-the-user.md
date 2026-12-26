@@ -4,9 +4,9 @@ title: Settle the file format with the user
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:06Z'
-updated_date: '2026-12-26T19:32:46Z'
+updated_date: '2026-12-26T19:34:17Z'
 field_updated_at:
-  content: '2026-12-26T19:32:46.023Z'
+  content: '2026-12-26T19:34:17.152Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -31,12 +31,14 @@ Everything else reads or writes this format, so the user decides it field by fie
 
 ```
 .requirements/
-  config.toml
+  config.yml
   fr/FR-LOAN-12.md
   nfr/NFR-LOAD-01.md
 ```
 
 The folder is the first part of the ID in lower case. The same ID always lands in the same folder, so two branches that give it twice still conflict in Git.
+
+**Configuration, decided:** YAML, not TOML. The frontmatter is YAML already, so one syntax and one parser are enough.
 
 **States, decided:** `planned`, `active`, `replaced`, `retired`, `discarded`, a plain enum. `retired` and `discarded` require a field `reason`.
 
@@ -63,7 +65,7 @@ A reader MUST NOT extend a loan while someone else has reserved the book.
 **Open questions**
 
 3. **Which kinds does a new project start with?** Recommendation: `FR` and `NFR`, the usual English abbreviations of functional and non-functional requirement. The kinds are set in the configuration, so a project with other abbreviations keeps its IDs.
-4. **Where do ID prefixes, areas and goals live?** Recommendation: `.requirements/config.toml`, which also holds a format version, so an old `reqmd` refuses a newer format instead of damaging it.
+4. **Where do ID prefixes, areas and goals live?** Recommendation: `.requirements/config.yml`, which also holds a format version, so an old `reqmd` refuses a newer format instead of damaging it.
 5. **Is exactly one goal required?** Recommendation: yes, the most important one.
 6. **Does `subjects` belong in the format?** It is unproven that it finds more than a word search. Recommendation: leave it out until a measurement shows it helps.
 7. **What does `reviewed` hold?** Recommendation: a short hash of title and text, so a change without a review is noticed.
