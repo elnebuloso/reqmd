@@ -1,16 +1,23 @@
 ---
 id: TASK-2
 title: Set up the Rust project with build, tests and local installation
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-26T19:25:08Z'
-updated_date: '2026-12-26T20:41:06Z'
+updated_date: '2026-12-26T20:42:56Z'
 field_updated_at:
-  status: '2026-12-26T20:41:06.870Z'
-  content: '2026-12-26T20:41:06.870Z'
+  status: '2026-12-26T20:42:56.216Z'
+  content: '2026-12-26T20:42:56.216Z'
 labels: []
 milestone: m-0
 dependencies: []
+modified_files:
+  - Cargo.toml
+  - Cargo.lock
+  - src/main.rs
+  - Makefile
+  - .github/workflows/ci.yml
+  - .gitignore
 priority: high
 type: chore
 ordinal: 2000
@@ -20,6 +27,10 @@ workflow_history:
   - at: '2026-12-26T20:41:06Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-26T20:42:56Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2, 3, 4]}
 ---
 
 ## Description
@@ -30,10 +41,10 @@ The base for all other tasks. `make` targets cover build, test, lint and install
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `make build`, `make test` and `make lint` work and are listed by `make help`
-- [ ] #2 `make install` installs `reqmd` for the user, but only after lint and tests passed
-- [ ] #3 GitHub Actions runs lint and tests on every push
-- [ ] #4 `reqmd --version` prints the version
+- [x] #1 `make build`, `make test` and `make lint` work and are listed by `make help`
+- [x] #2 `make install` installs `reqmd` for the user, but only after lint and tests passed
+- [x] #3 GitHub Actions runs lint and tests on every push
+- [x] #4 `reqmd --version` prints the version
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -44,3 +55,9 @@ The base for all other tasks. `make` targets cover build, test, lint and install
 3. Add the GitHub Actions workflow that runs make lint and make test on every push
 4. Verify locally, including that a failing test stops make install, then on GitHub
 <!-- SECTION:PLAN:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The Rust project builds, and make help lists build, test, lint and install. Verified: all targets pass; with a deliberately failing test make install stopped and installed nothing; the installed reqmd --version prints 0.1.0 from another folder; the first GitHub Actions run is green. The CI uses the latest stable Rust, so a new clippy rule can turn it red without a code change.
+<!-- SECTION:FINAL_SUMMARY:END -->
