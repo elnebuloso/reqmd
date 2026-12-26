@@ -15,13 +15,18 @@ struct Schema {
 }
 
 #[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Config {
+    #[serde(rename = "schema")]
+    _schema: String,
+    pub kinds: BTreeMap<String, String>,
     pub domains: BTreeMap<String, String>,
     #[serde(default)]
     pub tags: BTreeMap<String, String>,
 }
 
 pub struct Project {
+    pub config_path: String,
     pub config: Config,
     /// Sorted by ID.
     pub requirements: Vec<Requirement>,
@@ -51,13 +56,20 @@ impl Project {
         let mut requirements = Vec::new();
         let mut unreadable = Vec::new();
         for path in requirement_files(&root).map_err(|e| format!("{}: {e}", show(&root)))? {
-            match Requirement::read(&path) {
+            let shown_path = show(&path);
+            let result = if path.parent().and_then(Path::parent) == Some(&root) {
+                Requirement::read(&path, &shown_path)
+            } else {
+                Err("the file has to lie directly in the folder of its kind".to_string())
+            };
+            match result {
                 Ok(requirement) => requirements.push(requirement),
-                Err(reason) => unreadable.push(format!("{}: {reason}", show(&path))),
+                Err(reason) => unreadable.push(format!("{shown_path}: {reason}")),
             }
         }
         requirements.sort_by(|a, b| a.id.cmp(&b.id));
         Ok(Project {
+            config_path: show(&config_path),
             config,
             requirements,
             unreadable,
@@ -77,17 +89,15 @@ fn read_config(path: &Path) -> Result<Config, String> {
     parse_yaml(&yaml)
 }
 
-fn requirement_files(root: &Path) -> io::Result<Vec<PathBuf>> {
+fn requirement_files(folder: &Path) -> io::Result<Vec<PathBuf>> {
     let mut files = Vec::new();
-    for folder in fs::read_dir(root)? {
-        let folder = folder?.path();
-        if folder.is_dir() {
-            for file in fs::read_dir(folder)? {
-                let file = file?.path();
-                if file.extension().is_some_and(|e| e == "md") {
-                    files.push(file);
-                }
-            }
+    for entry in fs::read_dir(folder)? {
+        let entry = entry?;
+        let path = entry.path();
+        if entry.file_type()?.is_dir() {
+            files.append(&mut requirement_files(&path)?);
+        } else if path.extension().is_some_and(|e| e == "md") {
+            files.push(path);
         }
     }
     files.sort();

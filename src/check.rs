@@ -1,0 +1,260 @@
+use std::path::Path;
+
+use crate::project::Project;
+use crate::requirement::{Requirement, State};
+
+/// Returns one message with path and reason for each violation of the file format.
+pub fn run(project: &Project) -> Vec<String> {
+    let mut problems = config(project);
+    let mut previous: Option<&Requirement> = None;
+    for requirement in &project.requirements {
+        let mut found = file(project, requirement);
+        if let Some(previous) = previous.filter(|p| p.id == requirement.id) {
+            found.push(format!("has the same ID as {}", previous.path));
+        }
+        found.extend(fields(project, requirement));
+        found.extend(links(project, requirement));
+        found.extend(replacing(project, requirement));
+        problems.extend(
+            found
+                .iter()
+                .map(|reason| format!("{}: {reason}", requirement.path)),
+        );
+        problems.extend(text(&requirement.text).iter().map(|(line, reason)| {
+            format!(
+                "{}:{}: {reason}",
+                requirement.path,
+                requirement.text_line + line
+            )
+        }));
+        previous = Some(requirement);
+    }
+    problems
+}
+
+fn config(project: &Project) -> Vec<String> {
+    let config = &project.config;
+    let mut problems = Vec::new();
+    for (list, entries, extra) in [
+        ("kinds", &config.kinds, ""),
+        ("domains", &config.domains, ""),
+        ("tags", &config.tags, "-"),
+    ] {
+        for (key, sentence) in entries {
+            let is_allowed =
+                |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || extra.contains(c);
+            if !key.starts_with(|c: char| c.is_ascii_lowercase()) || !key.chars().all(is_allowed) {
+                problems.push(format!(
+                    "{}: `{key}` in `{list}` has to consist of lower case letters and digits",
+                    project.config_path
+                ));
+            }
+            if sentence.trim().is_empty() {
+                problems.push(format!(
+                    "{}: `{key}` in `{list}` needs a sentence that says what belongs there",
+                    project.config_path
+                ));
+            }
+        }
+    }
+    problems
+}
+
+fn file(project: &Project, requirement: &Requirement) -> Vec<String> {
+    let mut problems = Vec::new();
+    let path = Path::new(&requirement.path);
+    let (kind, domain) = (requirement.id.kind(), requirement.id.domain());
+    let name = path.file_stem().unwrap_or_default().to_string_lossy();
+    if name.rsplit('-').next().is_some_and(|n| n.len() < 2) {
+        problems.push(format!(
+            "the number needs at least two digits: `{}`",
+            requirement.id
+        ));
+    }
+    if path.parent().and_then(Path::file_name) != Some(kind.as_ref()) {
+        problems.push(format!("the file belongs in the folder `{kind}`"));
+    }
+    if !project.config.kinds.contains_key(&kind) {
+        problems.push(format!("the kind `{kind}` is not in config.yaml"));
+    }
+    if !project.config.domains.contains_key(&domain) {
+        problems.push(format!("the domain `{domain}` is not in config.yaml"));
+    }
+    problems
+}
+
+fn fields(project: &Project, requirement: &Requirement) -> Vec<String> {
+    let header = &requirement.header;
+    let mut problems = Vec::new();
+    if header.title.trim().is_empty() {
+        problems.push("the `title` is empty".to_string());
+    }
+    for tag in &header.tags {
+        if !project.config.tags.contains_key(tag) {
+            problems.push(format!("the tag `{tag}` is not in config.yaml"));
+        }
+    }
+    let state = header.state;
+    let has_reason = header.reason.as_ref().is_some_and(|r| !r.trim().is_empty());
+    if state.no_longer_holds() && !has_reason {
+        problems.push(format!("a rule that is `{state}` needs a `reason`"));
+    }
+    if !state.no_longer_holds() && header.reason.is_some() {
+        problems.push(format!("a rule that is `{state}` cannot have a `reason`"));
+    }
+    problems
+}
+
+fn links(project: &Project, requirement: &Requirement) -> Vec<String> {
+    let header = &requirement.header;
+    let mut problems = Vec::new();
+    for (field, targets) in [
+        ("exception_to", &header.relations.exception_to),
+        ("uses", &header.relations.uses),
+        ("replaces", &header.replaces),
+    ] {
+        for id in targets {
+            if *id == requirement.id {
+                problems.push(format!("`{field}` names the rule itself"));
+                continue;
+            }
+            let Some(target) = project.requirements.iter().find(|r| r.id == *id) else {
+                problems.push(format!(
+                    "`{field}` names {id}, which does not exist or cannot be read"
+                ));
+                continue;
+            };
+            let state = target.header.state;
+            if field != "replaces" && !header.state.no_longer_holds() && state.no_longer_holds() {
+                problems.push(format!("`{field}` names {id}, which is `{state}`"));
+            }
+        }
+    }
+    problems
+}
+
+fn replacing(project: &Project, requirement: &Requirement) -> Option<String> {
+    let id = &requirement.id;
+    let successors: Vec<&Requirement> = project
+        .requirements
+        .iter()
+        .filter(|r| r.id != *id && r.header.replaces.contains(id))
+        .collect();
+    let state = requirement.header.state;
+    if state == State::Replaced {
+        return successors
+            .is_empty()
+            .then(|| "is `replaced`, but no other rule names it in `replaces`".to_string());
+    }
+    let mut kept = successors
+        .iter()
+        .filter(|r| r.header.state != State::Discarded)
+        .peekable();
+    let first = kept.peek()?.id.to_string();
+    if state == State::Active && kept.any(|r| r.header.state == State::Planned) {
+        return None;
+    }
+    Some(format!(
+        "is `{state}`, but has to be `replaced`, as {first} takes its place"
+    ))
+}
+
+const STEPS: [&str; 3] = ["Given", "When", "Then"];
+
+/// Returns the violations with their line, counted from the start of the text.
+// shortcut: headings underlined with `===` or `---` are not noticed, use a Markdown parser if they turn up
+fn text(text: &str) -> Vec<(usize, String)> {
+    let mut problems = Vec::new();
+    if text.is_empty() || is_heading(text.lines().next().unwrap_or_default()) {
+        problems.push((0, "the text of the rule is missing".to_string()));
+    }
+
+    enum Part {
+        Rule { in_code: bool },
+        Scenario { line: usize, steps: usize },
+        Unknown,
+    }
+    let mut part = Part::Rule { in_code: false };
+    let missing_step = |part: &Part| match part {
+        Part::Scenario { line, steps } if *steps < STEPS.len() => Some((
+            *line,
+            format!("the scenario has no `**{}**`", STEPS[*steps]),
+        )),
+        _ => None,
+    };
+
+    for (number, line) in text.lines().enumerate() {
+        if let Part::Rule { in_code } = &mut part {
+            if line.trim_start().starts_with("```") || line.trim_start().starts_with("~~~") {
+                *in_code = !*in_code;
+            }
+            if *in_code {
+                continue;
+            }
+        }
+        if is_heading(line) {
+            problems.extend(missing_step(&part));
+            part = match line.strip_prefix("## Scenario:") {
+                Some(title) => {
+                    if title.trim().is_empty() {
+                        problems.push((number, "the scenario has no title".to_string()));
+                    }
+                    Part::Scenario {
+                        line: number,
+                        steps: 0,
+                    }
+                }
+                None => {
+                    problems.push((
+                        number,
+                        format!("the heading `{line}` is not allowed, only `## Scenario: <title>`"),
+                    ));
+                    Part::Unknown
+                }
+            };
+        } else if let Part::Scenario { steps, .. } = &mut part
+            && !line.trim().is_empty()
+            && let Err(reason) = step(line, steps)
+        {
+            problems.push((number, reason));
+        }
+    }
+    problems.extend(missing_step(&part));
+    problems
+}
+
+fn is_heading(line: &str) -> bool {
+    let rest = line.trim_start().trim_start_matches('#');
+    let level = line.trim_start().len() - rest.len();
+    (1..=6).contains(&level) && (rest.is_empty() || rest.starts_with([' ', '\t']))
+}
+
+/// Checks one line of a scenario. `steps` counts how many of Given, When and Then are done.
+fn step(line: &str, steps: &mut usize) -> Result<(), String> {
+    let (word, text) = line
+        .strip_prefix("- **")
+        .and_then(|rest| rest.split_once("**"))
+        .ok_or("only steps such as `- **Given** ...` are allowed in a scenario")?;
+    if !(word == "And" && *steps > 0) {
+        let expected = match *steps {
+            0 => "`**Given**`".to_string(),
+            3 => "`**And**`".to_string(),
+            n => format!("`**{}**` or `**And**`", STEPS[n]),
+        };
+        let is_expected = STEPS.get(*steps) == Some(&word);
+        // Goes on after the step that was probably meant, so that one mistake is reported once.
+        *steps = match STEPS.iter().position(|s| *s == word) {
+            Some(position) => position + 1,
+            None => (*steps + 1).min(STEPS.len()),
+        };
+        if !is_expected {
+            return Err(format!(
+                "`**{word}**` is not allowed here, expected {expected}"
+            ));
+        }
+    }
+    if text.trim().is_empty() {
+        return Err(format!("`**{word}**` has no text"));
+    }
+    Ok(())
+}

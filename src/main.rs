@@ -1,3 +1,4 @@
+mod check;
 mod project;
 mod requirement;
 
@@ -19,6 +20,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Report everything that violates the file format, for example in a CI
+    Check,
     /// List requirements, one line each
     List(ListArgs),
     /// Print requirements in full, with their relations from both sides
@@ -57,6 +60,7 @@ fn main() -> ExitCode {
         .and_then(|folder| Project::load(&folder))
         .and_then(|mut project| {
             let mut output = match cli.command {
+                Command::Check => check(&mut project),
                 Command::List(args) => list(&project, &args)?,
                 Command::Show { ids } => show(&project, &ids),
             };
@@ -90,6 +94,25 @@ fn main() -> ExitCode {
 // Unlike `eprintln!` this does not panic when the reader has closed the pipe.
 fn report(message: &str) {
     let _ = writeln!(io::stderr(), "{message}");
+}
+
+fn check(project: &mut Project) -> Output {
+    let count = project.requirements.len() + project.unreadable.len();
+    let mut found = std::mem::take(&mut project.unreadable);
+    found.append(&mut check::run(project));
+    if found.is_empty() {
+        return Output {
+            text: format!("no problems in {count} requirement(s)\n"),
+            problems: Vec::new(),
+        };
+    }
+    Output {
+        text: found.join("\n") + "\n",
+        problems: vec![format!(
+            "{} problem(s) in {count} requirement(s)",
+            found.len()
+        )],
+    }
 }
 
 fn list(project: &Project, args: &ListArgs) -> Result<Output, String> {
@@ -161,7 +184,9 @@ fn render_all(project: &Project, requirements: &[&Requirement]) -> String {
 }
 
 fn render(project: &Project, requirement: &Requirement) -> String {
-    let Requirement { id, header, text } = requirement;
+    let Requirement {
+        id, header, text, ..
+    } = requirement;
     let mut lines = vec![
         format!("{id}  {}", header.title),
         format!("state: {}", header.state),

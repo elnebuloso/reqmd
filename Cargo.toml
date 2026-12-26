@@ -9,4 +9,4 @@ publish = false
 [dependencies]
 clap = { version = "4.6", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
-serde-saphyr = { version = "3.2", default-features = false, features = ["deserialize"] }
+serde-saphyr = { version = "3.2", default-features = false, features = ["deserialize", "comments"] }

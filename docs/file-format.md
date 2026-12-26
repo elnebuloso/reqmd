@@ -18,6 +18,7 @@ The file name is the ID, for example `FR-LOAN-12`: the kind, the domain and a nu
 - IDs are written in upper case, the folder is the kind in lower case.
 - The number counts per kind and domain and has at least two digits. `FR-LOAN-1` and `FR-LOAN-01` are the same ID.
 - An ID is fixed once it is on the main branch. If two branches took the same number, the one merged later gets a new one.
+- Every file lies directly in the folder of its kind.
 - Files are never deleted, so no number is given twice. A rule that no longer holds changes its `state` instead.
 
 ## Configuration
@@ -34,7 +35,8 @@ tags:
   fair-access: Every reader gets a fair chance to borrow a book
 ```
 
-All keys are in lower case. The sentence behind a kind, domain or tag says what belongs there.
+All keys are in lower case. Kinds and domains consist of letters and digits, tags may also contain hyphens. The sentence
+behind a kind, domain or tag is required and says what belongs there.
 
 | Entry | Purpose | Required |
 | --- | --- | --- |
@@ -75,7 +77,7 @@ A reader MUST NOT extend a loan while someone else has reserved the book.
 | `replaces` | IDs of the rules this one takes the place of | only for a successor |
 
 Put a value in quotes if it contains `: ` or ` #`. Without quotes, YAML rejects the first and silently drops everything
-after the second.
+after the second. As a comment cannot be told from text cut off by accident, comments are not allowed in the fields.
 
 ### States
 
@@ -96,14 +98,15 @@ The files hold no dates, Git knows when a state changed.
 | `exception_to` | This rule is an intended exception to the other one. |
 | `uses` | This rule builds on the other one, for example on a term it defines. |
 
-A relation is written in one of the two files only. It has to name a rule that is `planned` or `active`.
+A relation is written in one of the two files only. A rule that is `planned` or `active` can only refer to rules that are
+`planned` or `active`; one that no longer holds keeps its relations as they are. No rule refers to or replaces itself.
 
 ### Text
 
 The text up to the first heading is the rule. It is required.
 
 Scenarios are optional examples of the rule. Each starts with `## Scenario: <title>`, no other headings are allowed. Below
-it come only these steps, one per line:
+it come only these steps, one per line, each written like `- **Given** Ben has borrowed a book`:
 
 1. `**Given**`, `**When**` and `**Then**`, exactly once each and in this order
 2. `**And**` after any of them, as often as needed

@@ -4,6 +4,7 @@ use std::str::FromStr;
 
 use clap::ValueEnum;
 use serde::Deserialize;
+use serde_saphyr::granit_parser::{Event, Parser};
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
 #[serde(try_from = "String")]
@@ -14,6 +15,14 @@ pub struct Id {
 }
 
 impl Id {
+    pub fn kind(&self) -> String {
+        self.kind.to_lowercase()
+    }
+
+    pub fn domain(&self) -> String {
+        self.domain.to_lowercase()
+    }
+
     pub fn is_in_domain(&self, domain: &str) -> bool {
         self.domain.eq_ignore_ascii_case(domain)
     }
@@ -116,19 +125,23 @@ pub struct Header {
 #[derive(Debug)]
 pub struct Requirement {
     pub id: Id,
+    pub path: String,
     pub header: Header,
     pub text: String,
+    /// Line of the file on which the text starts.
+    pub text_line: usize,
 }
 
 impl Requirement {
-    pub fn read(path: &Path) -> Result<Self, String> {
+    /// `shown_path` is the path to name in messages.
+    pub fn read(path: &Path, shown_path: &str) -> Result<Self, String> {
         let name = path.file_stem().unwrap_or_default().to_string_lossy();
         let id = name.parse()?;
         let content = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
-        Self::parse(id, &content)
+        Self::parse(id, shown_path, &content)
     }
 
-    fn parse(id: Id, content: &str) -> Result<Self, String> {
+    fn parse(id: Id, path: &str, content: &str) -> Result<Self, String> {
         let content = content.replace("\r\n", "\n") + "\n";
         // The YAML keeps the line break after the opening `---`, so that line numbers in errors match the file.
         let (yaml, text) = content
@@ -137,16 +150,34 @@ impl Requirement {
             .ok_or("the file has to start with a line `---`")?
             .split_once("\n---\n")
             .ok_or("the closing line `---` after the fields is missing")?;
+        let header = parse_yaml(yaml)?;
+        refuse_comments(yaml)?;
+        let blank = &text[..text.len() - text.trim_start().len()];
         Ok(Requirement {
             id,
-            header: parse_yaml(yaml)?,
+            path: path.to_string(),
+            header,
             text: text.trim().to_string(),
+            text_line: yaml.matches('\n').count() + blank.matches('\n').count() + 3,
         })
     }
 }
 
 pub fn parse_yaml<T: serde::de::DeserializeOwned>(yaml: &str) -> Result<T, String> {
     serde_saphyr::from_str(yaml).map_err(|e| e.without_snippet().to_string())
+}
+
+fn refuse_comments(yaml: &str) -> Result<(), String> {
+    for event in Parser::new_from_str(yaml) {
+        let (event, span) = event.map_err(|e| e.to_string())?;
+        if matches!(event, Event::Comment { .. }) {
+            return Err(format!(
+                "everything after ` #` is lost as a comment, put the value in quotes at line {}",
+                span.start.line()
+            ));
+        }
+    }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -158,7 +189,7 @@ mod tests {
     }
 
     fn parse(content: &str) -> Result<Requirement, String> {
-        Requirement::parse(id("FR-LOAN-12"), content)
+        Requirement::parse(id("FR-LOAN-12"), "FR-LOAN-12.md", content)
     }
 
     #[test]
@@ -230,6 +261,22 @@ mod tests {
             error.contains("goal") && error.contains("line 4"),
             "{error}"
         );
+    }
+
+    #[test]
+    fn text_cut_off_as_a_comment_is_refused() {
+        let error =
+            parse("---\nstate: active\ntitle: Desk #4 is closed\n---\nRule.\n").unwrap_err();
+        assert!(error.contains("line 3"), "{error}");
+        let quoted =
+            parse("---\nstate: active\ntitle: \"Desk #4 is closed\"\n---\nRule.\n").unwrap();
+        assert_eq!(quoted.header.title, "Desk #4 is closed");
+    }
+
+    #[test]
+    fn knows_the_line_on_which_the_text_starts() {
+        let content = "---\ntitle: T\nstate: active\n---\n\nRule.\n";
+        assert_eq!(parse(content).unwrap().text_line, 6);
     }
 
     #[test]
