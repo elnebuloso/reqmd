@@ -4,10 +4,10 @@ title: Set up the Rust project with build, tests and local installation
 status: Done
 assignee: []
 created_date: '2026-12-26T19:25:08Z'
-updated_date: '2026-12-26T20:42:56Z'
+updated_date: '2026-12-26T20:44:03Z'
 field_updated_at:
   status: '2026-12-26T20:42:56.216Z'
-  content: '2026-12-26T20:42:56.216Z'
+  content: '2026-12-26T20:44:03.373Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -18,6 +18,7 @@ modified_files:
   - Makefile
   - .github/workflows/ci.yml
   - .gitignore
+  - rust-toolchain.toml
 priority: high
 type: chore
 ordinal: 2000
@@ -59,5 +60,5 @@ The base for all other tasks. `make` targets cover build, test, lint and install
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-The Rust project builds, and make help lists build, test, lint and install. Verified: all targets pass; with a deliberately failing test make install stopped and installed nothing; the installed reqmd --version prints 0.1.0 from another folder; the first GitHub Actions run is green. The CI uses the latest stable Rust, so a new clippy rule can turn it red without a code change.
+The Rust project builds, and make help lists build, test, lint and install. Verified: all targets pass; with a deliberately failing test make install stopped and installed nothing; the installed reqmd --version prints 0.1.0 from another folder; the GitHub Actions run is green. rust-toolchain.toml pins the Rust version for this machine and the CI, so new clippy rules only arrive when the version is raised by hand.
 <!-- SECTION:FINAL_SUMMARY:END -->
