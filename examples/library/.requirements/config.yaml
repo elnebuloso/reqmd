@@ -2,7 +2,7 @@ format: 1
 kinds:
   fr: What the system does
   nfr: How well the system does it
-areas:
+domains:
   loan: Borrowing, extending and returning books
   user: Readers and their accounts
 tags:
