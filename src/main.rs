@@ -1,17 +1,19 @@
 mod check;
+mod create;
 mod project;
 mod related;
 mod requirement;
 
 use std::collections::BTreeMap;
 use std::io::{self, Write};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Args, Parser, Subcommand};
 
 use project::Project;
-use requirement::{Id, Requirement, State, read_draft};
+use related::Related;
+use requirement::{Id, Prefix, Requirement, State, read_draft};
 
 #[derive(Parser)]
 #[command(version, about, arg_required_else_help = true)]
@@ -24,12 +26,22 @@ struct Cli {
 enum Command {
     /// Report everything that violates the file format, for example in a CI
     Check,
+    /// Add a rule, but only after every rule about the same thing was judged
+    Create(CreateArgs),
     /// List requirements, one line each
     List(ListArgs),
     /// Print the 20 rules in force that share the most telling words with a rule, and its direct neighbours
     Related {
         /// An ID such as FR-LOAN-12, or a file such as draft.md with a rule that has no ID yet
         rule: String,
+    },
+    /// Like create, for a draft that names the rules it takes the place of in `replaces`
+    Replace {
+        #[command(flatten)]
+        args: CreateArgs,
+        /// Why the old rules no longer hold, needed if they become `replaced` right away
+        #[arg(long)]
+        reason: Option<String>,
     },
     /// Print requirements in full, with their relations from both sides
     Show {
@@ -55,6 +67,18 @@ struct ListArgs {
     tag: Option<String>,
 }
 
+#[derive(Args)]
+struct CreateArgs {
+    /// File with the new rule in the usual format, outside of .requirements
+    draft: PathBuf,
+    /// Kind and domain of the new rule, such as FR-LOAN
+    #[arg(long)]
+    prefix: Prefix,
+    /// The list with the judgements, which the first run without this option creates
+    #[arg(long)]
+    review: Option<PathBuf>,
+}
+
 struct Output {
     text: String,
     problems: Vec<String>,
@@ -68,8 +92,12 @@ fn main() -> ExitCode {
         .and_then(|mut project| {
             let mut output = match cli.command {
                 Command::Check => check(&mut project),
+                Command::Create(args) => create::create(&project, &args)?,
                 Command::List(args) => list(&project, &args)?,
                 Command::Related { rule } => related(&project, &rule)?,
+                Command::Replace { args, reason } => {
+                    create::replace(&project, &args, reason.as_deref())?
+                }
                 Command::Show { ids } => show(&project, &ids),
             };
             output.problems.append(&mut project.unreadable);
@@ -202,7 +230,7 @@ fn related(project: &Project, rule: &str) -> Result<Output, String> {
 
     let mut problems = Vec::new();
     let related = if let Some(r) = existing {
-        related::find(project, Some(&r.id), &r.header, &r.text)
+        related::find(project, Some(&r.id), &r.header, &r.text, &[])
     } else {
         let (header, text) = read_draft(Path::new(rule)).map_err(|e| format!("{rule}: {e}"))?;
         for id in header.links() {
@@ -210,16 +238,22 @@ fn related(project: &Project, rule: &str) -> Result<Output, String> {
                 problems.push(format!("{rule}: {id} not found"));
             }
         }
-        related::find(project, None, &header, &text)
+        related::find(project, None, &header, &text, &[])
     };
-    let text = format!(
+    Ok(Output {
+        text: render_related(project, &related),
+        problems,
+    })
+}
+
+fn render_related(project: &Project, related: &Related) -> String {
+    format!(
         "=== Best matches, best first: {} ===\n\n{}\n=== Direct neighbours not listed above: {} ===\n\n{}",
         related.matches.len(),
         render_all(project, &related.matches),
         related.neighbours.len(),
         render_all(project, &related.neighbours),
-    );
-    Ok(Output { text, problems })
+    )
 }
 
 fn render_all(project: &Project, requirements: &[&Requirement]) -> String {

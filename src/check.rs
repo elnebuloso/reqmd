@@ -1,7 +1,7 @@
 use std::path::Path;
 
 use crate::project::Project;
-use crate::requirement::{Requirement, State};
+use crate::requirement::{Id, Requirement, State};
 
 /// Returns one message with path and reason for each violation of the file format.
 pub fn run(project: &Project) -> Vec<String> {
@@ -134,29 +134,39 @@ fn links(project: &Project, requirement: &Requirement) -> Vec<String> {
 }
 
 fn replacing(project: &Project, requirement: &Requirement) -> Option<String> {
-    let id = &requirement.id;
-    let successors: Vec<&Requirement> = project
-        .requirements
-        .iter()
-        .filter(|r| r.id != *id && r.header.replaces.contains(id))
-        .collect();
     let state = requirement.header.state;
     if state == State::Replaced {
-        return successors
-            .is_empty()
+        return successors(project, &requirement.id)
+            .next()
+            .is_none()
             .then(|| "is `replaced`, but no other rule names it in `replaces`".to_string());
     }
-    let mut kept = successors
+    let successor = due_successor(project, requirement)?;
+    Some(format!(
+        "is `{state}`, but has to be `replaced`, as {} takes its place",
+        successor.id
+    ))
+}
+
+fn successors<'a>(project: &'a Project, id: &'a Id) -> impl Iterator<Item = &'a Requirement> {
+    project
+        .requirements
         .iter()
+        .filter(move |r| r.id != *id && r.header.replaces.contains(id))
+}
+
+/// A successor that is reason enough for a rule not yet `replaced` to become it now.
+pub fn due_successor<'a>(
+    project: &'a Project,
+    requirement: &'a Requirement,
+) -> Option<&'a Requirement> {
+    let mut kept = successors(project, &requirement.id)
         .filter(|r| r.header.state != State::Discarded)
         .peekable();
-    let first = kept.peek()?.id.to_string();
-    if state == State::Active && kept.any(|r| r.header.state == State::Planned) {
-        return None;
-    }
-    Some(format!(
-        "is `{state}`, but has to be `replaced`, as {first} takes its place"
-    ))
+    let first = *kept.peek()?;
+    let waits =
+        requirement.header.state == State::Active && kept.any(|r| r.header.state == State::Planned);
+    (!waits).then_some(first)
 }
 
 const STEPS: [&str; 3] = ["Given", "When", "Then"];

@@ -109,3 +109,36 @@ impl Library {
         }
     }
 }
+
+impl Library {
+    /// Writes a draft beside `.requirements`.
+    pub fn draft(&self, fields: &str, text: &str) {
+        let content = format!("---\n{fields}\n---\n{text}\n");
+        fs::write(self.folder.join("draft.md"), content).unwrap();
+    }
+
+    /// Writes the list that `create` and `replace` ask for, one `id judgement reason` per entry.
+    pub fn review(&self, entries: &[(&str, &str, &str)]) {
+        let entry = |(id, judgement, reason): &(&str, &str, &str)| {
+            format!("- id: {id}\n  judgement: {judgement}\n  reason: {reason}\n")
+        };
+        let list: String = entries.iter().map(entry).collect();
+        fs::write(self.folder.join("list.yaml"), list).unwrap();
+    }
+
+    pub fn read(&self, path: &str) -> String {
+        fs::read_to_string(self.folder.join(path)).unwrap()
+    }
+
+    /// Path and content of every file of the project.
+    pub fn requirements(&self) -> Vec<(PathBuf, String)> {
+        let folder = self.folder.join(".requirements/fr");
+        let mut files: Vec<PathBuf> = fs::read_dir(folder)
+            .unwrap()
+            .map(|entry| entry.unwrap().path())
+            .collect();
+        files.sort();
+        let read = |path: PathBuf| (path.clone(), fs::read_to_string(path).unwrap());
+        files.into_iter().map(read).collect()
+    }
+}

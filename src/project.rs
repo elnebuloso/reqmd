@@ -14,7 +14,7 @@ struct Schema {
     schema: String,
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Config {
     #[serde(rename = "schema")]
@@ -25,6 +25,7 @@ pub struct Config {
     pub tags: BTreeMap<String, String>,
 }
 
+#[derive(Clone)]
 pub struct Project {
     pub config_path: String,
     pub config: Config,

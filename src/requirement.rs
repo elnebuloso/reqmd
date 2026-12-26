@@ -71,6 +71,35 @@ impl fmt::Display for Id {
     }
 }
 
+/// The part of an ID before the number, such as `FR-LOAN`.
+#[derive(Clone, Debug)]
+pub struct Prefix(Id);
+
+impl Prefix {
+    pub fn next_id<'a>(&self, used: impl Iterator<Item = &'a Id>) -> Id {
+        let Prefix(Id { kind, domain, .. }) = self;
+        let highest = used
+            .filter(|id| id.kind == *kind && id.domain == *domain)
+            .map(|id| id.number)
+            .max();
+        Id {
+            number: highest.unwrap_or(0) + 1,
+            ..self.0.clone()
+        }
+    }
+}
+
+impl FromStr for Prefix {
+    type Err = String;
+
+    fn from_str(text: &str) -> Result<Self, String> {
+        let id = format!("{text}-0").parse();
+        id.map(Prefix).map_err(|_| {
+            format!("`{text}` is not the start of an ID, expected a form like `FR-LOAN`")
+        })
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, ValueEnum)]
 #[serde(rename_all = "lowercase")]
 pub enum State {
@@ -99,7 +128,7 @@ impl fmt::Display for State {
     }
 }
 
-#[derive(Debug, Default, Deserialize)]
+#[derive(Clone, Debug, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Relations {
     #[serde(default)]
@@ -108,7 +137,7 @@ pub struct Relations {
     pub uses: Vec<Id>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Header {
     pub title: String,
@@ -130,7 +159,7 @@ impl Header {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Requirement {
     pub id: Id,
     pub path: String,
@@ -149,7 +178,7 @@ impl Requirement {
         Self::parse(id, shown_path, &content)
     }
 
-    fn parse(id: Id, path: &str, content: &str) -> Result<Self, String> {
+    pub fn parse(id: Id, path: &str, content: &str) -> Result<Self, String> {
         let (header, text, text_line) = parse_content(content)?;
         Ok(Requirement {
             id,
@@ -183,6 +212,33 @@ fn parse_content(content: &str) -> Result<(Header, String, usize), String> {
     let blank = &text[..text.len() - text.trim_start().len()];
     let text_line = yaml.matches('\n').count() + blank.matches('\n').count() + 3;
     Ok((header, text.trim().to_string(), text_line))
+}
+
+/// Changes the state of a rule that has no `reason` yet and keeps everything else in the file as it is.
+pub fn with_state(content: &str, state: State, reason: &str) -> Result<String, String> {
+    let line = content
+        .split_inclusive('\n')
+        .skip(1)
+        .take_while(|line| line.trim_end() != "---")
+        .find(|line| line.starts_with("state:"))
+        .ok_or("no line starts with `state:`")?;
+    let line_break = if line.ends_with("\r\n") { "\r\n" } else { "\n" };
+    let quoted = reason.replace('\'', "''");
+    let fields = format!("state: {state}{line_break}reason: '{quoted}'{line_break}");
+    let start = line.as_ptr() as usize - content.as_ptr() as usize;
+    let changed = format!(
+        "{}{fields}{}",
+        &content[..start],
+        &content[start + line.len()..]
+    );
+
+    let (header, ..) = parse_content(&changed)?;
+    if header.state != state || header.reason.as_deref() != Some(reason) {
+        return Err(
+            "the state and the reason cannot be written, the reason has to be one line".into(),
+        );
+    }
+    Ok(changed)
 }
 
 pub fn parse_yaml<T: serde::de::DeserializeOwned>(yaml: &str) -> Result<T, String> {
@@ -224,6 +280,35 @@ mod tests {
     #[test]
     fn ids_sort_by_number() {
         assert!(id("FR-LOAN-2") < id("FR-LOAN-10"));
+    }
+
+    #[test]
+    fn the_next_id_counts_per_prefix_from_the_highest_number() {
+        let used = ["FR-LOAN-02", "FR-LOAN-09", "FR-USER-30", "NFR-LOAN-40"].map(id);
+        let next = |prefix: &str| prefix.parse::<Prefix>().unwrap().next_id(used.iter());
+        assert_eq!(next("FR-LOAN"), id("FR-LOAN-10"));
+        assert_eq!(next("NFR-USER"), id("NFR-USER-01"));
+        for text in ["", "FR", "fr-loan", "FR-LOAN-12"] {
+            assert!(text.parse::<Prefix>().is_err(), "{text}");
+        }
+    }
+
+    #[test]
+    fn a_new_state_changes_nothing_else_in_the_file() {
+        let content = "---\r\ntitle: T\r\nstate: planned\r\ntags: [a]\r\n---\r\nstate: x\r\n";
+        assert_eq!(
+            with_state(content, State::Replaced, "It's #1: \"new\"").unwrap(),
+            "---\r\ntitle: T\r\nstate: replaced\r\nreason: 'It''s #1: \"new\"'\r\ntags: [a]\r\n---\r\nstate: x\r\n"
+        );
+    }
+
+    #[test]
+    fn a_state_that_cannot_be_changed_safely_is_refused() {
+        let change = |content, reason| with_state(content, State::Replaced, reason);
+        let plain = "---\ntitle: T\nstate: active\n---\nRule.\n";
+        assert!(change(plain, "two\nlines").is_err());
+        assert!(change("---\n{title: T, state: active}\n---\nstate:\n", "R").is_err());
+        assert!(change("---\ntitle: T\nstate:\n  active\n---\nRule.\n", "R").is_err());
     }
 
     #[test]

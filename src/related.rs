@@ -14,12 +14,19 @@ pub struct Related<'a> {
     pub neighbours: Vec<&'a Requirement>,
 }
 
-/// Finds the rules in force that are about the same thing. `id` is missing for a draft.
-pub fn find<'a>(project: &'a Project, id: Option<&Id>, header: &Header, text: &str) -> Related<'a> {
+/// Finds the rules in force about the same thing, except those to `leave_out`. `id` is missing for a draft.
+pub fn find<'a>(
+    project: &'a Project,
+    id: Option<&Id>,
+    header: &Header,
+    text: &str,
+    leave_out: &[Id],
+) -> Related<'a> {
     let others: Vec<&Requirement> = project
         .requirements
         .iter()
-        .filter(|r| Some(&r.id) != id && !r.header.state.no_longer_holds())
+        .filter(|r| Some(&r.id) != id && !leave_out.contains(&r.id))
+        .filter(|r| !r.header.state.no_longer_holds())
         .collect();
     let texts: Vec<String> = others
         .iter()
