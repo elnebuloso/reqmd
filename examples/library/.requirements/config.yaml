@@ -1,4 +1,4 @@
-format: 1
+schema: v1
 kinds:
   fr: What the system does
   nfr: How well the system does it
