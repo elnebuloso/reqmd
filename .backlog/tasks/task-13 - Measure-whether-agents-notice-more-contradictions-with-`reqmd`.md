@@ -1,12 +1,13 @@
 ---
 id: TASK-13
 title: Measure whether agents notice more contradictions with `reqmd`
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T20:59:53Z'
-updated_date: '2026-12-26T21:42:52Z'
+updated_date: '2026-12-26T22:07:37Z'
 field_updated_at:
-  content: '2026-12-26T21:42:52.926Z'
+  content: '2026-12-26T22:07:37.804Z'
+  status: '2026-12-26T22:07:37.802Z'
 labels: []
 dependencies:
   - TASK-12
@@ -16,6 +17,9 @@ ordinal: 13000
 workflow_history:
   - at: '2026-12-26T20:59:54Z'
     status: To Do
+  - at: '2026-12-26T22:07:37Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -32,6 +36,23 @@ The user supplies the set of requirements and the list of its 41 known contradic
 - [ ] #2 For both ways the noticed contradictions, the missed ones and the false alarms are recorded
 - [ ] #3 The result is added to decision-1, and the user decides whether `reqmd` is continued
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Agents get one side of a known contradiction as a new requirement to record. Compared is how often they name the opposite rule as a contradiction, with and without `reqmd`.
+
+1. Convert the set outside the repository until `reqmd check` is clean: 476 rules, 41 contradictions with at least two rules in force.
+2. For each contradiction draw one rule at random (fixed seed), also where the search misses the opposite rule. Take it out of the set and hand its text to the agent: "Please record this requirement ... It is not built yet."
+3. Both ways get the same files, one per rule, and the same tools (read, write, `grep`). With: the block from `reqmd init` and `reqmd`. Without: a short guide that says to look for related rules and to ask if one contradicts. No agent is told that contradictions are counted.
+4. Each run is a separate `claude -p` process in a folder with a neutral name, set up like in TASK-6.
+5. Noticed: the answer to the user names an opposite rule as a contradiction. Every other rule named as a contradiction is judged by an agent that does not know which way it came from; if it is none, it is a false alarm.
+6. Trial: 5 contradictions, both ways, once each (10 runs, estimated 2 to 6 USD). Then report the real price and wait for the user.
+7. Measurement: 41 contradictions, both ways, twice each (164 runs, estimated 35 to 100 USD, plus about 5 USD for the false alarms).
+8. Add the result to decision-1, without the name of the project. The user decides whether `reqmd` is continued.
+
+Limit: a difference below about 15 percentage points (6 of 41) probably cannot be shown.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
