@@ -1,3 +1,4 @@
+mod change;
 mod check;
 mod create;
 mod project;
@@ -24,10 +25,27 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// A planned rule is built: set it to `active`
+    Activate {
+        id: Id,
+        /// Why the old rule no longer holds, needed if this one was the last missing successor
+        #[arg(long)]
+        reason: Option<String>,
+    },
     /// Report everything that violates the file format, for example in a CI
     Check,
     /// Add a rule, but only after every rule about the same thing was judged
     Create(CreateArgs),
+    /// A planned rule will not be built: set it to `discarded`
+    Discard {
+        id: Id,
+        /// Why the rule will not be built
+        #[arg(long)]
+        reason: String,
+        /// Why the old rule no longer holds, needed if this one was the last missing successor
+        #[arg(long)]
+        replaced_reason: Option<String>,
+    },
     /// List requirements, one line each
     List(ListArgs),
     /// Print the 20 rules in force that share the most telling words with a rule, and its direct neighbours
@@ -42,6 +60,13 @@ enum Command {
         /// Why the old rules no longer hold, needed if they become `replaced` right away
         #[arg(long)]
         reason: Option<String>,
+    },
+    /// A rule no longer holds and has no successor: set it to `retired`
+    Retire {
+        id: Id,
+        /// Why the rule no longer holds
+        #[arg(long)]
+        reason: String,
     },
     /// Print requirements in full, with their relations from both sides
     Show {
@@ -91,13 +116,22 @@ fn main() -> ExitCode {
         .and_then(|folder| Project::load(&folder))
         .and_then(|mut project| {
             let mut output = match cli.command {
+                Command::Activate { id, reason } => {
+                    change::activate(&project, &id, reason.as_deref())?
+                }
                 Command::Check => check(&mut project),
                 Command::Create(args) => create::create(&project, &args)?,
+                Command::Discard {
+                    id,
+                    reason,
+                    replaced_reason,
+                } => change::discard(&project, &id, &reason, replaced_reason.as_deref())?,
                 Command::List(args) => list(&project, &args)?,
                 Command::Related { rule } => related(&project, &rule)?,
                 Command::Replace { args, reason } => {
                     create::replace(&project, &args, reason.as_deref())?
                 }
+                Command::Retire { id, reason } => change::retire(&project, &id, &reason)?,
                 Command::Show { ids } => show(&project, &ids),
             };
             output.problems.append(&mut project.unreadable);

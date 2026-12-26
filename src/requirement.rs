@@ -215,7 +215,7 @@ fn parse_content(content: &str) -> Result<(Header, String, usize), String> {
 }
 
 /// Changes the state of a rule that has no `reason` yet and keeps everything else in the file as it is.
-pub fn with_state(content: &str, state: State, reason: &str) -> Result<String, String> {
+pub fn with_state(content: &str, state: State, reason: Option<&str>) -> Result<String, String> {
     let line = content
         .split_inclusive('\n')
         .skip(1)
@@ -223,8 +223,10 @@ pub fn with_state(content: &str, state: State, reason: &str) -> Result<String, S
         .find(|line| line.starts_with("state:"))
         .ok_or("no line starts with `state:`")?;
     let line_break = if line.ends_with("\r\n") { "\r\n" } else { "\n" };
-    let quoted = reason.replace('\'', "''");
-    let fields = format!("state: {state}{line_break}reason: '{quoted}'{line_break}");
+    let mut fields = format!("state: {state}{line_break}");
+    if let Some(reason) = reason {
+        fields += &format!("reason: '{}'{line_break}", reason.replace('\'', "''"));
+    }
     let start = line.as_ptr() as usize - content.as_ptr() as usize;
     let changed = format!(
         "{}{fields}{}",
@@ -233,7 +235,7 @@ pub fn with_state(content: &str, state: State, reason: &str) -> Result<String, S
     );
 
     let (header, ..) = parse_content(&changed)?;
-    if header.state != state || header.reason.as_deref() != Some(reason) {
+    if header.state != state || header.reason.as_deref() != reason {
         return Err(
             "the state and the reason cannot be written, the reason has to be one line".into(),
         );
@@ -297,14 +299,23 @@ mod tests {
     fn a_new_state_changes_nothing_else_in_the_file() {
         let content = "---\r\ntitle: T\r\nstate: planned\r\ntags: [a]\r\n---\r\nstate: x\r\n";
         assert_eq!(
-            with_state(content, State::Replaced, "It's #1: \"new\"").unwrap(),
+            with_state(content, State::Replaced, Some("It's #1: \"new\"")).unwrap(),
             "---\r\ntitle: T\r\nstate: replaced\r\nreason: 'It''s #1: \"new\"'\r\ntags: [a]\r\n---\r\nstate: x\r\n"
         );
     }
 
     #[test]
+    fn a_state_that_holds_gets_no_reason() {
+        let content = "---\nstate: planned\ntitle: T\n---\nRule.\n";
+        assert_eq!(
+            with_state(content, State::Active, None).unwrap(),
+            "---\nstate: active\ntitle: T\n---\nRule.\n"
+        );
+    }
+
+    #[test]
     fn a_state_that_cannot_be_changed_safely_is_refused() {
-        let change = |content, reason| with_state(content, State::Replaced, reason);
+        let change = |content, reason| with_state(content, State::Replaced, Some(reason));
         let plain = "---\ntitle: T\nstate: active\n---\nRule.\n";
         assert!(change(plain, "two\nlines").is_err());
         assert!(change("---\n{title: T, state: active}\n---\nstate:\n", "R").is_err());

@@ -4,9 +4,10 @@ use std::path::Path;
 
 use serde::Deserialize;
 
+use crate::change::Change;
 use crate::project::Project;
-use crate::requirement::{Header, Id, Requirement, State, parse_yaml, with_state};
-use crate::{CreateArgs, Output, check, related, render_related};
+use crate::requirement::{Header, Id, Requirement, State, parse_yaml};
+use crate::{CreateArgs, Output, related, render_related};
 
 #[derive(Clone, Copy, PartialEq, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -85,13 +86,6 @@ struct Draft {
 
 fn read(project: &Project, args: &CreateArgs) -> Result<Draft, String> {
     let shown = args.draft.display();
-    // A match or a number that is taken could hide in a file that cannot be read.
-    if !project.unreadable.is_empty() {
-        return Err(format!(
-            "nothing written, these files have to be readable first:\n{}",
-            project.unreadable.join("\n")
-        ));
-    }
     let content = fs::read_to_string(&args.draft).map_err(|e| format!("{shown}: {e}"))?;
     let id = args
         .prefix
@@ -116,7 +110,7 @@ fn write_if_judged(
     draft: &Draft,
     reason: Option<&str>,
 ) -> Result<Output, String> {
-    let change = Change::prepare(project, args, draft, reason)?;
+    let change = prepare(project, args, draft, reason)?;
 
     let header = &draft.rule.header;
     let related = related::find(project, None, header, &draft.rule.text, &header.replaces);
@@ -148,7 +142,7 @@ fn write_if_judged(
             problems,
         });
     }
-    let text = change.write(draft)?;
+    let text = write(change, draft)?;
     Ok(Output {
         text,
         problems: Vec::new(),
@@ -214,98 +208,37 @@ fn obstacles(
     Ok(problems)
 }
 
-/// What is written besides the new rule, checked before anything is.
-struct Change {
-    /// Path and new content of each rule that becomes `replaced`.
-    replaced: Vec<(String, String)>,
-    notes: Vec<String>,
+/// Checks everything that is written besides the new rule and the new rule itself.
+fn prepare(
+    project: &Project,
+    args: &CreateArgs,
+    draft: &Draft,
+    reason: Option<&str>,
+) -> Result<Change, String> {
+    let new = &draft.rule;
+    let mut change = Change::new(project)?;
+    change.after.requirements.push(new.clone());
+    change.after.requirements.sort_by(|a, b| a.id.cmp(&b.id));
+    change.replace_due(&new.header.replaces, reason, "--reason")?;
+    let problems = change.problems(&new.path);
+    if !problems.is_empty() {
+        let shown = args.draft.display();
+        let lines: Vec<String> = problems.iter().map(|p| format!("{shown}{p}")).collect();
+        return Err(lines.join("\n"));
+    }
+    Ok(change)
 }
 
-impl Change {
-    fn prepare(
-        project: &Project,
-        args: &CreateArgs,
-        draft: &Draft,
-        reason: Option<&str>,
-    ) -> Result<Self, String> {
-        let shown = args.draft.display();
-        let new = &draft.rule;
-        let mut after = project.clone();
-        after.requirements.push(new.clone());
-        after.requirements.sort_by(|a, b| a.id.cmp(&b.id));
-
-        let mut replaced = Vec::new();
-        let mut notes = Vec::new();
-        let mut due = Vec::new();
-        for old in project
-            .requirements
-            .iter()
-            .filter(|r| new.header.replaces.contains(&r.id) && r.header.state != State::Replaced)
-        {
-            let Requirement { id, path, .. } = old;
-            if check::due_successor(&after, old).is_none() {
-                notes.push(format!(
-                    "{id} stays `active` until all rules that take its place are `active`"
-                ));
-                continue;
-            }
-            let reason = reason
-                .map(str::trim)
-                .filter(|r| !r.is_empty())
-                .ok_or(format!(
-                    "{id} becomes `replaced` right away, say why with `--reason`"
-                ))?;
-            let content = fs::read_to_string(path)
-                .map_err(|e| e.to_string())
-                .and_then(|content| with_state(&content, State::Replaced, reason))
-                .map_err(|e| format!("{path}: {e}"))?;
-            replaced.push((path.clone(), content));
-            notes.push(format!("{id} is now `replaced`"));
-            due.push(id);
-        }
-        for rule in &mut after.requirements {
-            if due.contains(&&rule.id) {
-                rule.header.state = State::Replaced;
-            }
-        }
-
-        let problems: Vec<String> = check::run(&after)
-            .iter()
-            .filter_map(|problem| problem.strip_prefix(&new.path))
-            .map(|rest| format!("{shown}{rest}"))
-            .collect();
-        if !problems.is_empty() {
-            return Err(problems.join("\n"));
-        }
-
-        for rule in &after.requirements {
-            let relations = &rule.header.relations;
-            for id in relations.exception_to.iter().chain(&relations.uses) {
-                if due.contains(&id) && !rule.header.state.no_longer_holds() {
-                    notes.push(format!(
-                        "{} still refers to {id}, point it to the new rule or remove the link",
-                        rule.id
-                    ));
-                }
-            }
-        }
-        Ok(Change { replaced, notes })
+/// Returns what was done.
+fn write(change: Change, draft: &Draft) -> Result<String, String> {
+    let Requirement { id, path, .. } = &draft.rule;
+    if let Some(folder) = Path::new(path).parent() {
+        fs::create_dir_all(folder).map_err(|e| format!("{}: {e}", folder.display()))?;
     }
-
-    /// Returns what was done.
-    fn write(self, draft: &Draft) -> Result<String, String> {
-        let Requirement { id, path, .. } = &draft.rule;
-        if let Some(folder) = Path::new(path).parent() {
-            fs::create_dir_all(folder).map_err(|e| format!("{}: {e}", folder.display()))?;
-        }
-        write_new(Path::new(path), &draft.content)?;
-        for (path, content) in &self.replaced {
-            fs::write(path, content).map_err(|e| format!("{path}: {e}"))?;
-        }
-        let mut lines = vec![format!("created {id}: {path}")];
-        lines.extend(self.notes);
-        Ok(lines.join("\n") + "\n")
-    }
+    write_new(Path::new(path), &draft.content)?;
+    let mut lines = vec![format!("created {id}: {path}")];
+    lines.extend(change.write()?);
+    Ok(lines.join("\n") + "\n")
 }
 
 /// Never overwrites a file.
