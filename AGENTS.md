@@ -10,6 +10,8 @@ tools were rejected: `backlog decision list`. The file format: `docs/file-format
   after all tests are green.
 - **`reqmd` knows no project that uses it.** No name, requirement or special case of one goes into code, tests, docs,
   tasks or commits; examples are made up.
+- **A changed command changes its descriptions too.** Whoever adds or changes a command adapts `src/agent-instructions.md` and
+  `README.md` in the same commit. A test only notices a command that is missing in the instructions.
 - **Settle one decision at a time with the user.** Explain it in plain words with a short example, recommend one option and
   end with a single question. No list of open points at once.
 

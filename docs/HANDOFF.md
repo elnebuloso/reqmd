@@ -31,9 +31,3 @@
 - **11 der 33 findbaren Widersprüche** erkannte kein Lauf mit irgendeiner Anleitung. Ob sie aus den Texten allein erkennbar sind, ist
   ungeprüft.
 - Die Sammlung gehört nie ins Repository, auch nicht als Testdaten. Hinein kommt nur das Messergebnis, ohne Namen des Projekts.
-
-## Regelvorschläge
-
-1. Zieldatei `AGENTS.md`, in die Liste oben:
-   > **A changed command changes its descriptions too.** Whoever adds or changes a command adapts `src/agent-instructions.md` and
-   > `README.md` in the same commit. A test only notices a command that is missing in the instructions.
