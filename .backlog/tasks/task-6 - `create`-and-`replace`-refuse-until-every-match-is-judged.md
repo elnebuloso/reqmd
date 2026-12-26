@@ -4,9 +4,9 @@ title: '`create` and `replace` refuse until every match is judged'
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:15Z'
-updated_date: '2026-12-26T19:45:47Z'
+updated_date: '2026-12-26T20:56:29Z'
 field_updated_at:
-  content: '2026-12-26T19:45:47.916Z'
+  content: '2026-12-26T20:56:29.008Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -25,15 +25,28 @@ workflow_history:
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Decided: nothing is written while a match of `related` is not judged. A mere hint is easily skipped.
 
-**Proposed flow:** `reqmd create draft.md` prints the matches and writes a list to fill in. The agent judges each match with one sentence of reasoning: `compatible`, `duplicate` or `contradicts`. `reqmd create draft.md --review <list>` searches again and writes only if every match is `compatible`. A `duplicate` names the other ID instead of repeating the rule, a `contradicts` is a question for the user.
+**Flow:** `reqmd create draft.md` prints the matches and writes a list to fill in, with every judgement left empty. The agent gives each match one of four judgements:
 
-The same holds for `replace` and for changing the text of a rule. The tool sees that something was judged, not that the judgement is right.
+| Judgement | Meaning | Reason |
+| --- | --- | --- |
+| `compatible` | both rules can hold at the same time | one sentence that says why |
+| `unrelated` | the two rules can never concern the same situation; in doubt it is `compatible` | none |
+| `duplicate` | the rule exists already, names the other ID | one sentence |
+| `contradicts` | both cannot hold, a question for the user | one sentence |
+
+`reqmd create draft.md --review <list>` searches again and writes only if every match is `compatible` or `unrelated`. A rule that is linked to the draft by a relation cannot be `unrelated`.
+
+The same holds for `replace`. The tool sees that something was judged, not that the judgement is right.
+
+**Why `unrelated`:** the search always returns 20 matches, even if few fit. Without it, an agent has to invent a reason for rules that have nothing to do with the new one. That this leads to empty phrases is a guess.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `create` writes nothing while a match is unjudged, lacks a reason, or is judged `duplicate` or `contradicts`
-- [ ] #2 `replace` creates the successor and links both, with the same refusal
-- [ ] #3 A new requirement gets the next ID never used before in its prefix
-- [ ] #4 A command changes the text of an existing rule after the same review
+- [ ] #1 `create` writes nothing while a match is unjudged, is judged `duplicate` or `contradicts`, or lacks a reason without being `unrelated`
+- [ ] #2 `create` rejects `unrelated` for a rule that is linked to the draft by a relation
+- [ ] #3 `replace` creates the successor and links both, with the same refusal
+- [ ] #4 A new requirement gets the next ID never used before in its prefix
+- [ ] #5 A command changes the text of an existing rule after the same review
+- [ ] #6 With the measured set of TASK-5, agents judge the full lists of the 32 findable contradictions several times with and without `unrelated`; found contradictions and false alarms are recorded, and `unrelated` stays only if agents do not miss more with it
 <!-- AC:END -->
