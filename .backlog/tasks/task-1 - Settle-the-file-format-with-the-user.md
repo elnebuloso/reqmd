@@ -4,9 +4,9 @@ title: Settle the file format with the user
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:06Z'
-updated_date: '2026-12-26T19:45:47Z'
+updated_date: '2026-12-26T19:49:46Z'
 field_updated_at:
-  content: '2026-12-26T19:45:47.649Z'
+  content: '2026-12-26T19:49:46.799Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -60,7 +60,9 @@ The folder is the first part of the ID in lower case. The same ID always lands i
 
 **No review mark, decided:** a file does not record that its text was reviewed. Git shows every change, and a mark would prove only that the tool ran. So a typo is simply corrected in the file. The instructions for agents say that a change of meaning goes through `reqmd`.
 
-**Draft to talk about:**
+**Verification, decided:** the optional field `verification` says how a rule is checked when no test names its ID, such as `verification: Load test, measured at the server`. Measurable requirements use the same format as all others.
+
+**Example:**
 
 ```markdown
 ---
@@ -80,9 +82,7 @@ A reader MUST NOT extend a loan while someone else has reserved the book.
 - **Then** it is refused, and the due date stays the same
 ```
 
-**Open questions**
-
-1. **How do measurable requirements look, such as response times?** Recommendation: the same file with another ID prefix, no fields of their own.
+**Next:** the user wants to go through all of this once more with a fresh head before anything is built. Only then the format gets its description in the repository.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
