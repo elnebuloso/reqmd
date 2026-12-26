@@ -4,6 +4,9 @@ title: '`init` and `agent-instructions` make a project ready for agents'
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:24Z'
+updated_date: '2026-12-26T20:59:14Z'
+field_updated_at:
+  content: '2026-12-26T20:59:14.011Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -25,8 +28,10 @@ The guide for agents ships with the tool and so always fits the installed versio
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `reqmd init` creates `.requirements` with its configuration
+- [ ] #1 `reqmd init` creates `.requirements` with a `config.yaml` that has `schema: v1`, the kinds `fr` and `nfr`, and no domains yet; an existing configuration stays as it is
 - [ ] #2 It adds a short block between `<!-- REQMD GUIDELINES START -->` and `<!-- REQMD GUIDELINES END -->` to `AGENTS.md`, and running it again changes nothing outside the block
 - [ ] #3 `reqmd agent-instructions` explains how to find, write, change and check requirements
-- [ ] #4 A fresh agent with only these instructions writes a requirement correctly
+- [ ] #4 The instructions tell the agent to propose fitting domains and to let the user confirm them before the first rule is written
+- [ ] #5 The instructions say that a change of meaning needs `replace`, and that all successors of a split rule are written before the first one is built
+- [ ] #6 A fresh agent with only these instructions writes a requirement correctly
 <!-- AC:END -->
