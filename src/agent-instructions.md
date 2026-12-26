@@ -61,8 +61,16 @@ end your work with the proposal. The same holds for a new kind or tag.
    number, unless a judgement forbids it.
 5. Delete the draft and the list.
 
-If a rule contradicts the draft, stop and ask the user which of the two holds. If one says the same already, tell the user and
-do not write the rule again. Change a judgement only if you were wrong about the rules, never just to get past the refusal.
+If a rule contradicts the draft, stop and ask the user which of the two holds. **Ask before you write** also if the two fit
+only when one of them is read in a certain way, or if the existing rule would have to be adapted. Say which reading you
+suggest. Do not write the rule first and mention it afterwards.
+
+For example, a rule says "The desk offers two services: borrowing and returning", and the draft adds reserving. That is
+`contradicts`, although the old rule only seems to need an addition. A detail that neither rule mentions is no reason to ask.
+
+Put the answer into the rules, not only into the judgement: word the draft so that only one reading is left, name the rule in
+`exception_to`, or change the old rule as described below. Then judge again. Never change a judgement just to get past the
+refusal. If a rule says the same already, tell the user and do not write it again.
 
 ## Change a rule
 

@@ -29,13 +29,16 @@ struct Entry {
 const GUIDE: &str = "\
 # For every rule below, first think of a concrete case in which both the draft and the rule apply, and work out what each
 # of them demands in it. Then judge the rule and run the same command again with `--review` and this file.
-#   compatible   both demands can be met in that case; the reason names the case and what each of the two demands, such as
-#                \"Ben extends a loan nobody has reserved: the draft allows it, the rule only forbids it for reserved books\"
+#   compatible   both demands can be met in that case, with both rules exactly as they are written, or the draft names the
+#                rule in `exception_to` as an exception the user wants; the reason names the case and what each of the two
+#                demands, such as \"Ben extends a loan nobody has reserved: the draft allows it, the rule only forbids it for
+#                reserved books\"
 #   unrelated    there is no such case, the two can never concern the same situation, needs no reason; in doubt it is
 #                compatible
 #   duplicate    this rule says the same already, with a reason
-#   contradicts  there is a case in which both demands cannot be met, even if it is a rare one; the reason names it; this is
-#                a question for the user
+#   contradicts  there is a case in which both demands cannot be met, even if it is a rare one, or they fit only if one of
+#                the two is read in a certain way or adapted, such as a list that lacks what the draft adds; the reason
+#                names it; this is a question for the user
 ";
 
 pub fn create(project: &Project, args: &CreateArgs) -> Result<Output, String> {
