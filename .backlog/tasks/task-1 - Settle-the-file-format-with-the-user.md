@@ -4,9 +4,9 @@ title: Settle the file format with the user
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:06Z'
-updated_date: '2026-12-26T19:34:17Z'
+updated_date: '2026-12-26T19:36:01Z'
 field_updated_at:
-  content: '2026-12-26T19:34:17.152Z'
+  content: '2026-12-26T19:36:01.399Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -25,7 +25,7 @@ Everything else reads or writes this format, so the user decides it field by fie
 
 **Decided:** Markdown with frontmatter, one file per requirement. The rule and its scenarios stay free text. `goal` names the one aim a rule serves, from a short fixed list each project defines. Relations are peers with a kind and a direction, not parents and children: `exception_to`, `uses`, `delimits` ("for X, Y applies"). A relation is written once and shown from both sides.
 
-**IDs, decided:** readable, a prefix and a number such as `FA-LOAN-12`, never given twice and never renamed. No UUIDs: people and agents write IDs in tests, commits and conversations. The file is named after the ID, so two branches that take the same number conflict in Git when they are merged, and one of them gets a new number.
+**IDs, decided:** readable, a prefix and a number such as `FR-LOAN-12`, never given twice and never renamed. No UUIDs: people and agents write IDs in tests, commits and conversations. The file is named after the ID, so two branches that take the same number conflict in Git when they are merged, and one of them gets a new number.
 
 **Layout, decided:** one folder per kind of requirement next to the configuration, no folders per area:
 
@@ -40,20 +40,22 @@ The folder is the first part of the ID in lower case. The same ID always lands i
 
 **Configuration, decided:** YAML, not TOML. The frontmatter is YAML already, so one syntax and one parser are enough.
 
+**Kinds, decided:** a new project starts with `FR` and `NFR`. They are set in the configuration, so a project with other abbreviations keeps its IDs.
+
 **States, decided:** `planned`, `active`, `replaced`, `retired`, `discarded`, a plain enum. `retired` and `discarded` require a field `reason`.
 
-**Replacing, decided:** the new rule names the old one in `replaces: [FA-LOAN-12]`, and the tool shows it from both sides. One rule can be split into several, and several merged into one. The old rule stays `active` until all its successors are built, then the tool sets it to `replaced`. The successors together restate everything of the old rule that still holds; the tool cannot check that, so the instructions for agents demand it.
+**Replacing, decided:** the new rule names the old one in `replaces: [FR-LOAN-12]`, and the tool shows it from both sides. One rule can be split into several, and several merged into one. The old rule stays `active` until all its successors are built, then the tool sets it to `replaced`. The successors together restate everything of the old rule that still holds; the tool cannot check that, so the instructions for agents demand it.
 
 **Draft to talk about:**
 
 ```markdown
 ---
-id: FA-LOAN-12
+id: FR-LOAN-12
 title: A reserved book cannot be extended
 state: active
 goal: fair-access
 relations:
-  exception_to: [FA-LOAN-03]
+  exception_to: [FR-LOAN-03]
 reviewed: 3f9a1c
 ---
 A reader MUST NOT extend a loan while someone else has reserved the book.
@@ -64,8 +66,7 @@ A reader MUST NOT extend a loan while someone else has reserved the book.
 
 **Open questions**
 
-3. **Which kinds does a new project start with?** Recommendation: `FR` and `NFR`, the usual English abbreviations of functional and non-functional requirement. The kinds are set in the configuration, so a project with other abbreviations keeps its IDs.
-4. **Where do ID prefixes, areas and goals live?** Recommendation: `.requirements/config.yml`, which also holds a format version, so an old `reqmd` refuses a newer format instead of damaging it.
+4. **What does `config.yml` hold?** Recommendation: `format`, the version of the file format, so an old `reqmd` refuses a newer one instead of damaging it; `kinds`; `areas`, the middle part of the ID with one sentence on what belongs there, so an agent picks the right one and `check` finds a mistyped one; `goals`, each with one sentence.
 5. **Is exactly one goal required?** Recommendation: yes, the most important one.
 6. **Does `subjects` belong in the format?** It is unproven that it finds more than a word search. Recommendation: leave it out until a measurement shows it helps.
 7. **What does `reviewed` hold?** Recommendation: a short hash of title and text, so a change without a review is noticed.
