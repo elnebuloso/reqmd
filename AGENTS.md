@@ -1,3 +1,11 @@
+# Agent Guide
+
+- **Commit and push to `origin` without asking.** This replaces the rule never to push on your own. Never force-push,
+  amend pushed commits or hard-reset.
+- **Install only what passed:** `reqmd` is used by other projects on this machine, so a version is installed there only
+  after all tests are green.
+- **`reqmd` knows no project that uses it.** No name, requirement or special case of one goes into code, tests, docs,
+  tasks or commits; examples are made up.
 
 <!-- BACKLOG.MD GUIDELINES START -->
 <!-- backlog.md-instructions-version: 2.0.0 -->
