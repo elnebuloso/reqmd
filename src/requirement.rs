@@ -122,6 +122,14 @@ pub struct Header {
     pub replaces: Vec<Id>,
 }
 
+impl Header {
+    /// All rules this one names, whatever the relation.
+    pub fn links(&self) -> impl Iterator<Item = &Id> {
+        let Relations { exception_to, uses } = &self.relations;
+        exception_to.iter().chain(uses).chain(&self.replaces)
+    }
+}
+
 #[derive(Debug)]
 pub struct Requirement {
     pub id: Id,
@@ -142,25 +150,39 @@ impl Requirement {
     }
 
     fn parse(id: Id, path: &str, content: &str) -> Result<Self, String> {
-        let content = content.replace("\r\n", "\n") + "\n";
-        // The YAML keeps the line break after the opening `---`, so that line numbers in errors match the file.
-        let (yaml, text) = content
-            .strip_prefix("---")
-            .filter(|rest| rest.starts_with('\n'))
-            .ok_or("the file has to start with a line `---`")?
-            .split_once("\n---\n")
-            .ok_or("the closing line `---` after the fields is missing")?;
-        let header = parse_yaml(yaml)?;
-        refuse_comments(yaml)?;
-        let blank = &text[..text.len() - text.trim_start().len()];
+        let (header, text, text_line) = parse_content(content)?;
         Ok(Requirement {
             id,
             path: path.to_string(),
             header,
-            text: text.trim().to_string(),
-            text_line: yaml.matches('\n').count() + blank.matches('\n').count() + 3,
+            text,
+            text_line,
         })
     }
+}
+
+/// Reads the fields and the text of a file that has no ID yet.
+pub fn read_draft(path: &Path) -> Result<(Header, String), String> {
+    let content = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
+    let (header, text, _) = parse_content(&content)?;
+    Ok((header, text))
+}
+
+/// Returns the fields, the text and the line on which the text starts.
+fn parse_content(content: &str) -> Result<(Header, String, usize), String> {
+    let content = content.replace("\r\n", "\n") + "\n";
+    // The YAML keeps the line break after the opening `---`, so that line numbers in errors match the file.
+    let (yaml, text) = content
+        .strip_prefix("---")
+        .filter(|rest| rest.starts_with('\n'))
+        .ok_or("the file has to start with a line `---`")?
+        .split_once("\n---\n")
+        .ok_or("the closing line `---` after the fields is missing")?;
+    let header = parse_yaml(yaml)?;
+    refuse_comments(yaml)?;
+    let blank = &text[..text.len() - text.trim_start().len()];
+    let text_line = yaml.matches('\n').count() + blank.matches('\n').count() + 3;
+    Ok((header, text.trim().to_string(), text_line))
 }
 
 pub fn parse_yaml<T: serde::de::DeserializeOwned>(yaml: &str) -> Result<T, String> {

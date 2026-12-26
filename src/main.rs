@@ -1,15 +1,17 @@
 mod check;
 mod project;
+mod related;
 mod requirement;
 
 use std::collections::BTreeMap;
 use std::io::{self, Write};
+use std::path::Path;
 use std::process::ExitCode;
 
 use clap::{Args, Parser, Subcommand};
 
 use project::Project;
-use requirement::{Id, Requirement, State};
+use requirement::{Id, Requirement, State, read_draft};
 
 #[derive(Parser)]
 #[command(version, about, arg_required_else_help = true)]
@@ -24,6 +26,11 @@ enum Command {
     Check,
     /// List requirements, one line each
     List(ListArgs),
+    /// Print the 20 rules in force that share the most telling words with a rule, and its direct neighbours
+    Related {
+        /// An ID such as FR-LOAN-12, or a file such as draft.md with a rule that has no ID yet
+        rule: String,
+    },
     /// Print requirements in full, with their relations from both sides
     Show {
         /// One or several IDs such as FR-LOAN-12
@@ -62,6 +69,7 @@ fn main() -> ExitCode {
             let mut output = match cli.command {
                 Command::Check => check(&mut project),
                 Command::List(args) => list(&project, &args)?,
+                Command::Related { rule } => related(&project, &rule)?,
                 Command::Show { ids } => show(&project, &ids),
             };
             output.problems.append(&mut project.unreadable);
@@ -176,6 +184,42 @@ fn show(project: &Project, ids: &[Id]) -> Output {
         text: render_all(project, &found),
         problems,
     }
+}
+
+fn related(project: &Project, rule: &str) -> Result<Output, String> {
+    let existing = if let Ok(id) = rule.parse::<Id>() {
+        let found = project.requirements.iter().find(|r| r.id == id);
+        Some(found.ok_or(format!("{id} not found"))?)
+    } else {
+        let path = Path::new(rule)
+            .canonicalize()
+            .map_err(|e| format!("`{rule}` is neither an ID nor a file that can be read: {e}"))?;
+        project
+            .requirements
+            .iter()
+            .find(|r| Path::new(&r.path).canonicalize().is_ok_and(|p| p == path))
+    };
+
+    let mut problems = Vec::new();
+    let related = if let Some(r) = existing {
+        related::find(project, Some(&r.id), &r.header, &r.text)
+    } else {
+        let (header, text) = read_draft(Path::new(rule)).map_err(|e| format!("{rule}: {e}"))?;
+        for id in header.links() {
+            if !project.requirements.iter().any(|r| r.id == *id) {
+                problems.push(format!("{rule}: {id} not found"));
+            }
+        }
+        related::find(project, None, &header, &text)
+    };
+    let text = format!(
+        "=== Best matches, best first: {} ===\n\n{}\n=== Direct neighbours not listed above: {} ===\n\n{}",
+        related.matches.len(),
+        render_all(project, &related.matches),
+        related.neighbours.len(),
+        render_all(project, &related.neighbours),
+    );
+    Ok(Output { text, problems })
 }
 
 fn render_all(project: &Project, requirements: &[&Requirement]) -> String {
