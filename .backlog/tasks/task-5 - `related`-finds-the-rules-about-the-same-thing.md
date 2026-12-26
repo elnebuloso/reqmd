@@ -4,6 +4,9 @@ title: '`related` finds the rules about the same thing'
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:13Z'
+updated_date: '2026-12-26T20:51:25Z'
+field_updated_at:
+  content: '2026-12-26T20:51:25.736Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -36,4 +39,11 @@ So the search ranks by words, and relations only add the direct neighbours. Comp
 - [ ] #2 A draft that is not a requirement yet can be searched for
 - [ ] #3 Requirements that are no longer in force are not shown
 - [ ] #4 A search over 1000 requirements takes less than a second
+- [ ] #5 On the set of the measurement above, the 20 best matches contain at least 32 of the 41 known contradictions
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+The user supplies the measured set and the list of its 41 contradictions later. It stays outside the repository, only the result is recorded here. Building can start without it, finishing the task cannot.
+<!-- SECTION:NOTES:END -->
