@@ -4,10 +4,10 @@ title: Settle the file format with the user
 status: In Progress
 assignee: []
 created_date: '2026-12-26T19:25:06Z'
-updated_date: '2026-12-26T20:36:22Z'
+updated_date: '2026-12-26T20:37:27Z'
 field_updated_at:
   status: '2026-12-26T19:59:43.605Z'
-  content: '2026-12-26T20:36:22.718Z'
+  content: '2026-12-26T20:37:27.293Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -20,6 +20,8 @@ workflow_history:
   - at: '2026-12-26T19:59:43Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-26T20:37:27Z'
+    checked: {ac: [1]}
 ---
 
 ## Description
@@ -64,22 +66,20 @@ Everything else reads or writes this format, so the user decides it field by fie
 
 **Replacing, decided:** the new rule names one or several old ones in `replaces: [FR-LOAN-05]`, and the tool shows it from both sides. An old rule stays `active` until its successors are built, then it becomes `replaced`. `check` reports a `replaced` rule that no other rule names.
 
+- **Never built:** a `planned` rule that is replaced becomes `replaced` at once, as it never held.
+- **Links to the old rule:** when a rule is replaced, `reqmd` lists the rules that still refer to it. A person or an agent adapts them, as the link may no longer be needed; until then `check` reports an error. `replaces` itself may of course name a rule that no longer holds.
+- **Splitting:** the old rule becomes `replaced` when all rules that name it are built. `reqmd` cannot know of a successor that is not written yet, so the instructions for agents demand to write all of them before the first one is built.
+
 **Body, decided:** the text up to the first heading is the rule and required. After it come none, one or several `## Scenario: <title>`. `check` tests their form strictly: `**Given**`, `**When**` and `**Then**` exactly once and in this order, `**And**` any number of times after each of them, one line per step.
 
 **No review mark, decided:** a file does not record that its text was reviewed. Git shows every change, and a mark would prove only that the tool ran. A typo is simply corrected in the file, a change of meaning goes through `reqmd`.
 
 **Dropped:** `goals` (tags cover them), `tests` and `verification` (checking tests is not needed for the MVP), `delimits` (its purpose was never clear), the field `id`.
-
-**Still open:**
-
-- What happens to a `planned` rule that is replaced before it was built
-- What happens to relations that point to a rule once it no longer holds
-- Splitting a rule: the first successor may be built before the second one is written
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The user has answered every open question
+- [x] #1 The user has answered every open question
 - [ ] #2 The format is described in the repository with one complete, made-up example
 - [ ] #3 Every field has a stated purpose and says whether it is required
 <!-- AC:END -->
