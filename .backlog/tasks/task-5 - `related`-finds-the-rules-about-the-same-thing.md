@@ -1,13 +1,13 @@
 ---
 id: TASK-5
 title: '`related` finds the rules about the same thing'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-26T19:25:13Z'
-updated_date: '2026-12-26T21:23:56Z'
+updated_date: '2026-12-26T21:27:18Z'
 field_updated_at:
-  status: '2026-12-26T21:22:59.057Z'
-  content: '2026-12-26T21:23:56.962Z'
+  status: '2026-12-26T21:27:18.722Z'
+  content: '2026-12-26T21:27:18.723Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
     status: In Progress
   - at: '2026-12-26T21:23:56Z'
     checked: {ac: [1, 2, 3, 4, 6]}
+  - at: '2026-12-26T21:27:18Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [5]}
 ---
 
 ## Description
@@ -45,7 +49,7 @@ So the search ranks by words, and relations only add the direct neighbours. Comp
 - [x] #2 A draft that is not a requirement yet can be searched for
 - [x] #3 Requirements that are no longer in force are not shown
 - [x] #4 A search over 1000 requirements takes less than a second
-- [ ] #5 On the set of the measurement above, the 20 best matches contain at least 32 of the 41 known contradictions
+- [x] #5 On the set of the measurement above, the 20 best matches contain at least 32 of the 41 known contradictions
 - [x] #6 Inflected German and English words match each other, such as `Ausleihe` and `Ausleihen` or `loan` and `loans`, without a setting
 <!-- AC:END -->
 
@@ -69,4 +73,14 @@ Time for #4: 0.32 to 0.39 s in three runs of the release build over 1000 generat
 Compound words such as `Ausleihfrist` and `Ausleihe` do not match each other, nor do `verlängern` and `verlängert`. The measurement for #5 decides whether that has to change.
 
 Open: only #5, it needs the set and the list of contradictions from the user.
+
+Result for #5, measured with the release build on the same 476 requirements and 41 contradictions as the table above: for 33 of 41, a search from one of the rules shows another rule of the same contradiction among the 20 best matches. Direct neighbours do not count here, because the converted set had no relations. Of all single directions from one rule to another, 116 of 226 were found. So a search from only one side can miss what the search from the other side shows.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+`reqmd related <file or id>` prints the 20 best matches by BM25 over title and text in full, then the direct neighbours that are not among them. German and English word endings are cut without a setting (`rust-stemmers`).
+
+It finds 33 of 41 known contradictions (goal: 32) and takes less than 0.4 s with 1000 rules. Compound words are not split: the goal is met without it.
+<!-- SECTION:FINAL_SUMMARY:END -->
