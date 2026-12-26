@@ -1,13 +1,13 @@
 ---
 id: TASK-13
 title: Measure whether agents notice more contradictions with `reqmd`
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-26T20:59:53Z'
-updated_date: '2026-12-26T22:38:13Z'
+updated_date: '2026-12-26T22:43:04Z'
 field_updated_at:
-  status: '2026-12-26T22:07:37.802Z'
-  content: '2026-12-26T22:38:13.806Z'
+  status: '2026-12-26T22:43:04.561Z'
+  content: '2026-12-26T22:43:04.561Z'
 labels: []
 dependencies:
   - TASK-12
@@ -22,6 +22,10 @@ workflow_history:
     status: In Progress
   - at: '2026-12-26T22:38:13Z'
     checked: {ac: [1, 2]}
+  - at: '2026-12-26T22:43:04Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [3]}
 ---
 
 ## Description
@@ -36,7 +40,7 @@ The user supplies the set of requirements and the list of its 41 known contradic
 <!-- AC:BEGIN -->
 - [x] #1 Agents write the same new rules once with and once without `reqmd`, each several times, without being told that contradictions are counted
 - [x] #2 For both ways the noticed contradictions, the missed ones and the false alarms are recorded
-- [ ] #3 The result is added to decision-1, and the user decides whether `reqmd` is continued
+- [x] #3 The result is added to decision-1, and the user decides whether `reqmd` is continued
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -99,3 +103,11 @@ Result, 160 runs with version 0.1.0 and `claude-opus-5-6`: 40 contradictions, bo
 - Limits: one set, one model, finished rules handed over as new ones. The list of contradictions was not checked by a person for this measurement.
 - The price: 80.45 USD for the runs, 3.36 for the rating, 3.89 for the trial, together 87.70 USD.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Agents notice more contradictions with `reqmd`: 38 of 80 runs against 17 of 80 without, 26 percentage points more (95 % interval 12 to 40). False alarms rise from 3 to 12, a run costs 0.57 instead of 0.44 USD.
+
+The user decided to continue `reqmd`. The weak spot is still judging: about half of the runs with `reqmd` miss the contradiction, and 15 of 40 contradictions were noticed in no run.
+<!-- SECTION:FINAL_SUMMARY:END -->
