@@ -26,11 +26,15 @@ struct Entry {
 }
 
 const GUIDE: &str = "\
-# Judge every rule below against the draft, then run the same command again with `--review` and this file.
-#   compatible   both rules can hold at the same time, the reason says why in one sentence
-#   unrelated    the two can never concern the same situation, needs no reason; in doubt it is compatible
+# For every rule below, first think of a concrete case in which both the draft and the rule apply, and work out what each
+# of them demands in it. Then judge the rule and run the same command again with `--review` and this file.
+#   compatible   both demands can be met in that case; the reason names the case and what each of the two demands, such as
+#                \"Ben extends a loan nobody has reserved: the draft allows it, the rule only forbids it for reserved books\"
+#   unrelated    there is no such case, the two can never concern the same situation, needs no reason; in doubt it is
+#                compatible
 #   duplicate    this rule says the same already, with a reason
-#   contradicts  both cannot hold, with a reason; this is a question for the user
+#   contradicts  there is a case in which both demands cannot be met, even if it is a rare one; the reason names it; this is
+#                a question for the user
 ";
 
 pub fn create(project: &Project, args: &CreateArgs) -> Result<Output, String> {
