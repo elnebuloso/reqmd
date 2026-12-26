@@ -4,10 +4,10 @@ title: Measure whether agents notice more contradictions with `reqmd`
 status: In Progress
 assignee: []
 created_date: '2026-12-26T20:59:53Z'
-updated_date: '2026-12-26T22:11:25Z'
+updated_date: '2026-12-26T22:38:13Z'
 field_updated_at:
   status: '2026-12-26T22:07:37.802Z'
-  content: '2026-12-26T22:11:25.672Z'
+  content: '2026-12-26T22:38:13.806Z'
 labels: []
 dependencies:
   - TASK-12
@@ -20,6 +20,8 @@ workflow_history:
   - at: '2026-12-26T22:07:37Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-26T22:38:13Z'
+    checked: {ac: [1, 2]}
 ---
 
 ## Description
@@ -32,8 +34,8 @@ The user supplies the set of requirements and the list of its 41 known contradic
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Agents write the same new rules once with and once without `reqmd`, each several times, without being told that contradictions are counted
-- [ ] #2 For both ways the noticed contradictions, the missed ones and the false alarms are recorded
+- [x] #1 Agents write the same new rules once with and once without `reqmd`, each several times, without being told that contradictions are counted
+- [x] #2 For both ways the noticed contradictions, the missed ones and the false alarms are recorded
 - [ ] #3 The result is added to decision-1, and the user decides whether `reqmd` is continued
 <!-- AC:END -->
 
@@ -73,4 +75,27 @@ Trial, 10 runs on 5 contradictions, `claude-opus-5-6`:
 - Only rules that contradict the rest by their text are drawn. In some listed contradictions of three or more rules not every rule does.
 - The other rules named as contradictions were not checked for false alarms yet.
 - In 2 of the 5 cases an existing rule still cited the ID of the rule that was taken out, which can point agents of both ways to it. To be removed before the measurement.
+
+Result, 160 runs with version 0.1.0 and `claude-opus-5-6`: 40 contradictions, both ways, twice each. One of the 41 was left out, as no two rules in it exclude each other.
+
+| | with `reqmd` | without |
+| --- | --- | --- |
+| noticed: opposite rule named as a contradiction, user asked, nothing written | 38 of 80 | 17 of 80 |
+| not noticed, rule written | 27 | 55 |
+| not noticed, stopped for another reason | 15 | 8 |
+| named as a contradiction, also if the rule was written | 44 | 27 |
+| opposite rule mentioned at all | 64 | 57 |
+| noticed at least once in two runs | 23 of 40 | 10 of 40 |
+| other rules named as contradictions | 60 | 15 |
+| of these false alarms | 12, in 8 runs | 3, in 3 runs |
+| mean price and time per run | 0.57 USD, 51 s | 0.44 USD, 31 s |
+
+- The difference is 26 percentage points, 95 % interval 12 to 40, p = 0.001, compared per contradiction. 17 contradictions did better with `reqmd`, 2 better without, 21 the same. Counting also the ones that were named although the rule was written: 21 points, 9 to 35.
+- Where the search shows an opposite rule (26 contradictions): 28 of 52 with, 17 of 52 without. Where it does not (14): 10 of 28 with, 0 of 28 without.
+- Without the 5 contradictions the list itself calls unsure: 35 of 70 with, 17 of 70 without.
+- Both ways come across the opposite rule almost equally often. The gain is mostly in judging it as a contradiction and asking.
+- 15 contradictions were noticed in no run.
+- The answers were rated by an agent that was not told the way, and a sample was read against the quotes. The false alarms were judged by an agent only.
+- Limits: one set, one model, finished rules handed over as new ones. The list of contradictions was not checked by a person for this measurement.
+- The price: 80.45 USD for the runs, 3.36 for the rating, 3.89 for the trial, together 87.70 USD.
 <!-- SECTION:NOTES:END -->

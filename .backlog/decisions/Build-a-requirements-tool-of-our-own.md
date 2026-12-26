@@ -1,4 +1,5 @@
 ---
+updated_date: '2026-12-26T22:38:17Z'
 id: decision-1
 title: Build a requirements tool of our own
 date: '2026-12-26T19:51:00Z'
@@ -24,6 +25,8 @@ We build `reqmd`. Its core is the moment a rule is written: it shows the existin
 - We maintain a tool of our own. It stays small: no user interface, no MCP server and no importers in the MVP.
 - Worth taking over: the file format and fast search of Requiem, and printing a whole area at once as Doorstop does.
 - If agents do not notice more contradictions with it than without, the reason for the tool is gone.
+
+Measured in December 2026 with version 0.1.0 in a real set of 476 rules: 40 known contradictions, 160 agent runs. Agents noticed the contradiction and asked before writing in 38 of 80 runs with `reqmd` and in 17 of 80 without. The difference is 26 percentage points (95 % interval 12 to 40). Without `reqmd` they had the same files and a short guide that told them to look for contradictions. So agents do notice more with it. Even with `reqmd`, about half of the runs miss the contradiction. A run costs 0.57 instead of 0.44 USD.
 <!-- SECTION:CONSEQUENCES:END -->
 
 ## Alternatives
