@@ -4,9 +4,9 @@ title: '`create` and `replace` refuse until every match is judged'
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:15Z'
-updated_date: '2026-12-26T20:56:29Z'
+updated_date: '2026-12-26T20:57:01Z'
 field_updated_at:
-  content: '2026-12-26T20:56:29.008Z'
+  content: '2026-12-26T20:57:01.204Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -49,4 +49,5 @@ The same holds for `replace`. The tool sees that something was judged, not that 
 - [ ] #4 A new requirement gets the next ID never used before in its prefix
 - [ ] #5 A command changes the text of an existing rule after the same review
 - [ ] #6 With the measured set of TASK-5, agents judge the full lists of the 32 findable contradictions several times with and without `unrelated`; found contradictions and false alarms are recorded, and `unrelated` stays only if agents do not miss more with it
+- [ ] #7 `replace` leaves out the rules that are being replaced, every other match has to be judged
 <!-- AC:END -->
