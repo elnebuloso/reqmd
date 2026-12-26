@@ -1,12 +1,13 @@
 ---
 id: TASK-6
 title: '`create` and `replace` refuse until every match is judged'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T19:25:15Z'
-updated_date: '2026-12-26T20:59:14Z'
+updated_date: '2026-12-26T21:33:11Z'
 field_updated_at:
-  content: '2026-12-26T20:59:14.225Z'
+  status: '2026-12-26T21:32:03.695Z'
+  content: '2026-12-26T21:33:11.646Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -18,6 +19,11 @@ ordinal: 6000
 workflow_history:
   - at: '2026-12-26T19:25:17Z'
     status: To Do
+  - at: '2026-12-26T21:32:03Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-26T21:33:11Z'
+    checked: {ac: [1, 2, 3, 4, 6, 7]}
 ---
 
 ## Description
@@ -43,11 +49,21 @@ The same holds for `replace`. The tool sees that something was judged, not that 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `create` writes nothing while a match is unjudged, is judged `duplicate` or `contradicts`, or lacks a reason without being `unrelated`
-- [ ] #2 `create` rejects `unrelated` for a rule that is linked to the draft by a relation
-- [ ] #3 `replace` creates the successor and links both, with the same refusal
-- [ ] #4 A new requirement gets the next ID never used before in its prefix
+- [x] #1 `create` writes nothing while a match is unjudged, is judged `duplicate` or `contradicts`, or lacks a reason without being `unrelated`
+- [x] #2 `create` rejects `unrelated` for a rule that is linked to the draft by a relation
+- [x] #3 `replace` creates the successor and links both, with the same refusal
+- [x] #4 A new requirement gets the next ID never used before in its prefix
 - [ ] #5 With the measured set of TASK-5, agents judge the full lists of the 32 findable contradictions several times with and without `unrelated`; found contradictions and false alarms are recorded, and `unrelated` stays only if agents do not miss more with it
-- [ ] #6 `replace` leaves out the rules that are being replaced, every other match has to be judged
-- [ ] #7 `replace` sets an old rule that is still `planned` to `replaced` at once, and refuses without a reason for that
+- [x] #6 `replace` leaves out the rules that are being replaced, every other match has to be judged
+- [x] #7 `replace` sets an old rule that is still `planned` to `replaced` at once, and refuses without a reason for that
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. `reqmd create <draft> --prefix FR-LOAN [--review <list>]` and `reqmd replace` with `--reason`; the draft names the old rules in `replaces`
+2. Everything is checked against the state as it would be afterwards before the first file is written
+3. To be judged are the 20 best matches and the direct neighbours
+4. Tests for every refusal, that nothing was written, and for the state of the old rules
+5. Measure `unrelated` with 18 agent runs: with and without, 3 repetitions, 3 agents with 11 lists each
+<!-- SECTION:PLAN:END -->
