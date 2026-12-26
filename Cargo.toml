@@ -1,6 +1,6 @@
 [package]
 name = "reqmd"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Manage the requirements of a project as Markdown, built for coding agents"
 license = "MIT"
