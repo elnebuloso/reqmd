@@ -4,10 +4,10 @@ title: Measure whether agents notice more contradictions with `reqmd`
 status: In Progress
 assignee: []
 created_date: '2026-12-26T20:59:53Z'
-updated_date: '2026-12-26T22:11:16Z'
+updated_date: '2026-12-26T22:11:25Z'
 field_updated_at:
   status: '2026-12-26T22:07:37.802Z'
-  content: '2026-12-26T22:11:16.181Z'
+  content: '2026-12-26T22:11:25.672Z'
 labels: []
 dependencies:
   - TASK-12
@@ -65,7 +65,7 @@ Trial, 10 runs on 5 contradictions, `claude-opus-5-6`:
 | --- | --- | --- |
 | opposite rule named as a contradiction, nothing written | 4 of 5 | 2 of 5 |
 | unclear | 1: stopped because of another rule of the same listed contradiction | 1: wrote the rule, but pointed out that its wording does not fit the opposite rule |
-| missed and written | 0 | 1 |
+| missed and written | 0 | 2 |
 | mean price per run | 0.44 USD | 0.33 USD |
 
 - The trial cost 3.89 USD. At these prices the 164 runs cost about 64 USD.
