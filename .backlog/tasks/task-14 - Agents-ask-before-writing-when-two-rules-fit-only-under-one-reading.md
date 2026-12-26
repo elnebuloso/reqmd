@@ -1,13 +1,13 @@
 ---
 id: TASK-14
 title: Agents ask before writing when two rules fit only under one reading
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-26T22:46:13Z'
-updated_date: '2026-12-26T23:01:30Z'
+updated_date: '2026-12-26T23:06:01Z'
 field_updated_at:
-  status: '2026-12-26T22:47:27.778Z'
-  content: '2026-12-26T23:01:30.621Z'
+  status: '2026-12-26T23:06:01.136Z'
+  content: '2026-12-26T23:06:01.136Z'
 labels: []
 dependencies:
   - TASK-13
@@ -29,6 +29,10 @@ workflow_history:
     checked: {ac: [1, 5]}
   - at: '2026-12-26T23:01:30Z'
     checked: {ac: [2, 3]}
+  - at: '2026-12-26T23:06:01Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [4]}
 ---
 
 ## Description
@@ -46,7 +50,7 @@ The list from `reqmd create` and `reqmd agent-instructions` should make the agen
 - [x] #1 The list and `reqmd agent-instructions` tell the agent to ask the user before writing if two rules can both hold only under a certain reading, or if the existing rule would have to be adapted
 - [x] #2 For the 9 contradictions the runs before and after the change are compared: how often the agent asks before it writes
 - [x] #3 For new rules without a known contradiction the needless questions before and after the change are recorded
-- [ ] #4 The user decides on these numbers whether the change stays
+- [x] #4 The user decides on these numbers whether the change stays
 - [x] #5 The tests are green, and `README.md` fits the new wording
 <!-- AC:END -->
 
@@ -82,3 +86,13 @@ Result, 58 new runs with `claude-opus-5-6`, plus the 18 runs of TASK-13 as the s
 - Limits: few cases, one set, one model. The questions were judged by an agent; those of the 9 stopped runs were also read by the agent in charge, not by a person.
 - The price: 30.18 USD for the runs and 2.29 for the rating.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The list of `reqmd create` and `reqmd agent-instructions` call two rules `compatible` only if both hold exactly as written. Otherwise the agent asks before it writes, and the instructions say how to go on after the answer.
+
+In 9 contradictions agents asked first in 14 of 18 runs instead of 3. For 10 rules without a known contradiction they stopped to ask in 9 of 20 runs instead of 0, 7 times with good reason.
+
+The user decided to keep it. `v0.2.0` is tagged on a commit with a green CI and installed from a fresh clone of that tag, with all tests green there.
+<!-- SECTION:FINAL_SUMMARY:END -->
