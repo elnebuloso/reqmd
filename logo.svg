@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>reqmd</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12806c"/>
+      <stop offset="1" stop-color="#08403a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- the # of Markdown, woven: the rules that exist -->
+  <path d="M206.2 106.4 L257.2 106.4 L246.4 157.4 L195.4 157.4 Z M177.3 242.4 L228.3 242.4 L193.6 405.6 L142.6 405.6 Z M318.4 106.4 L369.4 106.4 L334.7 269.6 L283.7 269.6 Z M265.6 354.6 L316.6 354.6 L305.8 405.6 L254.8 405.6 Z M99.9 286.6 L150.9 286.6 L140.1 337.6 L89.1 337.6 Z M235.9 286.6 L399.1 286.6 L388.3 337.6 L225.1 337.6 Z" fill="#effaf6"/>
+  <!-- the new rule -->
+  <path d="M123.7 174.4 L286.9 174.4 L276.1 225.4 L112.9 225.4 Z M371.9 174.4 L422.9 174.4 L412.1 225.4 L361.1 225.4 Z" fill="#ffc04d"/>
+</svg>

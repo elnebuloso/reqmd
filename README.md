@@ -1,7 +1,18 @@
-# reqmd
+<p align="center">
+  <img src="logo.png" alt="reqmd" width="128">
+</p>
 
-`reqmd` keeps the requirements of a project as Markdown files in Git, one file per rule. It is a command line tool built for
-coding agents, and people can use it just as well.
+<h1 align="center">reqmd</h1>
+
+<p align="center">
+  Keeps the requirements of a project as Markdown files in Git, one file per rule.<br>
+  A command line tool built for coding agents, and people can use it just as well.
+</p>
+
+<p align="center">
+  <a href="https://github.com/elnebuloso/reqmd/releases">Releases</a> ·
+  <a href="docs/file-format.md">File format</a>
+</p>
 
 A project easily collects hundreds of rules, and a new one can contradict an old one nobody thought of. So when you write a
 rule, `reqmd` searches for the rules about the same thing and shows them to you. It adds the new rule only after you have
