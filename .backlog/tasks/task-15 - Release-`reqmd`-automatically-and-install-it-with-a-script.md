@@ -4,10 +4,10 @@ title: Release `reqmd` automatically and install it with a script
 status: In Progress
 assignee: []
 created_date: '2026-12-26T23:12:21Z'
-updated_date: '2026-12-26T23:20:55Z'
+updated_date: '2026-12-26T23:23:09Z'
 field_updated_at:
   status: '2026-12-26T23:18:42.694Z'
-  content: '2026-12-26T23:20:55.223Z'
+  content: '2026-12-26T23:23:09.382Z'
 labels: []
 dependencies: []
 priority: high
@@ -21,6 +21,8 @@ workflow_history:
     status: In Progress
   - at: '2026-12-26T23:20:55Z'
     checked: {ac: [4, 5]}
+  - at: '2026-12-26T23:23:09Z'
+    checked: {ac: [3, 6, 7]}
 ---
 
 ## Description
@@ -53,9 +55,15 @@ Versions before the first automatic release have no binary and cannot be install
 <!-- AC:BEGIN -->
 - [ ] #1 A push to `main` with a `feat` or `fix` creates a GitHub release after lint and tests passed, any other push creates none
 - [ ] #2 A breaking change raises the minor version, never to 1.0.0
-- [ ] #3 The release holds the static Linux x86_64 binary, its checksum and `install.sh`, and nothing is published if `reqmd --version` does not report the new version
+- [x] #3 The release holds the static Linux x86_64 binary, its checksum and `install.sh`, and nothing is published if `reqmd --version` does not report the new version
 - [x] #4 `install.sh` runs with a plain `sh` and installs `latest` or a given version
 - [x] #5 A wrong checksum, an unknown version or another system ends with a clear error and leaves an installed `reqmd` untouched, covered by tests in `make test`
-- [ ] #6 `make install` is gone, and `README.md` and `AGENTS.md` describe the new way
-- [ ] #7 On the machine of the user `reqmd` comes from the script, and the old binary in `~/.cargo/bin` is removed
+- [x] #6 `make install` is gone, and `README.md` and `AGENTS.md` describe the new way
+- [x] #7 On the machine of the user `reqmd` comes from the script, and the old binary in `~/.cargo/bin` is removed
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Version 0.3.0 is the first automatic release. `latest` and `v0.3.0` were installed from GitHub without a login, `v0.2.0` ended with a clear error. A push with only `docs` still has to show that it releases nothing.
+<!-- SECTION:NOTES:END -->
