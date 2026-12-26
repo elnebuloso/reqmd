@@ -4,10 +4,10 @@ title: Settle the file format with the user
 status: In Progress
 assignee: []
 created_date: '2026-12-26T19:25:06Z'
-updated_date: '2026-12-26T19:59:43Z'
+updated_date: '2026-12-26T20:36:22Z'
 field_updated_at:
-  content: '2026-12-26T19:49:46.799Z'
   status: '2026-12-26T19:59:43.605Z'
+  content: '2026-12-26T20:36:22.718Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -25,68 +25,56 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Everything else reads or writes this format, so the user decides it field by field before any code depends on it.
+Everything else reads or writes this format, so the user decides it field by field before any code depends on it. The current state is always visible in `examples/library/.requirements`.
 
-**Decided:** Markdown with frontmatter, one file per requirement. The rule and its scenarios stay free text. `goal` names the one aim a rule serves, from a short fixed list each project defines. Relations are peers with a kind and a direction, not parents and children: `exception_to`, `uses`, `delimits` ("for X, Y applies"). A relation is written once and shown from both sides.
+**Decided:** Markdown with YAML frontmatter, one file per requirement. Pure YAML was considered and rejected: GitHub would show the rule only as code, and YAML silently cuts unquoted text at ` #`.
 
-**IDs, decided:** readable, a prefix and a number such as `FR-LOAN-12`, never given twice and never renamed. No UUIDs: people and agents write IDs in tests, commits and conversations. The file is named after the ID, so two branches that take the same number conflict in Git when they are merged, and one of them gets a new number.
+**IDs, decided:** readable, kind, domain and number such as `FR-LOAN-12`, always in upper case. No UUIDs: people and agents write IDs in tests, commits and conversations. An ID is fixed once it is on `main`; before that, one of two branches that took the same number gets a new one. Files are never deleted, so no number is given twice. New numbers have at least two digits, and `FR-LOAN-1` and `FR-LOAN-01` count as the same ID. The file name is the ID, there is no field `id`.
 
-**Layout, decided:** one folder per kind of requirement next to the configuration, no folders per area:
+**Layout, decided:** one folder per kind next to the configuration, no folders per domain:
 
 ```
 .requirements/
-  config.yml
+  config.yaml
   fr/FR-LOAN-12.md
-  nfr/NFR-LOAD-01.md
+  nfr/NFR-LOAN-01.md
 ```
 
-The folder is the first part of the ID in lower case. The same ID always lands in the same folder, so two branches that give it twice still conflict in Git.
+**Configuration, decided:** `config.yaml`, all keys in lower case. Each entry of a list has one sentence that helps an agent pick the right one.
 
-**Configuration, decided:** YAML, not TOML. The frontmatter is YAML already, so one syntax and one parser are enough. `config.yml` holds five entries:
+- `schema`: the version of the file format, `v1`, so an old `reqmd` refuses a newer one instead of damaging it
+- `kinds`: the first part of the ID; a new project starts with `fr` and `nfr`
+- `domains`: the middle part of the ID
+- `tags`: optional, the only tags allowed
 
-- `format`: the version of the file format, so an old `reqmd` refuses a newer one instead of damaging it
-- `kinds`: the first part of the ID
-- `areas`: the middle part of the ID, each with one sentence on what belongs there, so an agent picks the right one and `check` finds a mistyped one
-- `goals`: each with one sentence
-- `tags`: each with one sentence
+**Fields, decided:**
 
-**Kinds, decided:** a new project starts with `FR` and `NFR`. They are set in the configuration, so a project with other abbreviations keeps its IDs.
+| Field | Purpose | Required |
+| --- | --- | --- |
+| `title` | the rule in one short sentence, shown in lists and used by the search | yes |
+| `state` | whether the rule holds, does not hold yet or no longer holds | yes |
+| `tags` | topics that cut across domains | no |
+| `relations` | links to other rules | no |
+| `reason` | why the rule no longer holds | for `replaced`, `retired` and `discarded`, not allowed otherwise |
+| `replaces` | the rules this one takes the place of | only for a successor |
 
-**Goals, decided:** `reqmd` brings none; each project lists its own in `config.yml`, as general ones such as "quality" fit every rule and say nothing. Every rule that is `planned` or `active` names exactly one of them, the most important. `check` reports a goal that is not listed. A project that lists no goals does not use the field. The instructions for agents say what makes a good goal and advise about seven at most.
+**States, decided:** `planned`, `active`, `replaced`, `retired`, `discarded`. The files hold no dates, Git knows them.
 
-**Tags, decided:** `tags` is optional and names topics that cut across areas, such as deletion or permissions. The project lists the allowed ones in `config.yml`, each with one sentence, and `check` reports any other: with free tags, `delete` and `deletion` soon stand side by side. A tag does not repeat the area.
+**Relations, decided:** `exception_to` (is an exception to) and `uses` (builds on). A relation is written once and shown from both sides. Rules are peers, there are no parents and children.
 
-**States, decided:** `planned`, `active`, `replaced`, `retired`, `discarded`, a plain enum. `retired` and `discarded` require a field `reason`.
+**Replacing, decided:** the new rule names one or several old ones in `replaces: [FR-LOAN-05]`, and the tool shows it from both sides. An old rule stays `active` until its successors are built, then it becomes `replaced`. `check` reports a `replaced` rule that no other rule names.
 
-**Replacing, decided:** the new rule names the old one in `replaces: [FR-LOAN-12]`, and the tool shows it from both sides. One rule can be split into several, and several merged into one. The old rule stays `active` until all its successors are built, then the tool sets it to `replaced`. The successors together restate everything of the old rule that still holds; the tool cannot check that, so the instructions for agents demand it.
+**Body, decided:** the text up to the first heading is the rule and required. After it come none, one or several `## Scenario: <title>`. `check` tests their form strictly: `**Given**`, `**When**` and `**Then**` exactly once and in this order, `**And**` any number of times after each of them, one line per step.
 
-**Body, decided:** the text up to the first heading is the rule and required. After it come none, one or several `## Scenario: <title>`. `check` reports any other second-level heading. No HTML markers: the headings are fixed, so they are enough to tell the sections apart.
+**No review mark, decided:** a file does not record that its text was reviewed. Git shows every change, and a mark would prove only that the tool ran. A typo is simply corrected in the file, a change of meaning goes through `reqmd`.
 
-**No review mark, decided:** a file does not record that its text was reviewed. Git shows every change, and a mark would prove only that the tool ran. So a typo is simply corrected in the file. The instructions for agents say that a change of meaning goes through `reqmd`.
+**Dropped:** `goals` (tags cover them), `tests` and `verification` (checking tests is not needed for the MVP), `delimits` (its purpose was never clear), the field `id`.
 
-**Verification, decided:** the optional field `verification` says how a rule is checked when no test names its ID, such as `verification: Load test, measured at the server`. Measurable requirements use the same format as all others.
+**Still open:**
 
-**Example:**
-
-```markdown
----
-id: FR-LOAN-12
-title: A reserved book cannot be extended
-state: active
-goal: fair-access
-tags: [limits]
-relations:
-  exception_to: [FR-LOAN-03]
----
-A reader MUST NOT extend a loan while someone else has reserved the book.
-
-## Scenario: Reserved by another reader
-- **Given** Ben has borrowed a book that Anna has reserved
-- **When** Ben extends his loan
-- **Then** it is refused, and the due date stays the same
-```
-
-**Next:** the user wants to go through all of this once more with a fresh head before anything is built. Only then the format gets its description in the repository.
+- What happens to a `planned` rule that is replaced before it was built
+- What happens to relations that point to a rule once it no longer holds
+- Splitting a rule: the first successor may be built before the second one is written
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
