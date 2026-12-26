@@ -1,13 +1,13 @@
 ---
 id: TASK-6
 title: '`create` and `replace` refuse until every match is judged'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-26T19:25:15Z'
-updated_date: '2026-12-26T21:33:11Z'
+updated_date: '2026-12-26T21:42:52Z'
 field_updated_at:
-  status: '2026-12-26T21:32:03.695Z'
-  content: '2026-12-26T21:33:11.646Z'
+  status: '2026-12-26T21:42:52.715Z'
+  content: '2026-12-26T21:42:52.715Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,6 +24,10 @@ workflow_history:
     status: In Progress
   - at: '2026-12-26T21:33:11Z'
     checked: {ac: [1, 2, 3, 4, 6, 7]}
+  - at: '2026-12-26T21:42:52Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [5]}
 ---
 
 ## Description
@@ -53,7 +57,7 @@ The same holds for `replace`. The tool sees that something was judged, not that 
 - [x] #2 `create` rejects `unrelated` for a rule that is linked to the draft by a relation
 - [x] #3 `replace` creates the successor and links both, with the same refusal
 - [x] #4 A new requirement gets the next ID never used before in its prefix
-- [ ] #5 With the measured set of TASK-5, agents judge the full lists of the 32 findable contradictions several times with and without `unrelated`; found contradictions and false alarms are recorded, and `unrelated` stays only if agents do not miss more with it
+- [x] #5 With the measured set of TASK-5, agents judge the full lists of the 32 findable contradictions several times with and without `unrelated`; found contradictions and false alarms are recorded, and `unrelated` stays only if agents do not miss more with it
 - [x] #6 `replace` leaves out the rules that are being replaced, every other match has to be judged
 - [x] #7 `replace` sets an old rule that is still `planned` to `replaced` at once, and refuses without a reason for that
 <!-- AC:END -->
@@ -67,3 +71,29 @@ The same holds for `replace`. The tool sees that something was judged, not that 
 4. Tests for every refusal, that nothing was written, and for the state of the old rules
 5. Measure `unrelated` with 18 agent runs: with and without, 3 repetitions, 3 agents with 11 lists each
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Result for #5: 18 agent runs judged the full lists of the 33 findable contradictions, each run 11 drafts with 20 rules. Counted is a contradiction if at least one known opposite rule was judged `contradicts`.
+
+| Runs | with `unrelated` | without |
+| --- | --- | --- |
+| rounds 1 and 2, agents had a hint | 41 of 66 | 40 of 66 |
+| round 3, agents knew nothing | 12 of 33 | 10 of 33 |
+| other rules judged `contradicts`, all rounds | 21 | 18 |
+| words written as reasons, all rounds | 26864 | 30195 |
+
+- **`unrelated` stays:** agents did not miss more with it. It hit one known contradiction in two runs, which all runs without it missed as well. About 23 % of the rules were judged `unrelated`.
+- **Not blind in rounds 1 and 2:** the agents were started from the working session, which passed on that the lists hold 33 known contradictions and what the measurement is about. Round 3 therefore ran as separate processes without that session.
+- **Blind agents see only about a third** of the contradictions although the opposite rule is right in front of them. Rounds 1 and 2 also differed in their setup, so how much of the gap comes from the hint is not known. 12 of the 33 were never recognised in any run.
+- **Limits:** few runs, 11 lists in a row per agent, finished rules instead of fresh drafts. Other rules judged `contradicts` were not checked, some may be real.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+`reqmd create` and `reqmd replace` write a rule only after every match and direct neighbour is judged in a list. `--prefix` gives kind and domain, `replace` takes the old rules from `replaces` in the draft and needs `--reason` if one becomes `replaced` right away. Everything is checked before the first file is written.
+
+`unrelated` stays after the measurement. The same measurement shows that judging is the weak spot: without a hint, agents recognised only about a third of the contradictions.
+<!-- SECTION:FINAL_SUMMARY:END -->
