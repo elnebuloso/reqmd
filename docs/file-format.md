@@ -1,0 +1,127 @@
+# File format
+
+`reqmd` keeps the requirements of a project as Markdown files, one per requirement. This page describes version `v1` of
+the format. A small, made-up example is in [examples/library/.requirements](../examples/library/.requirements).
+
+```
+.requirements/
+  config.yaml
+  fr/
+    FR-LOAN-03.md
+    FR-LOAN-12.md
+```
+
+## IDs
+
+The file name is the ID, for example `FR-LOAN-12`: the kind, the domain and a number. The ID is not repeated in the file.
+
+- IDs are written in upper case, the folder is the kind in lower case.
+- The number counts per kind and domain and has at least two digits. `FR-LOAN-1` and `FR-LOAN-01` are the same ID.
+- An ID is fixed once it is on the main branch. If two branches took the same number, the one merged later gets a new one.
+- Files are never deleted, so no number is given twice. A rule that no longer holds changes its `state` instead.
+
+## Configuration
+
+```yaml
+schema: v1
+kinds:
+  fr: What the system does
+  nfr: How well the system does it
+domains:
+  loan: Borrowing, extending and returning books
+  user: Readers and their accounts
+tags:
+  fair-access: Every reader gets a fair chance to borrow a book
+```
+
+All keys are in lower case. The sentence behind a kind, domain or tag says what belongs there.
+
+| Entry | Purpose | Required |
+| --- | --- | --- |
+| `schema` | Version of the file format. A `reqmd` that does not know it refuses to work on the files. | yes |
+| `kinds` | Allowed first parts of an ID | yes |
+| `domains` | Allowed middle parts of an ID | yes |
+| `tags` | Allowed tags | no |
+
+## Requirement
+
+```markdown
+---
+title: A reserved book cannot be extended
+state: active
+tags: [fair-access]
+relations:
+  exception_to: [FR-LOAN-03]
+---
+A reader MUST NOT extend a loan while someone else has reserved the book.
+
+## Scenario: Reserved by another reader
+- **Given** Ben has borrowed a book
+- **And** Anna has reserved it
+- **When** Ben extends his loan
+- **Then** it is refused
+- **And** the due date stays the same
+```
+
+### Fields
+
+| Field | Purpose | Required |
+| --- | --- | --- |
+| `title` | The rule in one short sentence. It says what holds, not only the topic. | yes |
+| `state` | Whether the rule holds, does not hold yet or no longer holds | yes |
+| `tags` | Topics that cut across domains, only those listed in `config.yaml` | no |
+| `relations` | Links to other rules | no |
+| `reason` | Why the rule no longer holds | for `replaced`, `retired` and `discarded`; not allowed otherwise |
+| `replaces` | IDs of the rules this one takes the place of | only for a successor |
+
+Put a value in quotes if it contains `: ` or ` #`. Without quotes, YAML rejects the first and silently drops everything
+after the second.
+
+### States
+
+| State | Meaning |
+| --- | --- |
+| `planned` | decided, but not built yet |
+| `active` | built and in force |
+| `replaced` | a newer rule took its place |
+| `retired` | was in force and was dropped without a successor |
+| `discarded` | was planned and never built |
+
+The files hold no dates, Git knows when a state changed.
+
+### Relations
+
+| Relation | Meaning |
+| --- | --- |
+| `exception_to` | This rule is an intended exception to the other one. |
+| `uses` | This rule builds on the other one, for example on a term it defines. |
+
+A relation is written in one of the two files only. It has to name a rule that is `planned` or `active`.
+
+### Text
+
+The text up to the first heading is the rule. It is required.
+
+Scenarios are optional examples of the rule. Each starts with `## Scenario: <title>`, no other headings are allowed. Below
+it come only these steps, one per line:
+
+1. `**Given**`, `**When**` and `**Then**`, exactly once each and in this order
+2. `**And**` after any of them, as often as needed
+
+## Replacing a rule
+
+When the meaning of a rule changes, a new rule takes its place and names the old one:
+
+```yaml
+title: A loan lasts four weeks
+state: planned
+replaces: [FR-LOAN-05]
+```
+
+- The old rule stays `active` until the new one is built and `active`. Then it becomes `replaced`.
+- An old rule that is still `planned` becomes `replaced` at once.
+- One rule can replace several, and several rules can replace one. When splitting a rule, write all successors before the
+  first one is built. The old rule becomes `replaced` when all of them are built.
+- Rules that refer to the old one have to be adapted: point them to the new rule or remove the link.
+
+A typo is not a change of meaning and is simply corrected in the file.

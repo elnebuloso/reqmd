@@ -1,16 +1,18 @@
 ---
 id: TASK-1
 title: Settle the file format with the user
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-26T19:25:06Z'
-updated_date: '2026-12-26T20:37:27Z'
+updated_date: '2026-12-26T20:38:06Z'
 field_updated_at:
-  status: '2026-12-26T19:59:43.605Z'
-  content: '2026-12-26T20:37:27.293Z'
+  status: '2026-12-26T20:38:06.194Z'
+  content: '2026-12-26T20:38:06.194Z'
 labels: []
 milestone: m-0
 dependencies: []
+modified_files:
+  - docs/file-format.md
 priority: high
 type: spike
 ordinal: 1000
@@ -22,6 +24,10 @@ workflow_history:
     status: In Progress
   - at: '2026-12-26T20:37:27Z'
     checked: {ac: [1]}
+  - at: '2026-12-26T20:38:06Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [2, 3]}
 ---
 
 ## Description
@@ -80,6 +86,12 @@ Everything else reads or writes this format, so the user decides it field by fie
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The user has answered every open question
-- [ ] #2 The format is described in the repository with one complete, made-up example
-- [ ] #3 Every field has a stated purpose and says whether it is required
+- [x] #2 The format is described in the repository with one complete, made-up example
+- [x] #3 Every field has a stated purpose and says whether it is required
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The file format is settled with the user and described in docs/file-format.md, with a made-up library as example in examples/library/.requirements. The YAML and Markdown samples in the page were compared with the example files and match. Follow-up: TASK-3 to TASK-12 still mention areas, goals, verification and tests and have to be brought in line.
+<!-- SECTION:FINAL_SUMMARY:END -->
