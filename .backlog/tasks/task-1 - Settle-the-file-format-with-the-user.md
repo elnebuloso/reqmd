@@ -4,9 +4,9 @@ title: Settle the file format with the user
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:06Z'
-updated_date: '2026-12-26T19:41:10Z'
+updated_date: '2026-12-26T19:45:47Z'
 field_updated_at:
-  content: '2026-12-26T19:41:10.680Z'
+  content: '2026-12-26T19:45:47.649Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -56,6 +56,10 @@ The folder is the first part of the ID in lower case. The same ID always lands i
 
 **Replacing, decided:** the new rule names the old one in `replaces: [FR-LOAN-12]`, and the tool shows it from both sides. One rule can be split into several, and several merged into one. The old rule stays `active` until all its successors are built, then the tool sets it to `replaced`. The successors together restate everything of the old rule that still holds; the tool cannot check that, so the instructions for agents demand it.
 
+**Body, decided:** the text up to the first heading is the rule and required. After it come none, one or several `## Scenario: <title>`. `check` reports any other second-level heading. No HTML markers: the headings are fixed, so they are enough to tell the sections apart.
+
+**No review mark, decided:** a file does not record that its text was reviewed. Git shows every change, and a mark would prove only that the tool ran. So a typo is simply corrected in the file. The instructions for agents say that a change of meaning goes through `reqmd`.
+
 **Draft to talk about:**
 
 ```markdown
@@ -64,20 +68,21 @@ id: FR-LOAN-12
 title: A reserved book cannot be extended
 state: active
 goal: fair-access
+tags: [limits]
 relations:
   exception_to: [FR-LOAN-03]
-reviewed: 3f9a1c
 ---
 A reader MUST NOT extend a loan while someone else has reserved the book.
 
-## Scenario: reserved by another reader
-- **Given** ...
+## Scenario: Reserved by another reader
+- **Given** Ben has borrowed a book that Anna has reserved
+- **When** Ben extends his loan
+- **Then** it is refused, and the due date stays the same
 ```
 
 **Open questions**
 
-7. **What does `reviewed` hold?** Recommendation: a short hash of title and text, ignoring spaces and line breaks, so that formatting a file does not count as a change. State, goal, tags and relations are not part of it.
-8. **How do measurable requirements look, such as response times?** Recommendation: the same file with another ID prefix, no fields of their own.
+1. **How do measurable requirements look, such as response times?** Recommendation: the same file with another ID prefix, no fields of their own.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

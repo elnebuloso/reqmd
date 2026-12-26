@@ -1,9 +1,12 @@
 ---
 id: TASK-7
-title: Change the state of a requirement and fix typos
+title: Change the state of a requirement
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:17Z'
+updated_date: '2026-12-26T19:45:48Z'
+field_updated_at:
+  content: '2026-12-26T19:45:48.038Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -19,12 +22,11 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-State changes keep the ID and the reason. A typo is no change of meaning, so judging 20 matches for one letter would only keep people from fixing it. Decided: a command of its own renews the hash without a review. It is forbidden for a change of meaning; the tool cannot prevent that, but the diff shows the changed text.
+State changes keep the ID and the reason, so nobody has to edit the frontmatter by hand and forget a required field.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 A planned requirement can be marked as built or discarded, one in force can be retired with a reason
 - [ ] #2 Retiring names every requirement that still refers to it
-- [ ] #3 The typo command renews only the hash and says that it is not for changes of meaning
 <!-- AC:END -->
