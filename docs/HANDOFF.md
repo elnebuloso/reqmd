@@ -11,10 +11,13 @@
 - Die Anleitung in der Liste verlangt einen konkreten Fall je Urteil. Ohne Hinweis erkannten Agenten damit 36 statt 22 von 66
   Widersprüchen, meldeten aber mehr andere Regeln. Zahlen in TASK-6.
 
+- Das MVP ist fertig, Version 0.1.0 ist markiert und installiert (TASK-12 fertig). Wie `reqmd` installiert wird, will der Nutzer
+  später ändern.
+
 ## Als Nächstes
 
-1. **TASK-12, README und Version 0.1.0**, zuerst als Plan vorlegen. Damit ist das MVP fertig.
-2. Danach misst TASK-13, ob das Tool etwas bringt.
+1. **TASK-13**, zuerst als Plan vorlegen: messen, ob Agenten mit `reqmd` mehr Widersprüche bemerken als ohne. Danach entscheidet der
+   Nutzer, ob `reqmd` weitergeführt wird.
 
 ## Offen beim Nutzer
 
@@ -28,6 +31,5 @@
 - Die Sammlung gehört nie ins Repository, auch nicht als Testdaten. Hinein kommt nur das Messergebnis.
 - Unteragenten bekommen Teile der laufenden Sitzung mit, auch Antworten des Nutzers. Für Messungen, bei denen Agenten nichts wissen
   dürfen, eigene `claude -p`-Prozesse in einem leeren Ordner nehmen.
-- `reqmd --version` zeigt schon 0.1.0, obwohl die Version erst mit TASK-12 fertig ist. Die Nummer sagt also nicht, welcher
-  Stand installiert ist. Im Zweifel `make install`.
+- `reqmd --version` sagt zwischen zwei Versionen nicht, welcher Stand installiert ist. Im Zweifel `make install`.
 - `make install` ersetzt das `reqmd`, das auch andere Projekte auf diesem Rechner benutzen.
