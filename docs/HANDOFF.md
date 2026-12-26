@@ -2,34 +2,38 @@
 
 ## Wo wir stehen
 
-- Das Dateiformat ist entschieden (`docs/file-format.md`), alle Tasks des MVP sind einzeln durchgesprochen.
-- `reqmd list`, `show`, `check`, `related`, `create`, `replace`, `activate`, `retire` und `discard` laufen und sind installiert
-  (TASK-1 bis TASK-7 fertig).
-- `reqmd init` richtet ein Projekt ein, `reqmd agent-instructions` erklärt Agenten die Arbeit damit (TASK-11 fertig). Frische
-  Agenten kamen damit in acht von acht Läufen zurecht.
-- `related` findet 33 von 41 bekannten Widersprüchen. `unrelated` bleibt, Agenten übersehen damit nicht mehr.
-- Die Anleitung in der Liste verlangt einen konkreten Fall je Urteil. Ohne Hinweis erkannten Agenten damit 36 statt 22 von 66
-  Widersprüchen, meldeten aber mehr andere Regeln. Zahlen in TASK-6.
-
-- Das MVP ist fertig, Version 0.1.0 ist markiert und installiert (TASK-12 fertig). Wie `reqmd` installiert wird, will der Nutzer
-  später ändern.
+- Das MVP ist fertig, Version 0.1.0 ist markiert und installiert. Offen ist nur noch TASK-13.
+- Teilergebnisse bisher: Die Suche findet 33 von 41 bekannten Widersprüchen. Steht die Gegenregel in der Liste, erkennen Agenten
+  ohne Hinweis 36 von 66. Der Vergleich mit Agenten **ohne** `reqmd` fehlt.
 
 ## Als Nächstes
 
-1. **TASK-13**, zuerst als Plan vorlegen: messen, ob Agenten mit `reqmd` mehr Widersprüche bemerken als ohne. Danach entscheidet der
-   Nutzer, ob `reqmd` weitergeführt wird.
+1. **TASK-13** als Plan vorlegen, mit Zahl der Läufe und Kosten: Bemerken Agenten mit `reqmd` mehr Widersprüche als ohne? Zum
+   Vergleich: Ein Lauf mit 11 Listen kostete rund 1,50 bis 1,80 US-Dollar, einer mit einer einzelnen neuen Regel in einem winzigen
+   Projekt rund 0,20.
+2. Ergebnis in `decision-1` eintragen. Danach entscheidet der Nutzer, ob `reqmd` weitergeführt wird.
 
 ## Offen beim Nutzer
 
-- Für die Messung in TASK-13 den Nutzer nach dem Ort der Sammlung fragen. Sie liegt im alten Format vor und muss umgewandelt
-  werden, das Skript dafür ist nicht aufgehoben.
+- **Ort der Sammlung** für TASK-13, falls er nicht im Start-Prompt steht. Benutzt wird der alte Stand mit 476 geltenden Regeln, nicht
+  der heutige.
+- Wie `reqmd` installiert wird, will der Nutzer später ändern. Bis dahin gilt `make install`.
 
 ## Stolperfallen
 
-- Wer einen Befehl ergänzt oder ändert, passt auch `src/agent-instructions.md` an. Ein Test merkt nur, wenn ein Befehl dort ganz
-  fehlt.
-- Die Sammlung gehört nie ins Repository, auch nicht als Testdaten. Hinein kommt nur das Messergebnis.
-- Unteragenten bekommen Teile der laufenden Sitzung mit, auch Antworten des Nutzers. Für Messungen, bei denen Agenten nichts wissen
-  dürfen, eigene `claude -p`-Prozesse in einem leeren Ordner nehmen.
-- `reqmd --version` sagt zwischen zwei Versionen nicht, welcher Stand installiert ist. Im Zweifel `make install`.
-- `make install` ersetzt das `reqmd`, das auch andere Projekte auf diesem Rechner benutzen.
+- **Agenten dürfen vom Zweck nichts wissen.** Unteragenten bekommen Teile der Sitzung mit, auch Antworten des Nutzers; das hat in
+  TASK-6 zwei Runden verfälscht. Deshalb eigene `claude -p`-Prozesse in einem leeren Ordner, mit `--setting-sources project`,
+  `--strict-mcp-config` und `--no-session-persistence`.
+- **`AGENTS.md` allein ist ungeprüft:** In den Tests zu TASK-11 lag eine `CLAUDE.md` mit `@AGENTS.md` daneben.
+- **Sammlung umwandeln:** Sie liegt im alten Format vor. Entfallene und abgelöste Regeln sind am Ende des Titels markiert,
+  nicht-funktionale stehen in Tabellen, die Szenarien sind deutsch und verstoßen gegen `check`. Gegenprobe: genau 476 Regeln, 41
+  Widersprüche mit mindestens zwei geltenden Regeln.
+- **11 der 33 findbaren Widersprüche** erkannte kein Lauf mit irgendeiner Anleitung. Ob sie aus den Texten allein erkennbar sind, ist
+  ungeprüft.
+- Die Sammlung gehört nie ins Repository, auch nicht als Testdaten. Hinein kommt nur das Messergebnis, ohne Namen des Projekts.
+
+## Regelvorschläge
+
+1. Zieldatei `AGENTS.md`, in die Liste oben:
+   > **A changed command changes its descriptions too.** Whoever adds or changes a command adapts `src/agent-instructions.md` and
+   > `README.md` in the same commit. A test only notices a command that is missing in the instructions.
