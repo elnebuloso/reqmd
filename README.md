@@ -1,0 +1,137 @@
+# reqmd
+
+`reqmd` keeps the requirements of a project as Markdown files in Git, one file per rule. It is a command line tool built for
+coding agents, and people can use it just as well.
+
+A project easily collects hundreds of rules, and a new one can contradict an old one nobody thought of. So when you write a
+rule, `reqmd` searches for the rules about the same thing and shows them to you. It adds the new rule only after you have
+judged each of them.
+
+This is an early version, and the file format and commands may still change.
+
+## What it does not do
+
+- **It does not decide whether two rules contradict each other.** An agent or a person judges that, and both can miss a
+  contradiction. `reqmd` only makes sure that the related rules it found were judged.
+- It does not manage tasks or plans.
+- It does not link rules to tests or code.
+- It has no user interface, no MCP server and no import from other tools.
+
+## Install
+
+You need Rust, installed with [rustup](https://rustup.rs). `make install` runs all tests first.
+
+```sh
+git clone https://github.com/elnebuloso/reqmd.git
+cd reqmd && make install
+```
+
+## First steps
+
+The example is a made-up library. Set up requirements in the folder of your project:
+
+```sh
+reqmd init
+```
+
+Every rule belongs to a domain. Replace `domains: {}` in `.requirements/config.yaml` with your first one:
+
+```yaml
+domains:
+  loan: Borrowing, extending and returning books
+```
+
+Write a rule in a file of its own, here `extend.md`:
+
+```markdown
+---
+title: A loan can be extended
+state: active
+---
+A reader can extend a loan before it is due.
+```
+
+Add it. No other rule exists yet, so there is nothing to judge:
+
+```console
+$ reqmd create extend.md --prefix FR-LOAN
+created FR-LOAN-01: .requirements/fr/FR-LOAN-01.md
+```
+
+The second rule, `reserved.md`, is an exception to the first and not built yet:
+
+```markdown
+---
+title: A reserved book cannot be extended
+state: planned
+relations:
+  exception_to: [FR-LOAN-01]
+---
+A reader MUST NOT extend a loan while someone else has reserved the book.
+```
+
+This time `reqmd` stops and shows what has to be judged:
+
+```console
+$ reqmd create reserved.md --prefix FR-LOAN
+=== Best matches, best first: 1 ===
+
+FR-LOAN-01  A loan can be extended
+state: active
+
+A reader can extend a loan before it is due.
+
+=== Direct neighbours not listed above: 0 ===
+
+error: nothing written yet, judge the 1 rule(s) in reserved.review.yaml and run the same command with `--review reserved.review.yaml`
+```
+
+Fill in the list. Its first lines explain the four judgements:
+
+```yaml
+# FR-LOAN-01  A loan can be extended
+- id: FR-LOAN-01
+  judgement: compatible
+  reason: "Ben extends a book Anna has reserved: the first rule allows it, the new one refuses it as an intended exception"
+```
+
+Then run the command again with the list:
+
+```console
+$ reqmd create reserved.md --prefix FR-LOAN --review reserved.review.yaml
+created FR-LOAN-02: .requirements/fr/FR-LOAN-02.md
+$ reqmd check
+no problems in 2 requirement(s)
+```
+
+The drafts and the list are no longer needed.
+
+## Work with agents
+
+`reqmd init` also adds a short block to `AGENTS.md`. It tells agents to run `reqmd agent-instructions`, which explains how to
+find, write, change and check rules. The instructions are part of the tool, so they always fit the installed version. If your
+agent does not read `AGENTS.md`, point it to that file.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `reqmd init` | Set up requirements in the current folder |
+| `reqmd agent-instructions` | Explain to a coding agent how to work with requirements |
+| `reqmd list` | List rules, by domain, tag or state |
+| `reqmd show` | Print rules with their relations from both sides |
+| `reqmd related` | Find the rules about the same thing as a rule or a draft |
+| `reqmd create` | Add a rule once every related one is judged |
+| `reqmd replace` | Add a rule that takes the place of others |
+| `reqmd activate` | A planned rule is built |
+| `reqmd retire` | A rule no longer holds and has no successor |
+| `reqmd discard` | A planned rule will not be built |
+| `reqmd check` | Report everything that violates the file format, for example in a CI |
+
+`reqmd <command> --help` shows the options.
+
+## More
+
+- [docs/file-format.md](docs/file-format.md) describes the files, fields and states.
+- `make help` lists the commands for working on `reqmd` itself.
+- `reqmd` is released under the [MIT License](LICENSE).
