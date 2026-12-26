@@ -1,9 +1,9 @@
 format: 1
 kinds:
-  FR: What the system does
-  NFR: How well the system does it
+  fr: What the system does
+  nfr: How well the system does it
 areas:
-  LOAN: Borrowing, extending and returning books
-  USER: Readers and their accounts
+  loan: Borrowing, extending and returning books
+  user: Readers and their accounts
 tags:
   limits: Rules that set an upper or lower bound
