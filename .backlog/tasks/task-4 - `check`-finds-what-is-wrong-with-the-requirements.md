@@ -4,9 +4,9 @@ title: '`check` finds what is wrong with the requirements'
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:11Z'
-updated_date: '2026-12-26T19:45:58Z'
+updated_date: '2026-12-26T20:49:50Z'
 field_updated_at:
-  content: '2026-12-26T19:45:58.532Z'
+  content: '2026-12-26T20:49:50.968Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -28,5 +28,5 @@ Runs in the CI of a project and fails when the files contradict the format or ea
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Exits with an error if anything is reported, and names file and reason for each
-- [ ] #2 Reports duplicate IDs, unknown fields, states, goals, tags and areas, unknown headings, and relations to IDs that do not exist or are no longer in force
+- [ ] #2 Reports every violation of `docs/file-format.md`, with one test for each rule stated there
 <!-- AC:END -->
