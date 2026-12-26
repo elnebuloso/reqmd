@@ -4,13 +4,12 @@ title: Write the README and install version 0.1.0
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:26Z'
-updated_date: '2026-12-26T19:45:58Z'
+updated_date: '2026-12-26T20:50:20Z'
 field_updated_at:
-  content: '2026-12-26T19:45:58.422Z'
+  content: '2026-12-26T20:50:20.429Z'
 labels: []
 milestone: m-0
 dependencies:
-  - TASK-8
   - TASK-9
   - TASK-11
 priority: medium
