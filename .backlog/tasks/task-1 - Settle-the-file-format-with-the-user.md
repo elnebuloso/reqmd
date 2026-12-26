@@ -1,0 +1,60 @@
+---
+id: TASK-1
+title: Settle the file format with the user
+status: To Do
+assignee: []
+created_date: '2026-12-26T19:25:06Z'
+labels: []
+milestone: m-0
+dependencies: []
+priority: high
+type: spike
+ordinal: 1000
+workflow_history:
+  - at: '2026-12-26T19:25:08Z'
+    status: To Do
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Everything else reads or writes this format, so the user decides it field by field before any code depends on it.
+
+**Decided:** Markdown with frontmatter, one file per requirement. The rule and its scenarios stay free text. `goal` names the one aim a rule serves, from a short fixed list each project defines. Relations are peers with a kind and a direction, not parents and children: `exception_to`, `uses`, `delimits` ("for X, Y applies"). A relation is written once and shown from both sides.
+
+**Draft to talk about:**
+
+```markdown
+---
+id: FA-LOAN-12
+title: A reserved book cannot be extended
+state: active
+goal: fair-access
+relations:
+  exception_to: [FA-LOAN-03]
+reviewed: 3f9a1c
+---
+A reader MUST NOT extend a loan while someone else has reserved the book.
+
+## Scenario: reserved by another reader
+- **Given** ...
+```
+
+**Open questions**
+
+1. **Which states?** Recommendation: `planned`, `active`, `replaced`, `retired`, `discarded`.
+2. **Where does a replaced rule name its successor?** Recommendation: a field `replaced_by` in the old file, checked by the tool.
+3. **How are files laid out?** Options: flat; one folder per area. Recommendation: one folder per area, `.requirements/<area>/<id>.md`.
+4. **Where do ID prefixes, areas and goals live?** Recommendation: `.requirements/config.toml`, which also holds a format version, so an old `reqmd` refuses a newer format instead of damaging it.
+5. **Is exactly one goal required?** Recommendation: yes, the most important one.
+6. **Does `subjects` belong in the format?** It is unproven that it finds more than a word search. Recommendation: leave it out until a measurement shows it helps.
+7. **What does `reviewed` hold?** Recommendation: a short hash of title and text, so a change without a review is noticed.
+8. **How do measurable requirements look, such as response times?** Recommendation: the same file with another ID prefix, no fields of their own.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The user has answered every open question
+- [ ] #2 The format is described in the repository with one complete, made-up example
+- [ ] #3 Every field has a stated purpose and says whether it is required
+<!-- AC:END -->
