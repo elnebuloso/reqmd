@@ -1,11 +1,207 @@
-use clap::Parser;
+mod project;
+mod requirement;
+
+use std::collections::BTreeMap;
+use std::io::{self, Write};
+use std::process::ExitCode;
+
+use clap::{Args, Parser, Subcommand};
+
+use project::Project;
+use requirement::{Id, Requirement, State};
 
 #[derive(Parser)]
 #[command(version, about, arg_required_else_help = true)]
-struct Cli {}
+struct Cli {
+    #[command(subcommand)]
+    command: Command,
+}
 
-fn main() {
-    Cli::parse();
+#[derive(Subcommand)]
+enum Command {
+    /// List requirements, one line each
+    List(ListArgs),
+    /// Print requirements in full, with their relations from both sides
+    Show {
+        /// One or several IDs such as FR-LOAN-12
+        #[arg(required = true)]
+        ids: Vec<Id>,
+    },
+}
+
+#[derive(Args)]
+struct ListArgs {
+    /// Print each requirement in full
+    #[arg(long)]
+    full: bool,
+    /// Only this domain
+    #[arg(long)]
+    domain: Option<String>,
+    /// Only this state [default: planned and active]
+    #[arg(long)]
+    state: Option<State>,
+    /// Only this tag
+    #[arg(long)]
+    tag: Option<String>,
+}
+
+struct Output {
+    text: String,
+    problems: Vec<String>,
+}
+
+fn main() -> ExitCode {
+    let cli = Cli::parse();
+    let result = std::env::current_dir()
+        .map_err(|e| e.to_string())
+        .and_then(|folder| Project::load(&folder))
+        .and_then(|mut project| {
+            let mut output = match cli.command {
+                Command::List(args) => list(&project, &args)?,
+                Command::Show { ids } => show(&project, &ids),
+            };
+            output.problems.append(&mut project.unreadable);
+            Ok(output)
+        });
+    let Output { text, problems } = match result {
+        Ok(output) => output,
+        Err(problem) => Output {
+            text: String::new(),
+            problems: vec![problem],
+        },
+    };
+    // A reader such as `head` may close the pipe early, that is no error.
+    if let Err(e) = io::stdout().write_all(text.as_bytes())
+        && e.kind() != io::ErrorKind::BrokenPipe
+    {
+        report(&format!("error: {e}"));
+        return ExitCode::FAILURE;
+    }
+    for problem in &problems {
+        report(&format!("error: {problem}"));
+    }
+    if problems.is_empty() {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::FAILURE
+    }
+}
+
+// Unlike `eprintln!` this does not panic when the reader has closed the pipe.
+fn report(message: &str) {
+    let _ = writeln!(io::stderr(), "{message}");
+}
+
+fn list(project: &Project, args: &ListArgs) -> Result<Output, String> {
+    if let Some(domain) = &args.domain {
+        ensure_known("domain", domain, &project.config.domains)?;
+    }
+    if let Some(tag) = &args.tag {
+        ensure_known("tag", tag, &project.config.tags)?;
+    }
+    let (shown, left_out): (Vec<_>, Vec<_>) = project
+        .requirements
+        .iter()
+        .filter(|r| args.domain.as_ref().is_none_or(|d| r.id.is_in_domain(d)))
+        .filter(|r| args.tag.as_ref().is_none_or(|t| r.header.tags.contains(t)))
+        .partition(|r| match args.state {
+            Some(state) => r.header.state == state,
+            None => !r.header.state.no_longer_holds(),
+        });
+    if args.state.is_none() && !left_out.is_empty() {
+        report(&format!(
+            "note: left out {} rule(s) that no longer hold, list them with --state replaced, retired or discarded",
+            left_out.len()
+        ));
+    }
+    let text = if args.full {
+        render_all(project, &shown)
+    } else {
+        shown
+            .iter()
+            .map(|r| format!("{}  {:<7}  {}\n", r.id, r.header.state, r.header.title))
+            .collect()
+    };
+    Ok(Output {
+        text,
+        problems: Vec::new(),
+    })
+}
+
+fn ensure_known(what: &str, name: &str, known: &BTreeMap<String, String>) -> Result<(), String> {
+    if known.contains_key(name) {
+        return Ok(());
+    }
+    let names: Vec<&str> = known.keys().map(String::as_str).collect();
+    Err(format!(
+        "unknown {what} `{name}`, config.yaml has: {}",
+        names.join(", ")
+    ))
+}
+
+fn show(project: &Project, ids: &[Id]) -> Output {
+    let mut found = Vec::new();
+    let mut problems = Vec::new();
+    for id in ids {
+        let before = found.len();
+        found.extend(project.requirements.iter().filter(|r| r.id == *id));
+        if found.len() == before {
+            problems.push(format!("{id} not found"));
+        }
+    }
+    Output {
+        text: render_all(project, &found),
+        problems,
+    }
+}
+
+fn render_all(project: &Project, requirements: &[&Requirement]) -> String {
+    let texts: Vec<String> = requirements.iter().map(|r| render(project, r)).collect();
+    texts.join("---\n")
+}
+
+fn render(project: &Project, requirement: &Requirement) -> String {
+    let Requirement { id, header, text } = requirement;
+    let mut lines = vec![
+        format!("{id}  {}", header.title),
+        format!("state: {}", header.state),
+    ];
+    if let Some(reason) = &header.reason {
+        lines.push(format!("reason: {reason}"));
+    }
+    if !header.tags.is_empty() {
+        lines.push(format!("tags: {}", header.tags.join(", ")));
+    }
+
+    type Links = fn(&Requirement) -> &Vec<Id>;
+    let kinds: [(&str, &str, Links); 3] = [
+        ("exception to", "exception", |r| {
+            &r.header.relations.exception_to
+        }),
+        ("uses", "used by", |r| &r.header.relations.uses),
+        ("replaces", "replaced by", |r| &r.header.replaces),
+    ];
+    for (label, reverse_label, links) in kinds {
+        for target in links(requirement) {
+            let found = project.requirements.iter().find(|r| r.id == *target);
+            let target = found.map_or(format!("{target}  (not found)"), summary);
+            lines.push(format!("{label}: {target}"));
+        }
+        for other in &project.requirements {
+            if links(other).contains(id) {
+                lines.push(format!("{reverse_label}: {}", summary(other)));
+            }
+        }
+    }
+    format!("{}\n\n{text}\n", lines.join("\n"))
+}
+
+fn summary(requirement: &Requirement) -> String {
+    let Requirement { id, header, .. } = requirement;
+    match header.state {
+        State::Active => format!("{id}  {}", header.title),
+        state => format!("{id}  {} ({state})", header.title),
+    }
 }
 
 #[cfg(test)]

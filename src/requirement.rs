@@ -1,0 +1,248 @@
+use std::fmt;
+use std::path::Path;
+use std::str::FromStr;
+
+use clap::ValueEnum;
+use serde::Deserialize;
+
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
+#[serde(try_from = "String")]
+pub struct Id {
+    kind: String,
+    domain: String,
+    number: u32,
+}
+
+impl Id {
+    pub fn is_in_domain(&self, domain: &str) -> bool {
+        self.domain.eq_ignore_ascii_case(domain)
+    }
+}
+
+impl FromStr for Id {
+    type Err = String;
+
+    fn from_str(text: &str) -> Result<Self, String> {
+        let is_name = |part: &str| {
+            part.starts_with(|c: char| c.is_ascii_uppercase())
+                && part
+                    .chars()
+                    .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit())
+        };
+        let parts: Vec<&str> = text.split('-').collect();
+        if let [kind, domain, number] = parts[..]
+            && is_name(kind)
+            && is_name(domain)
+            && number.chars().all(|c| c.is_ascii_digit())
+            && let Ok(number) = number.parse()
+        {
+            return Ok(Id {
+                kind: kind.to_string(),
+                domain: domain.to_string(),
+                number,
+            });
+        }
+        Err(format!(
+            "`{text}` is not an ID, expected a form like `FR-LOAN-12`"
+        ))
+    }
+}
+
+impl TryFrom<String> for Id {
+    type Error = String;
+
+    fn try_from(text: String) -> Result<Self, String> {
+        text.parse()
+    }
+}
+
+impl fmt::Display for Id {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{}-{}-{:02}", self.kind, self.domain, self.number)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, ValueEnum)]
+#[serde(rename_all = "lowercase")]
+pub enum State {
+    Planned,
+    Active,
+    Replaced,
+    Retired,
+    Discarded,
+}
+
+impl State {
+    pub fn no_longer_holds(self) -> bool {
+        !matches!(self, State::Planned | State::Active)
+    }
+}
+
+impl fmt::Display for State {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        f.pad(match self {
+            State::Planned => "planned",
+            State::Active => "active",
+            State::Replaced => "replaced",
+            State::Retired => "retired",
+            State::Discarded => "discarded",
+        })
+    }
+}
+
+#[derive(Debug, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Relations {
+    #[serde(default)]
+    pub exception_to: Vec<Id>,
+    #[serde(default)]
+    pub uses: Vec<Id>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Header {
+    pub title: String,
+    pub state: State,
+    #[serde(default)]
+    pub tags: Vec<String>,
+    #[serde(default)]
+    pub relations: Relations,
+    pub reason: Option<String>,
+    #[serde(default)]
+    pub replaces: Vec<Id>,
+}
+
+#[derive(Debug)]
+pub struct Requirement {
+    pub id: Id,
+    pub header: Header,
+    pub text: String,
+}
+
+impl Requirement {
+    pub fn read(path: &Path) -> Result<Self, String> {
+        let name = path.file_stem().unwrap_or_default().to_string_lossy();
+        let id = name.parse()?;
+        let content = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
+        Self::parse(id, &content)
+    }
+
+    fn parse(id: Id, content: &str) -> Result<Self, String> {
+        let content = content.replace("\r\n", "\n") + "\n";
+        // The YAML keeps the line break after the opening `---`, so that line numbers in errors match the file.
+        let (yaml, text) = content
+            .strip_prefix("---")
+            .filter(|rest| rest.starts_with('\n'))
+            .ok_or("the file has to start with a line `---`")?
+            .split_once("\n---\n")
+            .ok_or("the closing line `---` after the fields is missing")?;
+        Ok(Requirement {
+            id,
+            header: parse_yaml(yaml)?,
+            text: text.trim().to_string(),
+        })
+    }
+}
+
+pub fn parse_yaml<T: serde::de::DeserializeOwned>(yaml: &str) -> Result<T, String> {
+    serde_saphyr::from_str(yaml).map_err(|e| e.without_snippet().to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn id(text: &str) -> Id {
+        text.parse().unwrap()
+    }
+
+    fn parse(content: &str) -> Result<Requirement, String> {
+        Requirement::parse(id("FR-LOAN-12"), content)
+    }
+
+    #[test]
+    fn leading_zeros_do_not_change_an_id() {
+        assert_eq!(id("FR-LOAN-3"), id("FR-LOAN-03"));
+        assert_eq!(id("FR-LOAN-3").to_string(), "FR-LOAN-03");
+        assert_eq!(id("FR-LOAN-100").to_string(), "FR-LOAN-100");
+    }
+
+    #[test]
+    fn ids_sort_by_number() {
+        assert!(id("FR-LOAN-2") < id("FR-LOAN-10"));
+    }
+
+    #[test]
+    fn malformed_ids_are_refused() {
+        for text in [
+            "",
+            "FR-LOAN",
+            "FR-LOAN-",
+            "FR-LOAN-x",
+            "FR-LOAN-+1",
+            "fr-loan-12",
+            "FR--12",
+            "FR-LOAN-12-1",
+            "FR-LOAN-99999999999",
+        ] {
+            assert!(text.parse::<Id>().is_err(), "{text}");
+        }
+    }
+
+    #[test]
+    fn reads_all_fields_and_the_text() {
+        let r = parse(
+            "---\ntitle: T\nstate: replaced\ntags: [a, b]\nrelations:\n  exception_to: [FR-LOAN-3]\n  uses: [NFR-USER-01]\nreason: R\nreplaces: [FR-LOAN-01]\n---\nRule.\n\n---\nMore.\n",
+        )
+        .unwrap();
+        assert_eq!(r.header.title, "T");
+        assert_eq!(r.header.state, State::Replaced);
+        assert_eq!(r.header.tags, ["a", "b"]);
+        assert_eq!(r.header.relations.exception_to, [id("FR-LOAN-03")]);
+        assert_eq!(r.header.relations.uses, [id("NFR-USER-01")]);
+        assert_eq!(r.header.reason.as_deref(), Some("R"));
+        assert_eq!(r.header.replaces, [id("FR-LOAN-01")]);
+        assert_eq!(r.text, "Rule.\n\n---\nMore.");
+    }
+
+    #[test]
+    fn windows_line_endings_are_read() {
+        let r = parse("---\r\ntitle: T\r\nstate: active\r\n---\r\nOne.\r\nTwo.\r\n").unwrap();
+        assert_eq!(r.header.title, "T");
+        assert_eq!(r.text, "One.\nTwo.");
+    }
+
+    #[test]
+    fn missing_delimiters_are_reported() {
+        assert!(parse("title: T\n").unwrap_err().contains("start"));
+        assert!(
+            parse("---\ntitle: T\nstate: active\n")
+                .unwrap_err()
+                .contains("closing")
+        );
+    }
+
+    #[test]
+    fn errors_name_the_line_in_the_file() {
+        let error = parse("---\ntitle: T\nstate: active\ngoal: x\n---\nRule.\n").unwrap_err();
+        assert!(
+            error.contains("goal") && error.contains("line 4"),
+            "{error}"
+        );
+    }
+
+    #[test]
+    fn unknown_states_and_malformed_links_are_refused() {
+        assert!(
+            parse("---\ntitle: T\nstate: done\n---\nRule.\n")
+                .unwrap_err()
+                .contains("done")
+        );
+        assert!(
+            parse("---\ntitle: T\nstate: active\nreplaces: [LOAN]\n---\nRule.\n")
+                .unwrap_err()
+                .contains("LOAN")
+        );
+    }
+}
