@@ -2,7 +2,7 @@
 
 `reqmd` is a command line tool in Rust that manages the requirements of a project as Markdown, one file per requirement.
 It is built for coding agents and helps them find related rules before they write a new one. Why it exists and which
-tools were rejected: `backlog decision list`. The file format: TASK-1.
+tools were rejected: `backlog decision list`. The file format: `docs/file-format.md`.
 
 - **Commit and push to `origin` without asking.** This replaces the rule never to push on your own. Never force-push,
   amend pushed commits or hard-reset.
