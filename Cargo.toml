@@ -1,0 +1,10 @@
+[package]
+name = "reqmd"
+version = "0.1.0"
+edition = "2024"
+description = "Manage the requirements of a project as Markdown, built for coding agents"
+license = "MIT"
+publish = false
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
