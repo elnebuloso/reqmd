@@ -4,10 +4,10 @@ title: '`create` and `replace` refuse until every match is judged'
 status: Done
 assignee: []
 created_date: '2026-12-26T19:25:15Z'
-updated_date: '2026-12-26T21:42:52Z'
+updated_date: '2026-12-26T21:48:21Z'
 field_updated_at:
   status: '2026-12-26T21:42:52.715Z'
-  content: '2026-12-26T21:42:52.715Z'
+  content: '2026-12-26T21:48:21.550Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -88,6 +88,15 @@ Result for #5: 18 agent runs judged the full lists of the 33 findable contradict
 - **Not blind in rounds 1 and 2:** the agents were started from the working session, which passed on that the lists hold 33 known contradictions and what the measurement is about. Round 3 therefore ran as separate processes without that session.
 - **Blind agents see only about a third** of the contradictions although the opposite rule is right in front of them. Rounds 1 and 2 also differed in their setup, so how much of the gap comes from the hint is not known. 12 of the 33 were never recognised in any run.
 - **Limits:** few runs, 11 lists in a row per agent, finished rules instead of fresh drafts. Other rules judged `contradicts` were not checked, some may be real.
+
+Follow-up, a stricter guide in the list: the agent first names a concrete case in which both rules apply and what each demands in it, and `contradicts` holds even for a rare case. Measured with six blind runs, set up like round 3:
+
+| Blind runs | known contradictions recognised | other rules judged `contradicts` | words as reasons per run |
+| --- | --- | --- | --- |
+| guide as built | 22 of 66 | 6 | 3580 |
+| stricter guide | 36 of 66 | 43 | 5189 |
+
+The other rules judged `contradicts` all name a concrete case. Many are about which of two checks comes first. Whether they are real was not checked. Not built yet, the user decides.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -14,8 +14,9 @@
 
 ## Offen beim Nutzer
 
-- **Das Beurteilen ist die Schwachstelle:** Ohne Hinweis erkannten Agenten nur 22 von 66 Widersprüchen, obwohl die Gegenregel in
-  der Liste stand. Zu entscheiden ist, ob das vor TASK-7 verbessert wird, etwa durch eine andere Anleitung in der Liste.
+- **Strengere Anleitung in der Liste von `create` übernehmen?** Der Agent nennt dabei zuerst einen Fall, in dem beide Regeln gelten.
+  Ohne Hinweis erkannten Agenten damit 36 statt 22 von 66 Widersprüchen, meldeten aber auch 43 statt 6 andere Regeln. Gemessen, noch
+  nicht gebaut. Zahlen in TASK-6.
 - Für die Messung in TASK-13 den Nutzer nach dem Ort der Sammlung fragen. Sie liegt im alten Format vor und muss umgewandelt
   werden, das Skript dafür ist nicht aufgehoben.
 
