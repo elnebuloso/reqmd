@@ -4,9 +4,9 @@ title: Settle the file format with the user
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:06Z'
-updated_date: '2026-12-26T19:36:01Z'
+updated_date: '2026-12-26T19:36:50Z'
 field_updated_at:
-  content: '2026-12-26T19:36:01.399Z'
+  content: '2026-12-26T19:36:50.568Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -38,7 +38,12 @@ Everything else reads or writes this format, so the user decides it field by fie
 
 The folder is the first part of the ID in lower case. The same ID always lands in the same folder, so two branches that give it twice still conflict in Git.
 
-**Configuration, decided:** YAML, not TOML. The frontmatter is YAML already, so one syntax and one parser are enough.
+**Configuration, decided:** YAML, not TOML. The frontmatter is YAML already, so one syntax and one parser are enough. `config.yml` holds four entries:
+
+- `format`: the version of the file format, so an old `reqmd` refuses a newer one instead of damaging it
+- `kinds`: the first part of the ID
+- `areas`: the middle part of the ID, each with one sentence on what belongs there, so an agent picks the right one and `check` finds a mistyped one
+- `goals`: each with one sentence
 
 **Kinds, decided:** a new project starts with `FR` and `NFR`. They are set in the configuration, so a project with other abbreviations keeps its IDs.
 
@@ -66,8 +71,7 @@ A reader MUST NOT extend a loan while someone else has reserved the book.
 
 **Open questions**
 
-4. **What does `config.yml` hold?** Recommendation: `format`, the version of the file format, so an old `reqmd` refuses a newer one instead of damaging it; `kinds`; `areas`, the middle part of the ID with one sentence on what belongs there, so an agent picks the right one and `check` finds a mistyped one; `goals`, each with one sentence.
-5. **Is exactly one goal required?** Recommendation: yes, the most important one.
+5. **Is exactly one goal required?** Recommendation: exactly one for every rule that is `planned` or `active`, as soon as the project lists goals. A project that lists none does not use the field.
 6. **Does `subjects` belong in the format?** It is unproven that it finds more than a word search. Recommendation: leave it out until a measurement shows it helps.
 7. **What does `reviewed` hold?** Recommendation: a short hash of title and text, so a change without a review is noticed.
 8. **How do measurable requirements look, such as response times?** Recommendation: the same file with another ID prefix, no fields of their own.
