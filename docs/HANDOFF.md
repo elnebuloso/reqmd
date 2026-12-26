@@ -2,21 +2,15 @@
 
 ## Wo wir stehen
 
-- Das MVP ist fertig, Version 0.1.0 ist markiert und installiert. Offen ist nur noch TASK-13.
-- Teilergebnisse bisher: Die Suche findet 33 von 41 bekannten Widersprüchen. Steht die Gegenregel in der Liste, erkennen Agenten
-  ohne Hinweis 36 von 66. Der Vergleich mit Agenten **ohne** `reqmd` fehlt.
+- Das MVP ist fertig, Version 0.1.0 ist markiert und installiert. TASK-13 ist gemessen: Mit `reqmd` bemerkten Agenten den Widerspruch in
+  38 von 80 Läufen, ohne in 17 von 80. Zahlen und Grenzen stehen in TASK-13 und `decision-1`.
 
 ## Als Nächstes
 
-1. **TASK-13** als Plan vorlegen, mit Zahl der Läufe und Kosten: Bemerken Agenten mit `reqmd` mehr Widersprüche als ohne? Zum
-   Vergleich: Ein Lauf mit 11 Listen kostete rund 1,50 bis 1,80 US-Dollar, einer mit einer einzelnen neuen Regel in einem winzigen
-   Projekt rund 0,20.
-2. Ergebnis in `decision-1` eintragen. Danach entscheidet der Nutzer, ob `reqmd` weitergeführt wird.
+1. Der Nutzer entscheidet, ob `reqmd` weitergeführt wird. Danach TASK-13 abschließen.
 
 ## Offen beim Nutzer
 
-- **Ort der Sammlung** für TASK-13, falls er nicht im Start-Prompt steht. Benutzt wird der alte Stand mit 476 geltenden Regeln, nicht
-  der heutige.
 - Wie `reqmd` installiert wird, will der Nutzer später ändern. Bis dahin gilt `make install`.
 
 ## Stolperfallen
