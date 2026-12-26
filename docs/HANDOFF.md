@@ -5,6 +5,8 @@
 - Das Dateiformat ist entschieden (`docs/file-format.md`), alle Tasks des MVP sind einzeln durchgesprochen.
 - `reqmd list`, `show`, `check`, `related`, `create` und `replace` laufen und sind installiert (TASK-1 bis TASK-6 fertig).
 - `related` findet 33 von 41 bekannten Widersprüchen. `unrelated` bleibt, Agenten übersehen damit nicht mehr.
+- Die Anleitung in der Liste verlangt einen konkreten Fall je Urteil. Ohne Hinweis erkannten Agenten damit 36 statt 22 von 66
+  Widersprüchen, meldeten aber mehr andere Regeln. Zahlen in TASK-6.
 
 ## Als Nächstes
 
@@ -14,9 +16,6 @@
 
 ## Offen beim Nutzer
 
-- **Strengere Anleitung in der Liste von `create` übernehmen?** Der Agent nennt dabei zuerst einen Fall, in dem beide Regeln gelten.
-  Ohne Hinweis erkannten Agenten damit 36 statt 22 von 66 Widersprüchen, meldeten aber auch 43 statt 6 andere Regeln. Gemessen, noch
-  nicht gebaut. Zahlen in TASK-6.
 - Für die Messung in TASK-13 den Nutzer nach dem Ort der Sammlung fragen. Sie liegt im alten Format vor und muss umgewandelt
   werden, das Skript dafür ist nicht aufgehoben.
 

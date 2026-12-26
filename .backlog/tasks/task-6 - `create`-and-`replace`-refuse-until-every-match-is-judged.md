@@ -4,10 +4,10 @@ title: '`create` and `replace` refuse until every match is judged'
 status: Done
 assignee: []
 created_date: '2026-12-26T19:25:15Z'
-updated_date: '2026-12-26T21:48:21Z'
+updated_date: '2026-12-26T21:49:24Z'
 field_updated_at:
   status: '2026-12-26T21:42:52.715Z'
-  content: '2026-12-26T21:48:21.550Z'
+  content: '2026-12-26T21:49:24.886Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -97,6 +97,8 @@ Follow-up, a stricter guide in the list: the agent first names a concrete case i
 | stricter guide | 36 of 66 | 43 | 5189 |
 
 The other rules judged `contradicts` all name a concrete case. Many are about which of two checks comes first. Whether they are real was not checked. Not built yet, the user decides.
+
+Decided by the user: the stricter guide is built in. A missed contradiction costs more than an extra question.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
