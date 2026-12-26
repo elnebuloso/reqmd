@@ -4,9 +4,9 @@ title: Settle the file format with the user
 status: To Do
 assignee: []
 created_date: '2026-12-26T19:25:06Z'
-updated_date: '2026-12-26T19:36:50Z'
+updated_date: '2026-12-26T19:38:15Z'
 field_updated_at:
-  content: '2026-12-26T19:36:50.568Z'
+  content: '2026-12-26T19:38:15.952Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -47,6 +47,8 @@ The folder is the first part of the ID in lower case. The same ID always lands i
 
 **Kinds, decided:** a new project starts with `FR` and `NFR`. They are set in the configuration, so a project with other abbreviations keeps its IDs.
 
+**Goals, decided:** `reqmd` brings none; each project lists its own in `config.yml`, as general ones such as "quality" fit every rule and say nothing. Every rule that is `planned` or `active` names exactly one of them, the most important. `check` reports a goal that is not listed. A project that lists no goals does not use the field. The instructions for agents say what makes a good goal and advise about seven at most.
+
 **States, decided:** `planned`, `active`, `replaced`, `retired`, `discarded`, a plain enum. `retired` and `discarded` require a field `reason`.
 
 **Replacing, decided:** the new rule names the old one in `replaces: [FR-LOAN-12]`, and the tool shows it from both sides. One rule can be split into several, and several merged into one. The old rule stays `active` until all its successors are built, then the tool sets it to `replaced`. The successors together restate everything of the old rule that still holds; the tool cannot check that, so the instructions for agents demand it.
@@ -71,7 +73,6 @@ A reader MUST NOT extend a loan while someone else has reserved the book.
 
 **Open questions**
 
-5. **Is exactly one goal required?** Recommendation: exactly one for every rule that is `planned` or `active`, as soon as the project lists goals. A project that lists none does not use the field.
 6. **Does `subjects` belong in the format?** It is unproven that it finds more than a word search. Recommendation: leave it out until a measurement shows it helps.
 7. **What does `reviewed` hold?** Recommendation: a short hash of title and text, so a change without a review is noticed.
 8. **How do measurable requirements look, such as response times?** Recommendation: the same file with another ID prefix, no fields of their own.
