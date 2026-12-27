@@ -6,7 +6,7 @@ use serde::Deserialize;
 
 use crate::change::Change;
 use crate::project::Project;
-use crate::requirement::{Header, Id, Requirement, State, parse_yaml};
+use crate::requirement::{Id, Requirement, State, parse_yaml, refers_to};
 use crate::{CreateArgs, Output, related, render_related};
 
 #[derive(Clone, Copy, PartialEq, Deserialize)]
@@ -124,7 +124,7 @@ fn write_if_judged(
         .copied()
         .collect();
     let problems = match &args.review {
-        Some(list) => obstacles(list, header, &to_judge)?,
+        Some(list) => obstacles(list, &draft.rule, &to_judge)?,
         None if to_judge.is_empty() => Vec::new(),
         None => {
             let list = args.draft.with_extension("review.yaml");
@@ -174,7 +174,7 @@ fn write_list(path: &Path, to_judge: &[&Requirement]) -> Result<(), String> {
 /// Returns everything in the list that forbids to write the rule.
 fn obstacles(
     path: &Path,
-    draft: &Header,
+    draft: &Requirement,
     to_judge: &[&Requirement],
 ) -> Result<Vec<String>, String> {
     let shown = path.display();
@@ -192,7 +192,7 @@ fn obstacles(
             let has_reason = entry.reason.as_ref().is_some_and(|r| !r.trim().is_empty());
             let problem = match entry.judgement {
                 None => "is not judged",
-                Some(Judgement::Unrelated) if draft.links().any(|link| link == id) => {
+                Some(Judgement::Unrelated) if refers_to(&draft.header, &draft.text, id) => {
                     "cannot be `unrelated`, as the draft refers to it"
                 }
                 Some(Judgement::Unrelated) => continue,

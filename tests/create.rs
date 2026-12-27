@@ -119,6 +119,12 @@ fn a_rule_the_draft_refers_to_cannot_be_unrelated() {
     ]);
     let run = refused(&library, &REVIEWED, &["FR-LOAN-03 cannot be `unrelated`"]);
     assert!(!run.stderr.contains("FR-USER-01"), "{}", run.stderr);
+
+    library.draft(
+        "title: Accounts are free\nstate: planned",
+        "Accounts are free, see FR-LOAN-03.",
+    );
+    refused(&library, &REVIEWED, &["FR-LOAN-03 cannot be `unrelated`"]);
 }
 
 #[test]

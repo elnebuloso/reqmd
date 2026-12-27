@@ -66,7 +66,7 @@ enum ProjectCommand {
     },
     /// List requirements, one line each
     List(ListArgs),
-    /// Print the 20 rules in force that share the most telling words with a rule, and its direct neighbours
+    /// Print the 20 rules in force that share the most telling words with a rule, and those linked to it or named in the text
     Related {
         /// An ID such as FR-LOAN-12, or a file such as draft.md with a rule that has no ID yet
         rule: String,

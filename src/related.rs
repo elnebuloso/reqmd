@@ -3,14 +3,14 @@ use std::collections::{BTreeSet, HashMap};
 use rust_stemmers::{Algorithm, Stemmer};
 
 use crate::project::Project;
-use crate::requirement::{Header, Id, Requirement};
+use crate::requirement::{Header, Id, Requirement, refers_to};
 
 const MAX_MATCHES: usize = 20;
 
 pub struct Related<'a> {
     /// Best first.
     pub matches: Vec<&'a Requirement>,
-    /// Linked in either direction and not among the matches.
+    /// Linked or named in the text, in either direction, and not among the matches.
     pub neighbours: Vec<&'a Requirement>,
 }
 
@@ -39,8 +39,7 @@ pub fn find<'a>(
         .collect();
 
     let is_linked = |r: &Requirement| {
-        header.links().any(|link| *link == r.id)
-            || id.is_some_and(|id| r.header.links().any(|link| link == id))
+        refers_to(header, text, &r.id) || id.is_some_and(|id| refers_to(&r.header, &r.text, id))
     };
     let neighbours = others
         .into_iter()

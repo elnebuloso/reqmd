@@ -12,6 +12,7 @@ come from a made-up library.
   `--full` prints them in full.
 - `reqmd show FR-LOAN-12` prints a rule with its relations from both sides.
 - `reqmd related FR-LOAN-12` prints the rules about the same thing. It also takes a draft: `reqmd related draft.md`.
+  Rules in force that name each other, in a relation or in the text, are always shown.
 
 Look for rules before you change behaviour. If the change goes against one, ask the user whether the rule changes too.
 

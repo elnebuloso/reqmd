@@ -82,6 +82,23 @@ fn neighbours_are_shown_from_both_sides_unless_they_match_or_no_longer_hold() {
 }
 
 #[test]
+fn a_rule_named_in_the_text_is_a_neighbour_from_both_sides() {
+    let library = Library::new("related-text");
+    let content = "---\ntitle: Dogs bark\nstate: active\n---\nDogs bark, see FR-USER-03.\n";
+    library.write("fr/FR-USER-02.md", content);
+    fs::write(library.folder.join("draft.md"), content).unwrap();
+    library.write("fr/FR-USER-03.md", &rule("Night means darkness", ""));
+    for (argument, neighbour) in [
+        ("FR-USER-02", "FR-USER-03"),
+        ("FR-USER-03", "FR-USER-02"),
+        ("draft.md", "FR-USER-03"),
+    ] {
+        let run = library.run(&["related", argument]);
+        assert_eq!(ids(&run).1, [neighbour], "{argument}");
+    }
+}
+
+#[test]
 fn a_link_of_a_draft_to_an_unknown_rule_is_reported() {
     let library = Library::new("related-unknown-link");
     let draft = rule(

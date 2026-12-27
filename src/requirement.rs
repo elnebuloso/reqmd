@@ -192,17 +192,25 @@ impl Requirement {
     /// Other rules named in the text, each with its line counted from the start of the text. Those in `replaces` are
     /// left out, as a rule may explain what it replaces.
     pub fn mentions(&self) -> Vec<(usize, Id)> {
-        let mut found: Vec<(usize, Id)> = Vec::new();
-        for (number, line) in self.text.lines().enumerate() {
-            let words = line.split(|c: char| !c.is_alphanumeric() && c != '-');
-            let ids = words.filter_map(|word| word.trim_matches('-').parse().ok());
-            found.extend(ids.map(|id| (number, id)));
-        }
+        let lines = self.text.lines().enumerate();
+        let mut found: Vec<(usize, Id)> = lines
+            .flat_map(|(number, line)| ids_in(line).map(move |id| (number, id)))
+            .collect();
         found.retain(|(_, id)| *id != self.id && !self.header.replaces.contains(id));
         found.sort();
         found.dedup();
         found
     }
+}
+
+fn ids_in(text: &str) -> impl Iterator<Item = Id> {
+    text.split(|c: char| !c.is_alphanumeric() && c != '-')
+        .filter_map(|word| word.trim_matches('-').parse().ok())
+}
+
+/// Whether a rule with these fields and this text names `id` in either of them.
+pub fn refers_to(header: &Header, text: &str, id: &Id) -> bool {
+    header.links().any(|link| link == id) || ids_in(text).any(|named| named == *id)
 }
 
 /// Reads the fields and the text of a file that has no ID yet.
