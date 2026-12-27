@@ -283,3 +283,28 @@ fn a_successor_of_a_rule_that_will_be_dropped_does_not_replace_it_too_early() {
     assert!(output.contains("FR-USER-01 stays `retiring`"), "{output}");
     assert_eq!(state(&library, "FR-USER-01"), "retiring");
 }
+
+#[test]
+fn retiring_names_the_titles_and_the_configuration_that_refer_to_the_rule() {
+    let library = Library::new("state-names");
+    let config = library.read(".requirements/config.yaml");
+    library.write(
+        "config.yaml",
+        &config.replace("returning books", "returning books, see FR-LOAN-08"),
+    );
+    library.write(
+        "fr/FR-LOAN-07.md",
+        "---\ntitle: As in FR-LOAN-08\nstate: active\n---\nRule.\n",
+    );
+    library.write(
+        "fr/FR-LOAN-08.md",
+        "---\ntitle: T\nstate: active\n---\nRule.\n",
+    );
+    let run = library.run(&["retire", "FR-LOAN-08", "--reason", "R"]);
+    let output = run.stdout + &run.stderr;
+    assert!(run.success, "{output}");
+    for place in ["FR-LOAN-07", "config.yaml"] {
+        let note = format!("{place} still refers to FR-LOAN-08");
+        assert!(output.contains(&note), "{output}");
+    }
+}

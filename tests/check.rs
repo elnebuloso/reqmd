@@ -303,6 +303,68 @@ fn reports_ids_in_the_text_that_do_not_exist_or_no_longer_hold() {
 }
 
 #[test]
+fn reports_ids_in_the_title_that_do_not_exist_or_no_longer_hold() {
+    for (name, id, expected) in [
+        (
+            "title-missing",
+            "FR-LOAN-99",
+            "md: the `title` names FR-LOAN-99, which does not exist",
+        ),
+        (
+            "title-old",
+            "FR-LOAN-05",
+            "md: the `title` names FR-LOAN-05, which is `replaced`",
+        ),
+    ] {
+        let content = format!("---\ntitle: As in {id}\nstate: active\n---\nRule.\n");
+        assert_problem(name, "fr/FR-LOAN-07.md", &content, expected);
+    }
+}
+
+#[test]
+fn reports_ids_in_the_configuration_that_do_not_exist_or_no_longer_hold() {
+    for (name, old, new, expected) in [
+        (
+            "config-missing",
+            "loan: L",
+            "loan: See FR-LOAN-99, and again FR-LOAN-99",
+            "`loan` in `domains` names FR-LOAN-99, which does not exist",
+        ),
+        (
+            "config-old",
+            "fair-access: A",
+            "fair-access: See FR-LOAN-05",
+            "`fair-access` in `tags` names FR-LOAN-05, which is `replaced`",
+        ),
+    ] {
+        assert_problem(name, "config.yaml", &config(old, new), expected);
+    }
+}
+
+#[test]
+fn titles_and_the_configuration_may_name_what_holds() {
+    let library = Library::new("check-names-valid");
+    library.write(
+        "config.yaml",
+        &config("loan: L", "loan: See FR-LOAN-03 and AES-GCM-256"),
+    );
+    for (number, title, fields) in [
+        ("07", "FR-LOAN-07 builds on FR-LOAN-03", "state: active"),
+        ("08", "As in FR-LOAN-99", "state: retired\nreason: R"),
+        (
+            "09",
+            "Unlike FR-LOAN-05",
+            "state: active\nreplaces: [FR-LOAN-05]",
+        ),
+    ] {
+        let content = format!("---\ntitle: {title}\n{fields}\n---\nRule.\n");
+        library.write(&format!("fr/FR-LOAN-{number}.md"), &content);
+    }
+    let run = library.run(&["check"]);
+    assert!(run.success, "{}", run.stdout);
+}
+
+#[test]
 fn ids_in_the_text_may_name_what_holds_or_is_replaced_by_the_rule() {
     let library = Library::new("check-text-valid");
     for (number, fields, text) in [

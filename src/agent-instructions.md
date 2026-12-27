@@ -103,7 +103,8 @@ With `--later` the rule becomes `retiring` and holds until `reqmd retire FR-LOAN
 successor, set it back first with `reqmd activate FR-LOAN-03`. `reqmd list --state active` leaves out rules that are `retiring`,
 `reqmd list` shows them.
 
-Do not edit `state` by hand. The commands name the rules that still refer to one that no longer holds: adapt those.
+Do not edit `state` by hand. The commands name the rules that still refer to one that no longer holds, and
+`config.yaml` if it does: adapt those.
 
 **Never delete or rename the file of a rule**, not even of one that no longer holds. `reqmd check` cannot notice it, and a
 deleted number could be given twice.

@@ -1,7 +1,7 @@
 use std::fs;
 
 use crate::project::Project;
-use crate::requirement::{Id, Requirement, State, with_state};
+use crate::requirement::{Id, Requirement, State, ids_in, with_state};
 use crate::{Output, check};
 
 /// Changes to existing rules, collected and checked before anything is written.
@@ -115,16 +115,29 @@ impl Change {
         for rule in &self.after.requirements {
             let relations = &rule.header.relations;
             let mentions = rule.mentions();
+            let title = rule.title_mentions();
             for id in &self.gone {
                 let is_named = relations.exception_to.contains(id)
                     || relations.uses.contains(id)
-                    || mentions.iter().any(|(_, mentioned)| mentioned == id);
+                    || mentions.iter().any(|(_, mentioned)| mentioned == id)
+                    || title.contains(id);
                 if is_named && !rule.header.state.no_longer_holds() {
                     self.notes.push(format!(
                         "{} still refers to {id}, point it to another rule or remove the link",
                         rule.id
                     ));
                 }
+            }
+        }
+        let config = &self.after.config;
+        let sentences = [&config.kinds, &config.domains, &config.tags];
+        for id in &self.gone {
+            let mut named = sentences.iter().flat_map(|s| s.values());
+            if named.any(|sentence| ids_in(sentence).any(|named| named == *id)) {
+                self.notes.push(format!(
+                    "{} still refers to {id}, point it to another rule or remove the ID",
+                    self.after.config_path
+                ));
             }
         }
         Ok(self.notes)

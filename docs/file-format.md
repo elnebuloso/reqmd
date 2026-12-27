@@ -36,7 +36,8 @@ tags:
 ```
 
 All keys are in lower case. Kinds and domains consist of letters and digits, tags may also contain hyphens. The sentence
-behind a kind, domain or tag is required and says what belongs there.
+behind a kind, domain or tag is required and says what belongs there. It can only name rules that are `planned`, `active` or
+`retiring`.
 
 | Entry | Purpose | Required |
 | --- | --- | --- |
@@ -114,7 +115,7 @@ it come only these steps, each written like `- **Given** Ben has borrowed a book
 
 A long step may continue on the next line, indented by two spaces.
 
-The text can name other rules by their ID. As with relations, the text of a rule that is `planned`, `active` or `retiring` can
+The title and the text can name other rules by their ID. As with relations, a rule that is `planned`, `active` or `retiring` can
 only name rules in one of these three states. The rules in its `replaces` are an exception, so it can explain what it replaces.
 
 ## Replacing a rule

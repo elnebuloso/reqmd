@@ -1,7 +1,8 @@
+use std::collections::BTreeSet;
 use std::path::Path;
 
 use crate::project::Project;
-use crate::requirement::{Id, Requirement, State};
+use crate::requirement::{Id, Requirement, State, ids_in};
 
 /// Returns one message with path and reason for each violation of the file format.
 pub fn run(project: &Project) -> Vec<String> {
@@ -58,6 +59,13 @@ fn config(project: &Project) -> Vec<String> {
                     project.config_path
                 ));
             }
+            let named: BTreeSet<Id> = ids_in(sentence).collect();
+            for reason in named.iter().filter_map(|id| wrong_name(project, id)) {
+                problems.push(format!(
+                    "{}: `{key}` in `{list}` {reason}",
+                    project.config_path
+                ));
+            }
         }
     }
     problems
@@ -98,6 +106,11 @@ fn fields(project: &Project, requirement: &Requirement) -> Vec<String> {
         }
     }
     let state = header.state;
+    if !state.no_longer_holds() {
+        let named = requirement.title_mentions();
+        let wrong = named.iter().filter_map(|id| wrong_name(project, id));
+        problems.extend(wrong.map(|reason| format!("the `title` {reason}")));
+    }
     let has_reason = header.reason.as_ref().is_some_and(|r| !r.trim().is_empty());
     if state.needs_reason() && !has_reason {
         problems.push(format!("a rule that is `{state}` needs a `reason`"));
@@ -141,25 +154,27 @@ fn mentions(project: &Project, requirement: &Requirement) -> Vec<(usize, String)
     if requirement.header.state.no_longer_holds() {
         return Vec::new();
     }
-    let mut problems = Vec::new();
-    for (line, id) in requirement.mentions() {
-        // Other names look like an ID too, such as `AES-GCM-256`.
-        if !project.config.kinds.contains_key(&id.kind()) {
-            continue;
-        }
-        match project.requirements.iter().find(|r| r.id == id) {
-            None => problems.push((
-                line,
-                format!("the text names {id}, which does not exist or cannot be read"),
-            )),
-            Some(target) if target.header.state.no_longer_holds() => problems.push((
-                line,
-                format!("the text names {id}, which is `{}`", target.header.state),
-            )),
-            Some(_) => {}
-        }
+    let named = requirement.mentions().into_iter();
+    named
+        .filter_map(|(line, id)| Some((line, format!("the text {}", wrong_name(project, &id)?))))
+        .collect()
+}
+
+/// Says why `id` must not be named, if it does not exist or no longer holds.
+fn wrong_name(project: &Project, id: &Id) -> Option<String> {
+    // Other names look like an ID too, such as `AES-GCM-256`.
+    if !project.config.kinds.contains_key(&id.kind()) {
+        return None;
     }
-    problems
+    let Some(target) = project.requirements.iter().find(|r| r.id == *id) else {
+        return Some(format!(
+            "names {id}, which does not exist or cannot be read"
+        ));
+    };
+    let state = target.header.state;
+    state
+        .no_longer_holds()
+        .then(|| format!("names {id}, which is `{state}`"))
 }
 
 fn replacing(project: &Project, requirement: &Requirement) -> Option<String> {

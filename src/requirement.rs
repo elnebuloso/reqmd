@@ -198,7 +198,17 @@ impl Requirement {
     /// Other rules named in the text, each with its line counted from the start of the text. Those in `replaces` are
     /// left out, as a rule may explain what it replaces.
     pub fn mentions(&self) -> Vec<(usize, Id)> {
-        let lines = self.text.lines().enumerate();
+        self.others_in(&self.text)
+    }
+
+    /// Other rules named in the title, except those in `replaces`.
+    pub fn title_mentions(&self) -> Vec<Id> {
+        let title = self.others_in(&self.header.title);
+        title.into_iter().map(|(_, id)| id).collect()
+    }
+
+    fn others_in(&self, text: &str) -> Vec<(usize, Id)> {
+        let lines = text.lines().enumerate();
         let mut found: Vec<(usize, Id)> = lines
             .flat_map(|(number, line)| ids_in(line).map(move |id| (number, id)))
             .collect();
@@ -209,7 +219,7 @@ impl Requirement {
     }
 }
 
-fn ids_in(text: &str) -> impl Iterator<Item = Id> {
+pub fn ids_in(text: &str) -> impl Iterator<Item = Id> {
     text.split(|c: char| !c.is_alphanumeric() && c != '-')
         .filter_map(|word| word.trim_matches('-').parse().ok())
 }
