@@ -206,6 +206,11 @@ fn reports_problems_of_the_fields() {
             "`retired` needs a `reason`",
         ),
         (
+            "no-reason-retiring",
+            rule("state: retiring"),
+            "`retiring` needs a `reason`",
+        ),
+        (
             "empty-reason",
             rule("state: discarded\nreason: ''"),
             "`discarded` needs a `reason`",
@@ -344,6 +349,14 @@ fn reports_rules_that_have_to_be_replaced() {
     assert!(never_built.contains("FR-LOAN-30.md: is `planned`, but has to be `replaced`"));
     let retired = check("retired", "state: retired\nreason: R", &["state: active"]);
     assert!(retired.contains("FR-LOAN-30.md: is `retired`, but has to be `replaced`"));
+    let dropped = check("dropped", "state: retiring\nreason: R", &["state: planned"]);
+    assert!(dropped.contains("FR-LOAN-30.md: is `retiring`, which is only for a rule without a successor, but FR-LOAN-40 names it in `replaces`"), "{dropped}");
+    let dropped_discarded = check(
+        "dropped-discarded",
+        "state: retiring\nreason: R",
+        &[DISCARDED],
+    );
+    assert!(dropped_discarded.starts_with("no problems"));
     let all_built = check("built", "state: active", &["state: active", DISCARDED]);
     assert!(
         all_built.contains("FR-LOAN-30.md: is `active`, but has to be `replaced`, as FR-LOAN-40")

@@ -43,7 +43,7 @@ enum Command {
 /// Commands that need a project.
 #[derive(Subcommand)]
 enum ProjectCommand {
-    /// A planned rule is built: set it to `active`
+    /// A planned rule is built, or one that is `retiring` stays after all: set it to `active`
     Activate {
         id: Id,
         /// Why the old rule no longer holds, needed if this one was the last missing successor
@@ -82,9 +82,12 @@ enum ProjectCommand {
     /// A rule no longer holds and has no successor: set it to `retired`
     Retire {
         id: Id,
-        /// Why the rule no longer holds
+        /// Why the rule no longer holds, not needed again if it is `retiring`
         #[arg(long)]
-        reason: String,
+        reason: Option<String>,
+        /// The rule still holds, but will be dropped: set it to `retiring`
+        #[arg(long)]
+        later: bool,
     },
     /// Print requirements in full, with their relations from both sides
     Show {
@@ -184,7 +187,9 @@ fn run_in_project(command: ProjectCommand, mut project: Project) -> Result<Outpu
         ProjectCommand::Replace { args, reason } => {
             create::replace(&project, &args, reason.as_deref())?
         }
-        ProjectCommand::Retire { id, reason } => change::retire(&project, &id, &reason)?,
+        ProjectCommand::Retire { id, reason, later } => {
+            change::retire(&project, &id, reason.as_deref(), later)?
+        }
         ProjectCommand::Show { ids } => show(&project, &ids),
     };
     output.problems.append(&mut project.unreadable);
@@ -242,7 +247,7 @@ fn list(project: &Project, args: &ListArgs) -> Result<Output, String> {
     } else {
         shown
             .iter()
-            .map(|r| format!("{}  {:<7}  {}\n", r.id, r.header.state, r.header.title))
+            .map(|r| format!("{}  {:<8}  {}\n", r.id, r.header.state, r.header.title))
             .collect()
     };
     Ok(Output {

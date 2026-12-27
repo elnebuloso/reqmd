@@ -73,7 +73,7 @@ A reader MUST NOT extend a loan while someone else has reserved the book.
 | `state` | Whether the rule holds, does not hold yet or no longer holds | yes |
 | `tags` | Topics that cut across domains, only those listed in `config.yaml` | no |
 | `relations` | Links to other rules | no |
-| `reason` | Why the rule no longer holds | for `replaced`, `retired` and `discarded`; not allowed otherwise |
+| `reason` | Why the rule no longer holds or will be dropped | for `retiring`, `replaced`, `retired` and `discarded`; not allowed otherwise |
 | `replaces` | IDs of the rules this one takes the place of | only for a successor |
 
 Put a value in quotes if it contains `: ` or ` #`. Without quotes, YAML rejects the first and silently drops everything
@@ -85,6 +85,7 @@ after the second. As a comment cannot be told from text cut off by accident, com
 | --- | --- |
 | `planned` | decided, but not built yet |
 | `active` | built and in force |
+| `retiring` | still in force, but will be dropped without a successor |
 | `replaced` | a newer rule took its place |
 | `retired` | was in force and was dropped without a successor |
 | `discarded` | was planned and never built |
@@ -98,8 +99,8 @@ The files hold no dates, Git knows when a state changed.
 | `exception_to` | This rule is an intended exception to the other one. |
 | `uses` | This rule builds on the other one, for example on a term it defines. |
 
-A relation is written in one of the two files only. A rule that is `planned` or `active` can only refer to rules that are
-`planned` or `active`; one that no longer holds keeps its relations as they are. No rule refers to or replaces itself.
+A relation is written in one of the two files only. A rule that is `planned`, `active` or `retiring` can only refer to
+rules in one of these three states; one that no longer holds keeps its relations as they are. No rule refers to or replaces itself.
 
 ### Text
 
@@ -113,8 +114,8 @@ it come only these steps, each written like `- **Given** Ben has borrowed a book
 
 A long step may continue on the next line, indented by two spaces.
 
-The text can name other rules by their ID. As with relations, the text of a rule that is `planned` or `active` can only name
-rules that are `planned` or `active`. The rules in its `replaces` are an exception, so it can explain what it replaces.
+The text can name other rules by their ID. As with relations, the text of a rule that is `planned`, `active` or `retiring` can
+only name rules in one of these three states. The rules in its `replaces` are an exception, so it can explain what it replaces.
 
 ## Replacing a rule
 
@@ -127,6 +128,7 @@ replaces: [FR-LOAN-05]
 ```
 
 - The old rule stays `active` until the new one is built and `active`. Then it becomes `replaced`.
+- A rule that is `retiring` cannot have a successor. It goes back to `active` before a new rule names it in `replaces`.
 - An old rule that is still `planned` becomes `replaced` at once.
 - One rule can replace several, and several rules can replace one. When splitting a rule, write all successors before the
   first one is built. The old rule becomes `replaced` when all of them are built.

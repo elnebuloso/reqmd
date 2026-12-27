@@ -140,13 +140,13 @@ agent does not read `AGENTS.md`, point it to that file.
 | --- | --- |
 | `reqmd init` | Set up requirements in the current folder |
 | `reqmd agent-instructions` | Explain to a coding agent how to work with requirements |
-| `reqmd list` | List rules, by domain, tag or state |
+| `reqmd list` | List rules, by domain, tag or state; `--state active` leaves out rules that are `retiring` |
 | `reqmd show` | Print rules with their relations from both sides |
 | `reqmd related` | Find the rules about the same thing as a rule or a draft |
 | `reqmd create` | Add a rule once every related one is judged |
 | `reqmd replace` | Add a rule that takes the place of others |
-| `reqmd activate` | A planned rule is built |
-| `reqmd retire` | A rule no longer holds and has no successor |
+| `reqmd activate` | A planned rule is built, or one that is `retiring` stays after all |
+| `reqmd retire` | A rule no longer holds and has no successor, or with `--later` will be dropped |
 | `reqmd discard` | A planned rule will not be built |
 | `reqmd check` | Report everything that violates the file format, for example in a CI |
 

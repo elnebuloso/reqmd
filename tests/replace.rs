@@ -111,3 +111,13 @@ fn only_the_replaced_rules_do_not_have_to_be_judged() {
         "FR-LOAN-12 is not judged",
     );
 }
+
+#[test]
+fn a_rule_that_will_be_dropped_has_to_be_active_again_first() {
+    let library = library("replace-retiring", "planned", "FR-LOAN-30");
+    library.write(
+        "fr/FR-LOAN-30.md",
+        "---\ntitle: Cats purr\nstate: retiring\nreason: Later\n---\nCats purr.\n",
+    );
+    refused(&library, &[], "`reqmd activate FR-LOAN-30`");
+}

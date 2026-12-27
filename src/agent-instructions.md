@@ -53,7 +53,7 @@ end your work with the proposal. The same holds for a new kind or tag.
      allowed. A long step may continue on the next line, indented by two spaces.
    - Optional fields: `tags: [fair-access]`, and `relations:` with `exception_to: [FR-LOAN-03]` for an intended exception to
      another rule or `uses: [FR-LOAN-03]` for a rule this one builds on. Write a relation in one of the two files only.
-   - The text can name other rules by their ID, but only rules that are `planned` or `active` and those in `replaces`.
+   - The text can name other rules by their ID, but only rules that are `planned`, `active` or `retiring` and those in `replaces`.
    - Put a value in quotes if it contains `: ` or ` #`.
 2. Run `reqmd create draft.md --prefix FR-LOAN`. It writes nothing yet, but prints the related rules and creates
    `draft.review.yaml`.
@@ -96,7 +96,12 @@ refusal. If a rule says the same already, tell the user and do not write it agai
 | --- | --- |
 | a planned rule is built | `reqmd activate FR-LOAN-20` |
 | a rule no longer holds and has no successor | `reqmd retire FR-LOAN-03 --reason "..."` |
+| a rule still holds, but will be dropped without a successor | `reqmd retire FR-LOAN-03 --later --reason "..."` |
 | a planned rule will not be built | `reqmd discard FR-LOAN-20 --reason "..."` |
+
+With `--later` the rule becomes `retiring` and holds until `reqmd retire FR-LOAN-03` ends it. If it stays after all, or gets a
+successor, set it back first with `reqmd activate FR-LOAN-03`. `reqmd list --state active` leaves out rules that are `retiring`,
+`reqmd list` shows them.
 
 Do not edit `state` by hand. The commands name the rules that still refer to one that no longer holds: adapt those.
 

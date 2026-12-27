@@ -105,6 +105,7 @@ impl FromStr for Prefix {
 pub enum State {
     Planned,
     Active,
+    Retiring,
     Replaced,
     Retired,
     Discarded,
@@ -112,7 +113,11 @@ pub enum State {
 
 impl State {
     pub fn no_longer_holds(self) -> bool {
-        !matches!(self, State::Planned | State::Active)
+        !matches!(self, State::Planned | State::Active | State::Retiring)
+    }
+
+    pub fn needs_reason(self) -> bool {
+        self == State::Retiring || self.no_longer_holds()
     }
 }
 
@@ -121,6 +126,7 @@ impl fmt::Display for State {
         f.pad(match self {
             State::Planned => "planned",
             State::Active => "active",
+            State::Retiring => "retiring",
             State::Replaced => "replaced",
             State::Retired => "retired",
             State::Discarded => "discarded",
@@ -237,8 +243,9 @@ fn parse_content(content: &str) -> Result<(Header, String, usize), String> {
     Ok((header, text.trim().to_string(), text_line))
 }
 
-/// Changes the state of a rule that has no `reason` yet and keeps everything else in the file as it is.
+/// Changes the state and the `reason` of a rule and keeps everything else in the file as it is.
 pub fn with_state(content: &str, state: State, reason: Option<&str>) -> Result<String, String> {
+    let content = without_reason(content);
     let line = content
         .split_inclusive('\n')
         .skip(1)
@@ -264,6 +271,25 @@ pub fn with_state(content: &str, state: State, reason: Option<&str>) -> Result<S
         );
     }
     Ok(changed)
+}
+
+fn without_reason(content: &str) -> String {
+    let mut kept = String::new();
+    let mut in_fields = true;
+    let mut in_reason = false;
+    for (number, line) in content.split_inclusive('\n').enumerate() {
+        if number > 0 && line.trim_end() == "---" {
+            in_fields = false;
+        }
+        // Indented and blank lines belong to the field above them.
+        if !line.starts_with(char::is_whitespace) {
+            in_reason = in_fields && line.starts_with("reason:");
+        }
+        if !in_reason {
+            kept += line;
+        }
+    }
+    kept
 }
 
 pub fn parse_yaml<T: serde::de::DeserializeOwned>(yaml: &str) -> Result<T, String> {
@@ -333,6 +359,19 @@ mod tests {
         assert_eq!(
             with_state(content, State::Active, None).unwrap(),
             "---\nstate: active\ntitle: T\n---\nRule.\n"
+        );
+    }
+
+    #[test]
+    fn an_old_reason_is_removed_with_all_its_lines() {
+        let content = "---\ntitle: T\nreason: >-\n  One.\n\n  Two.\nstate: retiring\ntags: [a]\n---\nreason: x\n";
+        assert_eq!(
+            with_state(content, State::Active, None).unwrap(),
+            "---\ntitle: T\nstate: active\ntags: [a]\n---\nreason: x\n"
+        );
+        assert_eq!(
+            with_state(content, State::Retired, Some("R")).unwrap(),
+            "---\ntitle: T\nstate: retired\nreason: 'R'\ntags: [a]\n---\nreason: x\n"
         );
     }
 

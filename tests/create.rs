@@ -159,6 +159,11 @@ fn drafts_that_violate_the_format_are_refused_before_the_search() {
             "Rule.",
             "not `retired`",
         ),
+        (
+            "title: T\nstate: retiring\nreason: R",
+            "Rule.",
+            "not `retiring`",
+        ),
         ("title: T\nstate: active\ntags: [x]", "Rule.", "tag `x`"),
         ("title: T\nstate: active", "", "text of the rule is missing"),
         (

@@ -10,10 +10,10 @@ fn list_shows_rules_that_hold_or_are_planned_and_counts_the_others() {
     let run = Library::new("list").run(&["list"]);
     assert_eq!(
         run.stdout,
-        "FR-LOAN-03  active   A loan can be extended
-FR-LOAN-12  active   A reserved book cannot be extended
-FR-LOAN-20  planned  A loan lasts four weeks
-FR-USER-01  active   A reader has one account
+        "FR-LOAN-03  active    A loan can be extended
+FR-LOAN-12  active    A reserved book cannot be extended
+FR-LOAN-20  planned   A loan lasts four weeks
+FR-USER-01  active    A reader has one account
 "
     );
     assert!(run.stderr.contains("left out 1 "), "{}", run.stderr);

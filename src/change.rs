@@ -80,7 +80,7 @@ impl Change {
                 due.push(id.clone());
             } else {
                 self.notes.push(format!(
-                    "{id} stays `active` until all rules that take its place are `active`"
+                    "{id} stays `{state}` until all rules that take its place are `active`"
                 ));
             }
         }
@@ -133,16 +133,28 @@ impl Change {
 
 pub fn activate(project: &Project, id: &Id, reason: Option<&str>) -> Result<Output, String> {
     let mut change = Change::new(project)?;
-    let rule = find(project, id, State::Planned)?;
+    let rule = find(project, id, &[State::Planned, State::Retiring])?;
     change.set_state(id, State::Active, None)?;
     change.replace_due(&rule.header.replaces, reason, "--reason")?;
     finish(change, rule)
 }
 
-pub fn retire(project: &Project, id: &Id, reason: &str) -> Result<Output, String> {
+/// Keeps the reason of a rule that is `retiring` if no other is given.
+pub fn retire(
+    project: &Project,
+    id: &Id,
+    reason: Option<&str>,
+    later: bool,
+) -> Result<Output, String> {
     let mut change = Change::new(project)?;
-    let rule = find(project, id, State::Active)?;
-    change.set_state(id, State::Retired, Some(needed(reason)?))?;
+    let (from, to): (&[State], State) = if later {
+        (&[State::Active], State::Retiring)
+    } else {
+        (&[State::Active, State::Retiring], State::Retired)
+    };
+    let rule = find(project, id, from)?;
+    let reason = reason.or(rule.header.reason.as_deref());
+    change.set_state(id, to, Some(needed(reason.unwrap_or_default())?))?;
     finish(change, rule)
 }
 
@@ -153,13 +165,13 @@ pub fn discard(
     replaced_reason: Option<&str>,
 ) -> Result<Output, String> {
     let mut change = Change::new(project)?;
-    let rule = find(project, id, State::Planned)?;
+    let rule = find(project, id, &[State::Planned])?;
     change.set_state(id, State::Discarded, Some(needed(reason)?))?;
     change.replace_due(&rule.header.replaces, replaced_reason, "--replaced-reason")?;
     finish(change, rule)
 }
 
-fn find<'a>(project: &'a Project, id: &Id, expected: State) -> Result<&'a Requirement, String> {
+fn find<'a>(project: &'a Project, id: &Id, expected: &[State]) -> Result<&'a Requirement, String> {
     let found: Vec<_> = project
         .requirements
         .iter()
@@ -172,16 +184,18 @@ fn find<'a>(project: &'a Project, id: &Id, expected: State) -> Result<&'a Requir
         });
     };
     let state = rule.header.state;
-    if state != expected {
+    if !expected.contains(&state) {
+        let expected: Vec<String> = expected.iter().map(|s| format!("`{s}`")).collect();
         return Err(format!(
-            "{id} is `{state}`, this is only possible for a rule that is `{expected}`"
+            "{id} is `{state}`, this is only possible for a rule that is {}",
+            expected.join(" or ")
         ));
     }
     Ok(rule)
 }
 
 fn needed(reason: &str) -> Result<&str, String> {
-    given(Some(reason)).ok_or("the reason is empty, say why with `--reason`".to_string())
+    given(Some(reason)).ok_or("the reason is missing, say why with `--reason`".to_string())
 }
 
 fn given(reason: Option<&str>) -> Option<&str> {

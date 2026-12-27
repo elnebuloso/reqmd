@@ -71,6 +71,12 @@ pub fn replace(
         .filter(|r| replaces.contains(&r.id))
     {
         let state = old.header.state;
+        if state == State::Retiring {
+            return Err(format!(
+                "{shown}: {id} is `{state}`, set it back to `active` first with `reqmd activate {id}`",
+                id = old.id
+            ));
+        }
         if matches!(state, State::Retired | State::Discarded) {
             return Err(format!(
                 "{shown}: {} is `{state}` and cannot be replaced",
@@ -99,7 +105,7 @@ fn read(project: &Project, args: &CreateArgs) -> Result<Draft, String> {
     let rule = Requirement::parse(id, &path.display().to_string(), &content)
         .map_err(|e| format!("{shown}: {e}"))?;
     let state = rule.header.state;
-    if state.no_longer_holds() {
+    if !matches!(state, State::Planned | State::Active) {
         return Err(format!(
             "{shown}: a new rule is `planned` or `active`, not `{state}`"
         ));

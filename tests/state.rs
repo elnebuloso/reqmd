@@ -183,3 +183,103 @@ fn nothing_changes_while_the_project_is_ambiguous() {
     library.write("fr/FR-LOAN-40.md", "no fields\n");
     refused(&library, &["activate", "FR-LOAN-20"], "FR-LOAN-40.md");
 }
+
+fn reason_lines(library: &Library, id: &str) -> Vec<String> {
+    let file = library.read(&format!(".requirements/fr/{id}.md"));
+    file.lines()
+        .filter(|line| line.starts_with("reason:"))
+        .map(str::to_string)
+        .collect()
+}
+
+/// FR-LOAN-03 will be dropped, FR-LOAN-12 and FR-USER-01 refer to it.
+fn retiring(name: &str) -> Library {
+    let library = Library::new(name);
+    changed(
+        &library,
+        &["retire", "FR-LOAN-03", "--later", "--reason", "Next year"],
+    );
+    library
+}
+
+#[test]
+fn a_rule_that_will_be_dropped_holds_until_then() {
+    let library = retiring("state-retiring");
+    assert_eq!(state(&library, "FR-LOAN-03"), "retiring");
+    assert_check_is_clean(&library);
+    for args in [&["list"][..], &["list", "--state", "retiring"]] {
+        let list = changed(&library, args);
+        assert!(
+            list.contains("FR-LOAN-03  retiring  A loan can be extended"),
+            "{list}"
+        );
+    }
+    let shown = changed(&library, &["show", "FR-LOAN-03"]);
+    assert!(
+        shown.contains("state: retiring\nreason: Next year\n"),
+        "{shown}"
+    );
+    let related = changed(&library, &["related", "FR-LOAN-12"]);
+    assert!(related.contains("FR-LOAN-03  A loan can be extended"));
+}
+
+#[test]
+fn a_rule_that_will_be_dropped_is_retired_with_the_old_or_a_new_reason() {
+    for (name, options, reason) in [
+        ("old", &[][..], "reason: 'Next year'"),
+        ("new", &["--reason", "Now"], "reason: 'Now'"),
+    ] {
+        let library = retiring(&format!("state-retiring-{name}"));
+        let output = changed(&library, &[&["retire", "FR-LOAN-03"], options].concat());
+        assert!(output.contains("FR-USER-01 still refers to FR-LOAN-03"));
+        assert_eq!(state(&library, "FR-LOAN-03"), "retired");
+        assert_eq!(reason_lines(&library, "FR-LOAN-03"), [reason]);
+    }
+    let library = retiring("state-retiring-empty");
+    refused(
+        &library,
+        &["retire", "FR-LOAN-03", "--reason", " "],
+        "--reason",
+    );
+}
+
+#[test]
+fn a_rule_that_will_be_dropped_can_be_kept_after_all() {
+    let library = Library::new("state-retiring-back");
+    let before = library.requirements();
+    changed(
+        &library,
+        &["retire", "FR-LOAN-03", "--later", "--reason", "Next year"],
+    );
+    changed(&library, &["activate", "FR-LOAN-03"]);
+    assert_eq!(library.requirements(), before);
+}
+
+#[test]
+fn only_an_active_rule_without_a_successor_can_be_dropped_later() {
+    let library = split("state-later-refused");
+    let later = ["--later", "--reason", "R"];
+    for (id, message) in [
+        ("FR-USER-01", "FR-USER-02 names it in `replaces`"),
+        ("FR-LOAN-20", "is `planned`"),
+        ("FR-LOAN-05", "is `replaced`"),
+    ] {
+        refused(&library, &[&["retire", id], &later[..]].concat(), message);
+    }
+    refused(&library, &["retire", "FR-LOAN-03", "--later"], "--reason");
+}
+
+#[test]
+fn a_successor_of_a_rule_that_will_be_dropped_does_not_replace_it_too_early() {
+    let library = split("state-retiring-split");
+    // Two merged branches can lead here, no command does.
+    rule(
+        &library,
+        "FR-USER-01",
+        "Readers have one account",
+        "state: retiring\nreason: R",
+    );
+    let output = changed(&library, &["activate", "FR-USER-02"]);
+    assert!(output.contains("FR-USER-01 stays `retiring`"), "{output}");
+    assert_eq!(state(&library, "FR-USER-01"), "retiring");
+}

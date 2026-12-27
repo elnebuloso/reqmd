@@ -99,10 +99,10 @@ fn fields(project: &Project, requirement: &Requirement) -> Vec<String> {
     }
     let state = header.state;
     let has_reason = header.reason.as_ref().is_some_and(|r| !r.trim().is_empty());
-    if state.no_longer_holds() && !has_reason {
+    if state.needs_reason() && !has_reason {
         problems.push(format!("a rule that is `{state}` needs a `reason`"));
     }
-    if !state.no_longer_holds() && header.reason.is_some() {
+    if !state.needs_reason() && header.reason.is_some() {
         problems.push(format!("a rule that is `{state}` cannot have a `reason`"));
     }
     problems
@@ -170,9 +170,16 @@ fn replacing(project: &Project, requirement: &Requirement) -> Option<String> {
             .is_none()
             .then(|| "is `replaced`, but no other rule names it in `replaces`".to_string());
     }
-    let successor = due_successor(project, requirement)?;
+    if let Some(successor) = due_successor(project, requirement) {
+        return Some(format!(
+            "is `{state}`, but has to be `replaced`, as {} takes its place",
+            successor.id
+        ));
+    }
+    let successor = successors(project, &requirement.id)
+        .find(|r| state == State::Retiring && r.header.state != State::Discarded)?;
     Some(format!(
-        "is `{state}`, but has to be `replaced`, as {} takes its place",
+        "is `{state}`, which is only for a rule without a successor, but {} names it in `replaces`",
         successor.id
     ))
 }
@@ -193,8 +200,8 @@ pub fn due_successor<'a>(
         .filter(|r| r.header.state != State::Discarded)
         .peekable();
     let first = *kept.peek()?;
-    let waits =
-        requirement.header.state == State::Active && kept.any(|r| r.header.state == State::Planned);
+    let waits = matches!(requirement.header.state, State::Active | State::Retiring)
+        && kept.any(|r| r.header.state == State::Planned);
     (!waits).then_some(first)
 }
 
