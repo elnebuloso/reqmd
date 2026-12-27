@@ -24,6 +24,7 @@ the progress is kept only in the task.
 
 1. Bugs are reported as GitHub issues, with made-up examples like everywhere else.
 2. The user decides whether an issue is taken on. If not, it is closed with the reason.
+   Reproduce an issue with the latest release before proposing to work on it, and show the user the result.
 3. A small fix is made right away, without a task. Anything that needs a plan becomes a task that links the issue:
    `backlog task create "<title>" --type bug --ref <issue URL>`.
 4. The commit that solves it says `Fixes #<number>` in its body, so GitHub closes the issue on the push to `main`.
