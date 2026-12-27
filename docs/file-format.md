@@ -117,6 +117,7 @@ A long step may continue on the next line, indented by two spaces.
 
 The title and the text can name other rules by their ID. As with relations, a rule that is `planned`, `active` or `retiring` can
 only name rules in one of these three states. The rules in its `replaces` are an exception, so it can explain what it replaces.
+An ID without the hyphen before the number, such as `FR-LOAN12`, is reported, also in the sentences of `config.yaml`.
 
 ## Replacing a rule
 

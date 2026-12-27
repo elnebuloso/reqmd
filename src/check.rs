@@ -2,7 +2,7 @@ use std::collections::BTreeSet;
 use std::path::Path;
 
 use crate::project::Project;
-use crate::requirement::{Id, Requirement, State, ids_in};
+use crate::requirement::{Id, Requirement, State, ids_in, words};
 
 /// Returns one message with path and reason for each violation of the file format.
 pub fn run(project: &Project) -> Vec<String> {
@@ -60,7 +60,8 @@ fn config(project: &Project) -> Vec<String> {
                 ));
             }
             let named: BTreeSet<Id> = ids_in(sentence).collect();
-            for reason in named.iter().filter_map(|id| wrong_name(project, id)) {
+            let wrong = named.iter().filter_map(|id| wrong_name(project, id));
+            for reason in wrong.chain(without_hyphen(project, sentence)) {
                 problems.push(format!(
                     "{}: `{key}` in `{list}` {reason}",
                     project.config_path
@@ -109,6 +110,7 @@ fn fields(project: &Project, requirement: &Requirement) -> Vec<String> {
     if !state.no_longer_holds() {
         let named = requirement.title_mentions();
         let wrong = named.iter().filter_map(|id| wrong_name(project, id));
+        let wrong = wrong.chain(without_hyphen(project, &header.title));
         problems.extend(wrong.map(|reason| format!("the `title` {reason}")));
     }
     let has_reason = header.reason.as_ref().is_some_and(|r| !r.trim().is_empty());
@@ -155,8 +157,39 @@ fn mentions(project: &Project, requirement: &Requirement) -> Vec<(usize, String)
         return Vec::new();
     }
     let named = requirement.mentions().into_iter();
-    named
-        .filter_map(|(line, id)| Some((line, format!("the text {}", wrong_name(project, &id)?))))
+    let wrong = named.filter_map(|(line, id)| Some((line, wrong_name(project, &id)?)));
+    let malformed = requirement
+        .text
+        .lines()
+        .enumerate()
+        .flat_map(|(line, text)| {
+            let reasons = without_hyphen(project, text).into_iter();
+            reasons.map(move |reason| (line, reason))
+        });
+    wrong
+        .chain(malformed)
+        .map(|(line, reason)| (line, format!("the text {reason}")))
+        .collect()
+}
+
+/// Reports names such as `FR-LOAN12`, but only with a kind and a domain of the project, as other names look alike.
+fn without_hyphen(project: &Project, text: &str) -> BTreeSet<String> {
+    let config = &project.config;
+    let meant = |word: &str| -> Option<Id> {
+        let (kind, rest) = word.split_once('-')?;
+        let is_domain = config.domains.keys().any(|d| d.to_uppercase() == rest);
+        if is_domain || !config.kinds.keys().any(|k| k.to_uppercase() == kind) {
+            return None;
+        }
+        config.domains.keys().find_map(|domain| {
+            let domain = domain.to_uppercase();
+            let number = rest.strip_prefix(&domain)?;
+            format!("{kind}-{domain}-{number}").parse().ok()
+        })
+    };
+    words(text)
+        .filter_map(|word| Some((word, meant(word)?)))
+        .map(|(word, id)| format!("names {word}, which is not an ID, write {id}"))
         .collect()
 }
 

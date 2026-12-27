@@ -342,6 +342,40 @@ fn reports_ids_in_the_configuration_that_do_not_exist_or_no_longer_hold() {
 }
 
 #[test]
+fn reports_ids_without_the_hyphen_before_the_number() {
+    let text = "---\ntitle: T\nstate: active\n---\nRule,\nsee **FR-LOAN3**.\n";
+    let expected = "md:6: the text names FR-LOAN3, which is not an ID, write FR-LOAN-03";
+    assert_problem("hyphen-text", "fr/FR-LOAN-07.md", text, expected);
+
+    let title = "---\ntitle: As in FR-LOAN99\nstate: active\n---\nRule.\n";
+    let expected = "md: the `title` names FR-LOAN99, which is not an ID, write FR-LOAN-99";
+    assert_problem("hyphen-title", "fr/FR-LOAN-07.md", title, expected);
+
+    let sentence = config("loan: L", "loan: See FR-LOAN99");
+    let expected = "`loan` in `domains` names FR-LOAN99, which is not an ID, write FR-LOAN-99";
+    assert_problem("hyphen-config", "config.yaml", &sentence, expected);
+}
+
+#[test]
+fn names_that_only_resemble_an_id_without_the_hyphen_are_fine() {
+    let library = Library::new("check-hyphen-valid");
+    library.write(
+        "config.yaml",
+        &config("loan: L", "loan: L\n  loan2: The second FR-LOAN2"),
+    );
+    library.write(
+        "fr/FR-LOAN-07.md",
+        &format!("{RULE}FR-LOAN2, FR-LOAN, FR-OTHER99, AES-LOAN99, FR-LOAN9X and fr-loan99.\n"),
+    );
+    library.write(
+        "fr/FR-LOAN-08.md",
+        "---\ntitle: As in FR-LOAN99\nstate: retired\nreason: R\n---\nSee FR-LOAN99.\n",
+    );
+    let run = library.run(&["check"]);
+    assert!(run.success, "{}", run.stdout);
+}
+
+#[test]
 fn titles_and_the_configuration_may_name_what_holds() {
     let library = Library::new("check-names-valid");
     library.write(

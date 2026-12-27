@@ -220,8 +220,13 @@ impl Requirement {
 }
 
 pub fn ids_in(text: &str) -> impl Iterator<Item = Id> {
+    words(text).filter_map(|word| word.parse().ok())
+}
+
+/// The parts of a text that could be an ID.
+pub fn words(text: &str) -> impl Iterator<Item = &str> {
     text.split(|c: char| !c.is_alphanumeric() && c != '-')
-        .filter_map(|word| word.trim_matches('-').parse().ok())
+        .map(|word| word.trim_matches('-'))
 }
 
 /// Whether a rule with these fields and this text names `id` in either of them.
