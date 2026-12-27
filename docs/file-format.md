@@ -106,10 +106,12 @@ A relation is written in one of the two files only. A rule that is `planned` or 
 The text up to the first heading is the rule. It is required.
 
 Scenarios are optional examples of the rule. Each starts with `## Scenario: <title>`, no other headings are allowed. Below
-it come only these steps, one per line, each written like `- **Given** Ben has borrowed a book`:
+it come only these steps, each written like `- **Given** Ben has borrowed a book`:
 
 1. `**Given**`, `**When**` and `**Then**`, exactly once each and in this order
 2. `**And**` after any of them, as often as needed
+
+A long step may continue on the next line, indented by two spaces.
 
 ## Replacing a rule
 

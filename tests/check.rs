@@ -77,6 +77,17 @@ fn a_valid_library_has_no_problems() {
 }
 
 #[test]
+fn a_step_may_continue_on_indented_lines() {
+    let library = Library::new("check-wrapped-step");
+    library.write(
+        "fr/FR-LOAN-07.md",
+        &scenario("- **Given** a\n  b\n  c\n- **When**\n  d\n- **Then** e\n\tf"),
+    );
+    let run = library.run(&["check"]);
+    assert!(run.success, "{}", run.stdout);
+}
+
+#[test]
 fn the_example_of_the_format_page_is_valid() {
     let page = fs::read_to_string("docs/file-format.md").unwrap();
     let block = |start: &str| {
@@ -369,6 +380,21 @@ fn reports_problems_of_the_text_with_their_line() {
             "other-line",
             scenario(&format!("{STEPS}\nMore text.")),
             "md:11: only steps such as",
+        ),
+        (
+            "indented-after-blank-line",
+            scenario(&format!("{STEPS}\n\n  More text.")),
+            "md:12: only steps such as",
+        ),
+        (
+            "nested-list",
+            scenario("- **Given** a\n  - b\n- **When** c\n- **Then** d"),
+            "md:9: only steps such as",
+        ),
+        (
+            "typo-after-wrapped-step",
+            scenario("- **Given** a\n  b\n- **Wen** c\n- **Then** d"),
+            "md:10: `**Wen**` is not allowed here",
         ),
     ] {
         assert_problem(name, "fr/FR-LOAN-07.md", &content, expected);

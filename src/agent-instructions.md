@@ -49,7 +49,7 @@ end your work with the proposal. The same holds for a new kind or tag.
    - `title` says what holds, not only the topic. The text up to the first heading is the rule: one rule per file.
    - `state` is `planned` if the rule is not built yet, and `active` if it is.
    - Scenarios are optional examples. The words `Scenario`, `Given`, `When`, `Then` and `And` stay English, other headings are not
-     allowed.
+     allowed. A long step may continue on the next line, indented by two spaces.
    - Optional fields: `tags: [fair-access]`, and `relations:` with `exception_to: [FR-LOAN-03]` for an intended exception to
      another rule or `uses: [FR-LOAN-03]` for a rule this one builds on. Write a relation in one of the two files only.
    - Put a value in quotes if it contains `: ` or ` #`.

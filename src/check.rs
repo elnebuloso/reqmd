@@ -193,7 +193,8 @@ fn text(text: &str) -> Vec<(usize, String)> {
         _ => None,
     };
 
-    for (number, line) in text.lines().enumerate() {
+    let mut lines = text.lines().enumerate().peekable();
+    while let Some((number, line)) = lines.next() {
         if let Part::Rule { in_code } = &mut part {
             if line.trim_start().starts_with("```") || line.trim_start().starts_with("~~~") {
                 *in_code = !*in_code;
@@ -224,9 +225,14 @@ fn text(text: &str) -> Vec<(usize, String)> {
             };
         } else if let Part::Scenario { steps, .. } = &mut part
             && !line.trim().is_empty()
-            && let Err(reason) = step(line, steps)
         {
-            problems.push((number, reason));
+            let mut whole = line.to_string();
+            while let Some((_, next)) = lines.next_if(|(_, next)| continues_step(next)) {
+                whole.push_str(next);
+            }
+            if let Err(reason) = step(&whole, steps) {
+                problems.push((number, reason));
+            }
         }
     }
     problems.extend(missing_step(&part));
@@ -239,7 +245,17 @@ fn is_heading(line: &str) -> bool {
     (1..=6).contains(&level) && (rest.is_empty() || rest.starts_with([' ', '\t']))
 }
 
-/// Checks one line of a scenario. `steps` counts how many of Given, When and Then are done.
+fn continues_step(line: &str) -> bool {
+    let text = line.trim_start();
+    (line.starts_with("  ") || line.starts_with('\t'))
+        && !text.is_empty()
+        && !["- ", "* ", "+ "]
+            .iter()
+            .any(|marker| text.starts_with(marker))
+        && !is_heading(line)
+}
+
+/// Checks one step of a scenario. `steps` counts how many of Given, When and Then are done.
 fn step(line: &str, steps: &mut usize) -> Result<(), String> {
     let (word, text) = line
         .strip_prefix("- **")
