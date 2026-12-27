@@ -20,7 +20,10 @@ pub fn run(project: &Project) -> Vec<String> {
                 .iter()
                 .map(|reason| format!("{}: {reason}", requirement.path)),
         );
-        problems.extend(text(&requirement.text).iter().map(|(line, reason)| {
+        let mut in_text = text(&requirement.text);
+        in_text.extend(mentions(project, requirement));
+        in_text.sort_by_key(|(line, _)| *line);
+        problems.extend(in_text.iter().map(|(line, reason)| {
             format!(
                 "{}:{}: {reason}",
                 requirement.path,
@@ -128,6 +131,32 @@ fn links(project: &Project, requirement: &Requirement) -> Vec<String> {
             if field != "replaces" && !header.state.no_longer_holds() && state.no_longer_holds() {
                 problems.push(format!("`{field}` names {id}, which is `{state}`"));
             }
+        }
+    }
+    problems
+}
+
+/// Returns the violations with their line, counted from the start of the text.
+fn mentions(project: &Project, requirement: &Requirement) -> Vec<(usize, String)> {
+    if requirement.header.state.no_longer_holds() {
+        return Vec::new();
+    }
+    let mut problems = Vec::new();
+    for (line, id) in requirement.mentions() {
+        // Other names look like an ID too, such as `AES-GCM-256`.
+        if !project.config.kinds.contains_key(&id.kind()) {
+            continue;
+        }
+        match project.requirements.iter().find(|r| r.id == id) {
+            None => problems.push((
+                line,
+                format!("the text names {id}, which does not exist or cannot be read"),
+            )),
+            Some(target) if target.header.state.no_longer_holds() => problems.push((
+                line,
+                format!("the text names {id}, which is `{}`", target.header.state),
+            )),
+            Some(_) => {}
         }
     }
     problems

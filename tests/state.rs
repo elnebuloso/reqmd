@@ -67,13 +67,19 @@ fn a_retired_rule_names_the_rules_in_force_that_still_refer_to_it() {
         "Dogs bark",
         "state: retired\nreason: Gone\nrelations:\n  uses: [FR-LOAN-03]",
     );
+    rule(
+        &library,
+        "FR-USER-05",
+        "Cats obey FR-LOAN-03",
+        "state: active",
+    );
     let output = changed(&library, &["retire", "FR-LOAN-03", "--reason", "Unused"]);
     assert!(
         library
             .read(".requirements/fr/FR-LOAN-03.md")
             .contains("state: retired\nreason: 'Unused'\n")
     );
-    for id in ["FR-LOAN-12", "FR-USER-01"] {
+    for id in ["FR-LOAN-12", "FR-USER-01", "FR-USER-05"] {
         assert!(output.contains(&format!("{id} still refers to FR-LOAN-03")));
     }
     assert!(!output.contains("FR-USER-04"), "{output}");

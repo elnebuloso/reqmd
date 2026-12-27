@@ -188,6 +188,21 @@ impl Requirement {
             text_line,
         })
     }
+
+    /// Other rules named in the text, each with its line counted from the start of the text. Those in `replaces` are
+    /// left out, as a rule may explain what it replaces.
+    pub fn mentions(&self) -> Vec<(usize, Id)> {
+        let mut found: Vec<(usize, Id)> = Vec::new();
+        for (number, line) in self.text.lines().enumerate() {
+            let words = line.split(|c: char| !c.is_alphanumeric() && c != '-');
+            let ids = words.filter_map(|word| word.trim_matches('-').parse().ok());
+            found.extend(ids.map(|id| (number, id)));
+        }
+        found.retain(|(_, id)| *id != self.id && !self.header.replaces.contains(id));
+        found.sort();
+        found.dedup();
+        found
+    }
 }
 
 /// Reads the fields and the text of a file that has no ID yet.

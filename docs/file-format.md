@@ -113,6 +113,9 @@ it come only these steps, each written like `- **Given** Ben has borrowed a book
 
 A long step may continue on the next line, indented by two spaces.
 
+The text can name other rules by their ID. As with relations, the text of a rule that is `planned` or `active` can only name
+rules that are `planned` or `active`. The rules in its `replaces` are an exception, so it can explain what it replaces.
+
 ## Replacing a rule
 
 When the meaning of a rule changes, a new rule takes its place and names the old one:

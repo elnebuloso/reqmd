@@ -274,6 +274,58 @@ fn reports_problems_of_the_links() {
 }
 
 #[test]
+fn reports_ids_in_the_text_that_do_not_exist_or_no_longer_hold() {
+    for (name, text, expected) in [
+        (
+            "text-missing",
+            "Paid as in\n**FR-LOAN-99**.",
+            "md:6: the text names FR-LOAN-99, which does not exist",
+        ),
+        (
+            "text-old",
+            "See FR-LOAN-05, and again FR-LOAN-05.",
+            "md:5: the text names FR-LOAN-05, which is `replaced`",
+        ),
+        (
+            "text-scenario",
+            "Rule.\n\n## Scenario: S\n- **Given** a\n- **When** b\n- **Then** FR-LOAN-99 holds",
+            "md:10: the text names FR-LOAN-99",
+        ),
+    ] {
+        let content = format!("---\ntitle: T\nstate: active\n---\n{text}\n");
+        assert_problem(name, "fr/FR-LOAN-07.md", &content, expected);
+    }
+}
+
+#[test]
+fn ids_in_the_text_may_name_what_holds_or_is_replaced_by_the_rule() {
+    let library = Library::new("check-text-valid");
+    for (number, fields, text) in [
+        (
+            "07",
+            "state: active",
+            "FR-LOAN-07 builds on FR-LOAN-03 and FR-LOAN-20.",
+        ),
+        ("08", "state: active", "Encrypted with AES-GCM-256."),
+        (
+            "09",
+            "state: retired\nreason: R",
+            "See FR-LOAN-05 and FR-LOAN-99.",
+        ),
+        (
+            "10",
+            "state: active\nreplaces: [FR-LOAN-05]",
+            "Unlike FR-LOAN-05.",
+        ),
+    ] {
+        let content = format!("---\ntitle: T\n{fields}\n---\n{text}\n");
+        library.write(&format!("fr/FR-LOAN-{number}.md"), &content);
+    }
+    let run = library.run(&["check"]);
+    assert!(run.success, "{}", run.stdout);
+}
+
+#[test]
 fn reports_rules_that_have_to_be_replaced() {
     let check = |name: &str, old: &str, successors: &[&str]| {
         let library = Library::new(&format!("check-replace-{name}"));
