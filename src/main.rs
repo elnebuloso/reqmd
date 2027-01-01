@@ -55,7 +55,7 @@ enum ProjectCommand {
     /// Report everything that violates the file format, and wrong IDs in the paths listed under `references`
     Check,
     /// Add a short rule in one step, once the 3 closest rules are judged
-    Add(AddArgs),
+    Add(Box<AddArgs>),
     /// Add a rule, but only after every rule about the same thing was judged
     Create(CreateArgs),
     /// A planned rule will not be built: set it to `discarded`
@@ -144,6 +144,15 @@ struct AddArgs {
     /// A rule this one is an intended exception to, can be repeated
     #[arg(long, value_name = "ID")]
     exception_to: Vec<Id>,
+    /// A rule this one takes the place of, can be repeated
+    #[arg(long, value_name = "ID")]
+    replaces: Vec<Id>,
+    /// Why the replaced rules no longer hold, needed if they become `replaced` right away
+    #[arg(long)]
+    reason: Option<String>,
+    /// An example: a title, then each step on a line of its own that starts with Given, When, Then or And, can be repeated
+    #[arg(long, value_name = "LINES")]
+    scenario: Vec<String>,
     /// `planned`, or `active` if it is built already
     #[arg(long, default_value = "planned")]
     state: State,
@@ -374,11 +383,17 @@ fn related(project: &Project, rule: &str, search_words: &str) -> Result<Output, 
 }
 
 const NEXT_STEP: &str = "\
-If one of them and the new rule cannot both hold in some case, write nothing and ask the user which of the two holds.
-Otherwise write the rule with this one command:
+If one of them and the new rule cannot both hold in some case, write nothing and ask the user which of the two holds, unless
+the user has already decided to change that rule. Otherwise write the rule with this one command:
 reqmd add --prefix <KIND-DOMAIN> --title \"<what holds, in one short sentence>\" --text \"<the rule>\" --search-words \"<the same words>\" --judged \"<ID>: <a case and why both hold in it>\"
-Repeat `--judged` for the first 3 rules. Use `--exception-to <ID>` only if the user wants an exception to a rule.
-The rule gets the state `planned`, add `--state active` if it is built already. There are no other options.
+Repeat `--judged` for the first 3 rules, not counting replaced ones. Further options, only if needed, there are no others:
+--replaces <ID>      it takes the place of this rule, which holds until the new one is built; `reqmd show <ID>` prints it in full
+--exception-to <ID>  the user wants an exception to this rule
+--scenario \"<title>
+Given <...>
+When <...>
+Then <...>\"          an example, more steps start with And
+--state active       it is built already, otherwise it is `planned`
 ";
 
 /// Short, as an agent reads it before every new rule.

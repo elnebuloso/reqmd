@@ -102,3 +102,92 @@ fn a_rule_that_violates_the_format_is_refused() {
     let empty = [&ADD[..3], &["--text= "], &ADD[4..], &[LAST]].concat();
     refused(&library, &empty, "the text of the rule is missing");
 }
+
+#[test]
+fn scenarios_are_written_in_the_form_of_the_files() {
+    let library = Library::new("add-scenario");
+    let first = "--scenario=Two free accounts\nGiven Ben has an account\nAnd Anna has one\nWhen they look at the price\nThen it is 0";
+    let second = "--scenario=Short\n\n  Given a\nWhen b\nThen c\n";
+    let rule = added(&library, &[LAST, first, second]);
+    assert!(
+        rule.ends_with(
+            "An account MUST cost nothing.
+
+## Scenario: Two free accounts
+- **Given** Ben has an account
+- **And** Anna has one
+- **When** they look at the price
+- **Then** it is 0
+
+## Scenario: Short
+- **Given** a
+- **When** b
+- **Then** c
+"
+        ),
+        "{rule}"
+    );
+
+    let library = Library::new("add-scenario-invalid");
+    for (scenario, reason) in [
+        ("No step", "has no `**Given**`"),
+        ("T\nGiven a\nThen c", "`**Then**` is not allowed here"),
+        ("T\nSomething", "only steps such as"),
+    ] {
+        let scenario = format!("--scenario={scenario}");
+        refused(
+            &library,
+            &[&ADD[..], &[LAST, scenario.as_str()]].concat(),
+            reason,
+        );
+    }
+}
+
+#[test]
+fn a_successor_leaves_the_old_rule_until_it_is_active() {
+    let library = Library::new("add-replaces");
+    let options = ["--replaces=FR-USER-01", LAST];
+    let run = add(&library, &options);
+    assert!(run.success, "{}{}", run.stdout, run.stderr);
+    assert!(
+        run.stdout.contains("FR-USER-01 stays `active`"),
+        "{}",
+        run.stdout
+    );
+    let rule = library.read(".requirements/fr/FR-USER-02.md");
+    assert!(
+        rule.contains("state: planned\nreplaces: [FR-USER-01]\n---\n"),
+        "{rule}"
+    );
+
+    let library = Library::new("add-replaces-active");
+    let active = [&ADD[..], &options, &["--state=active"]].concat();
+    refused(&library, &active, "--reason");
+    let run = library.run(&[&active[..], &["--reason=Too strict"]].concat());
+    assert!(run.success, "{}{}", run.stdout, run.stderr);
+    let old = library.read(".requirements/fr/FR-USER-01.md");
+    assert!(
+        old.contains("state: replaced\nreason: 'Too strict'\n"),
+        "{old}"
+    );
+}
+
+#[test]
+fn only_the_replaced_rules_do_not_have_to_be_judged() {
+    let library = Library::new("add-replaces-judged");
+    let args = [&ADD[..5], &["--replaces=FR-USER-01"]].concat();
+    let run = refused(&library, &args, "nothing written");
+    assert!(!run.stdout.contains("FR-USER-01"), "{}", run.stdout);
+    assert!(run.stdout.contains("FR-LOAN-12"), "{}", run.stdout);
+}
+
+#[test]
+fn a_rule_that_cannot_be_replaced_is_refused() {
+    let library = Library::new("add-replaces-refused");
+    library.write(
+        "fr/FR-LOAN-30.md",
+        "---\ntitle: T\nstate: retiring\nreason: R\n---\nCats purr.\n",
+    );
+    let args = [&ADD[..], &[LAST, "--replaces=FR-LOAN-30"]].concat();
+    refused(&library, &args, "`reqmd activate FR-LOAN-30`");
+}

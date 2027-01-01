@@ -36,7 +36,7 @@ end your work with the proposal. The same holds for a new kind or tag.
 
 ## Write a rule
 
-**A short rule without scenarios** is written with the one command that `reqmd related --text` prints, without any file:
+**Most rules** are written with the one command that `reqmd related --text` prints, without any file:
 
 ```sh
 reqmd add --prefix FR-LOAN --title "A reserved book cannot be extended" \
@@ -44,10 +44,21 @@ reqmd add --prefix FR-LOAN --title "A reserved book cannot be extended" \
   --search-words "renew, prolong" --judged "FR-LOAN-03: <a case and why both hold in it>"
 ```
 
-Judge the first 3 rules of the list, each with its own `--judged`. If you find a rule in the list that cannot hold together with
-the new one, ask the user instead, as described below.
+Judge the first 3 rules of the list, each with its own `--judged`. `--replaces FR-LOAN-05` names a rule that the new one takes
+the place of, `--exception-to FR-LOAN-03` one it is an intended exception to, and `--scenario` adds an example, each step on its
+own line:
 
-**For a rule with scenarios, a `rationale`, `tags` or `uses`** write a draft:
+```sh
+  --scenario "Reserved by another reader
+Given Ben has borrowed a book
+And Anna has reserved it
+When Ben extends his loan
+Then it is refused"
+```
+
+If you find a rule in the list that cannot hold together with the new one, ask the user instead, as described below.
+
+**For a rule with a `rationale`, `tags` or `uses`** write a draft:
 
 1. Write a draft outside of `.requirements`, such as `draft.md`, in the language of the existing rules:
 
@@ -103,7 +114,8 @@ refusal. If a rule says the same already, tell the user and do not write it agai
 ## Change a rule
 
 - **The meaning stays**, for example a typo: correct the file.
-- **The meaning changes:** never rewrite the old rule. Write a draft for the new rule that names the old one, and run
+- **The meaning changes:** never rewrite the old rule. Write the new one with `reqmd add --replaces FR-LOAN-05`. If it needs a
+  draft, name the old rule in it and run
   `reqmd replace draft.md --prefix FR-LOAN --search-words "..."`, which works like `create`:
 
   ```yaml

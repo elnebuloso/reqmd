@@ -82,7 +82,8 @@ impl FromStr for Judged {
 pub fn add(project: &Project, args: &AddArgs) -> Result<Output, String> {
     const SHOWN: &str = "the new rule";
     let draft = parse(project, &args.prefix, SHOWN, content(args))?;
-    let change = prepare(project, SHOWN, &draft, None)?;
+    refuse_irreplaceable(project, SHOWN, &args.replaces)?;
+    let change = prepare(project, SHOWN, &draft, args.reason.as_deref())?;
 
     // The same search as in `related --text`, which has shown these rules before.
     let no_fields = Header::default();
@@ -92,7 +93,7 @@ pub fn add(project: &Project, args: &AddArgs) -> Result<Output, String> {
         &no_fields,
         &args.text,
         &args.search_words,
-        &[],
+        &args.replaces,
     );
     let is_judged = |rule: &Requirement| {
         let mut judged = args.judged.iter();
@@ -130,11 +131,34 @@ fn content(args: &AddArgs) -> String {
         format!("title: '{}'", args.title.replace('\'', "''"))
     };
     let mut fields = format!("{title}\nstate: {}\n", args.state);
+    let list = |ids: &[Id]| ids.iter().map(Id::to_string).collect::<Vec<_>>().join(", ");
     if !args.exception_to.is_empty() {
-        let ids: Vec<String> = args.exception_to.iter().map(Id::to_string).collect();
-        fields += &format!("relations:\n  exception_to: [{}]\n", ids.join(", "));
+        fields += &format!(
+            "relations:\n  exception_to: [{}]\n",
+            list(&args.exception_to)
+        );
     }
-    format!("---\n{fields}---\n{}\n", args.text.trim())
+    if !args.replaces.is_empty() {
+        fields += &format!("replaces: [{}]\n", list(&args.replaces));
+    }
+    let scenarios: String = args.scenario.iter().map(|s| scenario(s)).collect();
+    format!("---\n{fields}---\n{}\n{scenarios}", args.text.trim())
+}
+
+/// Turns a title and lines such as `Given Ben has borrowed a book` into the form of the files. Other lines stay as they
+/// are, so that the check of the format reports them.
+fn scenario(lines: &str) -> String {
+    let mut lines = lines.lines().map(str::trim).filter(|line| !line.is_empty());
+    let mut text = format!("\n## Scenario: {}\n", lines.next().unwrap_or_default());
+    for line in lines {
+        text += &match line.split_once(' ') {
+            Some((word @ ("Given" | "When" | "Then" | "And"), step)) => {
+                format!("- **{word}** {step}\n")
+            }
+            _ => format!("{line}\n"),
+        };
+    }
+    text
 }
 
 pub fn replace(
@@ -150,6 +174,11 @@ pub fn replace(
             "{shown}: the draft has to name the old rules in `replaces`"
         ));
     }
+    refuse_irreplaceable(project, &shown.to_string(), replaces)?;
+    write_if_judged(project, args, &draft, reason)
+}
+
+fn refuse_irreplaceable(project: &Project, shown: &str, replaces: &[Id]) -> Result<(), String> {
     for old in project
         .requirements
         .iter()
@@ -169,7 +198,7 @@ pub fn replace(
             ));
         }
     }
-    write_if_judged(project, args, &draft, reason)
+    Ok(())
 }
 
 struct Draft {

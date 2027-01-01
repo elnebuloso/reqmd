@@ -185,7 +185,7 @@ FR-LOAN-02 (planned) A reader MUST NOT extend a loan while someone else has rese
 ```
 
 The command also prints how to go on: ask the user if two rules contradict each other, or write the rule with `reqmd add`, all
-in one step. Agents need `reqmd agent-instructions` only for more than that, such as replacing a rule. These
+in one step. Agents need `reqmd agent-instructions` only for more than that, such as retiring a rule. These
 instructions are part of the tool, so they always fit the installed version. The block itself does not change with an update:
 run `reqmd init` again to renew it. If your agent does not read `AGENTS.md`, point it to that file.
 
@@ -198,9 +198,9 @@ run `reqmd init` again to renew it. If your agent does not read `AGENTS.md`, poi
 | `reqmd list` | List rules, by domain, tag or state; `--state active` leaves out rules that are `retiring` |
 | `reqmd show` | Print rules with their relations from both sides |
 | `reqmd related` | Find the rules about the same thing as a rule or a draft, with `--search-words` also in other words; `--text` takes a new rule without a file and prints one line per rule |
-| `reqmd add` | Add a short rule in one step, once the 3 closest ones are judged |
-| `reqmd create` | Add a rule from a file, for example with scenarios, once every related one is judged |
-| `reqmd replace` | Add a rule that takes the place of others |
+| `reqmd add` | Add a rule in one step, also with scenarios or in place of another, once the 3 closest ones are judged |
+| `reqmd create` | Add a rule from a file, for example with tags, once every related one is judged |
+| `reqmd replace` | Like `create`, for a rule that takes the place of others |
 | `reqmd activate` | A planned rule is built, or one that is `retiring` stays after all |
 | `reqmd retire` | A rule no longer holds and has no successor, or with `--later` will be dropped |
 | `reqmd discard` | A planned rule will not be built |
