@@ -37,8 +37,11 @@ shows them. It adds the new rule only after each of them was judged.
 | without `reqmd` | 17 of 80 runs (21 %) |
 | with `reqmd` | 38 of 80 runs (48 %) |
 
-So agents notice clearly more, but still miss about half. Without `reqmd` they had the same files and a short guide that told
-them to look for contradictions. [More about the measurement](.backlog/decisions/Build-a-requirements-tool-of-our-own.md)
+So agents notice clearly more, but still miss about half. They also raise more false alarms: 12 instead of 3 rules were called a
+contradiction that is none. Without `reqmd` they had the same files and a short guide that told them to look for contradictions.
+
+**You cannot check these numbers yourself:** the rules come from a private project and are not public. It was also only one
+project and one model. [More about the measurement](.backlog/decisions/Build-a-requirements-tool-of-our-own.md)
 
 - **Plain files:** one Markdown file per rule, versioned in Git, readable without the tool.
 - **Made for agents:** `reqmd init` tells them in `AGENTS.md` how to find, write and change rules.
