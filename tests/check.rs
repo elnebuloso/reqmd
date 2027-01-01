@@ -137,6 +137,12 @@ fn reports_problems_of_the_configuration() {
             "domains:\n  loan: M\n",
             "`loan` is there twice at line 6",
         ),
+        (
+            "conflict",
+            "  loan: L\n",
+            "<<<<<<< HEAD\n  loan: L\n=======\n  loan: M\n>>>>>>> two\n",
+            "the merge conflict at line 5 is not resolved",
+        ),
         ("no-schema", "v1", "", "a value is missing at line 1"),
         (
             "references-no-value",
@@ -291,6 +297,24 @@ fn reports_problems_of_the_fields() {
             "comment",
             RULE.replace("title: T", "title: Desk #4"),
             "lost as a comment",
+        ),
+        (
+            "colon",
+            RULE.replace("title: T", "title: Desk: closed"),
+            "put a value that contains `: ` in quotes at line 2",
+        ),
+        (
+            "conflict-in-fields",
+            RULE.replace(
+                "title: T\n",
+                "<<<<<<< HEAD\ntitle: T\n=======\ntitle: U\n>>>>>>> two\n",
+            ),
+            "the merge conflict at line 2 is not resolved",
+        ),
+        (
+            "conflict-in-text",
+            format!("{RULE}<<<<<<< HEAD\nOne.\n=======\nTwo.\n>>>>>>> two\n"),
+            "the merge conflict at line 6 is not resolved",
         ),
         (
             "relation",

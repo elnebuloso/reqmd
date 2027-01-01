@@ -261,6 +261,7 @@ pub fn read_draft(path: &Path) -> Result<(Header, String), String> {
 
 /// Returns the fields, the text and the line on which the text starts.
 fn parse_content(content: &str) -> Result<(Header, String, usize), String> {
+    refuse_conflict(content)?;
     let content = content.replace("\r\n", "\n") + "\n";
     // The YAML keeps the line break after the opening `---`, so that line numbers in errors match the file.
     let (yaml, text) = content
@@ -350,6 +351,21 @@ fn in_plain_words(message: &str) -> String {
             "expected sequence start",
             "expected a list such as `[one, two]`",
         )
+        .replace(
+            "mapping values are not allowed in this context",
+            "put a value that contains `: ` in quotes",
+        )
+}
+
+/// A conflict in the text of a rule would otherwise pass as its text.
+pub fn refuse_conflict(content: &str) -> Result<(), String> {
+    match content.lines().position(|l| l.starts_with("<<<<<<< ")) {
+        Some(index) => Err(format!(
+            "the merge conflict at line {} is not resolved",
+            index + 1
+        )),
+        None => Ok(()),
+    }
 }
 
 fn refuse_comments(yaml: &str) -> Result<(), String> {

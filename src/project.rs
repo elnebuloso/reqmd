@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use serde::de::Error;
 use serde::{Deserialize, Deserializer};
 
-use crate::requirement::{Requirement, parse_yaml};
+use crate::requirement::{Requirement, parse_yaml, refuse_conflict};
 
 const SCHEMA: &str = "v1";
 
@@ -114,6 +114,7 @@ pub fn find_root(start: &Path) -> Option<PathBuf> {
 
 fn read_config(path: &Path) -> Result<Config, String> {
     let yaml = fs::read_to_string(path).map_err(|e| e.to_string())?;
+    refuse_conflict(&yaml)?;
     // Checked on its own first: a newer schema may have another shape.
     let Schema { schema } = parse_yaml(&yaml)?;
     if schema != SCHEMA {
