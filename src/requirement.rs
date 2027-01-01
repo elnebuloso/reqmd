@@ -326,7 +326,30 @@ fn without_reason(content: &str) -> String {
 }
 
 pub fn parse_yaml<T: serde::de::DeserializeOwned>(yaml: &str) -> Result<T, String> {
-    serde_saphyr::from_str(yaml).map_err(|e| e.without_snippet().to_string())
+    serde_saphyr::from_str(yaml).map_err(|e| in_plain_words(&e.without_snippet().to_string()))
+}
+
+/// Rewords the messages of the YAML library that are meant for its Rust developers.
+fn in_plain_words(message: &str) -> String {
+    let duplicate = message
+        .strip_prefix("duplicate mapping key: ")
+        .and_then(|m| m.split_once(", set DuplicateKeyPolicy in Options if acceptable"));
+    if let Some((key, place)) = duplicate {
+        return format!("`{key}` is there twice{place}");
+    }
+    message
+        .replace(
+            "cannot deserialize null into string; use Option<String>",
+            "a value is missing",
+        )
+        .replace(
+            "expected mapping start",
+            "expected entries such as `name: text`",
+        )
+        .replace(
+            "expected sequence start",
+            "expected a list such as `[one, two]`",
+        )
 }
 
 fn refuse_comments(yaml: &str) -> Result<(), String> {

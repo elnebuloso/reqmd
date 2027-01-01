@@ -10,6 +10,14 @@ use crate::requirement::{Id, ids_in};
 pub fn run(project: &Project) -> Vec<String> {
     let mut problems = Vec::new();
     for listed in &project.config.references {
+        // It would stand for the whole project.
+        if listed.trim().is_empty() {
+            problems.push(format!(
+                "{}: an entry in `references` is empty",
+                project.config_path
+            ));
+            continue;
+        }
         if let Err(e) = search(project, &project.folder.join(listed), &mut problems) {
             problems.push(format!(
                 "{}: `{listed}` in `references` cannot be read: {e}",

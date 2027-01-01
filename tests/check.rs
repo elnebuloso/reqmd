@@ -125,6 +125,43 @@ fn reports_problems_of_the_configuration() {
             "tags:\n",
             "this list has no entries, add one or write `{}` at line 7",
         ),
+        (
+            "domains-as-list",
+            "domains:\n  loan: L\n  user: U\n",
+            "domains: [loan, user]\n",
+            "expected entries such as `name: text` at line 4",
+        ),
+        (
+            "domain-twice",
+            "domains:\n",
+            "domains:\n  loan: M\n",
+            "`loan` is there twice at line 6",
+        ),
+        ("no-schema", "v1", "", "a value is missing at line 1"),
+        (
+            "references-no-value",
+            "tags:\n",
+            "references:\ntags:\n",
+            "expected a list such as `[one, two]` at line 7",
+        ),
+        (
+            "references-text",
+            "tags:\n",
+            "references: tests\ntags:\n",
+            "expected a list such as `[one, two]` at line 7",
+        ),
+        (
+            "references-null",
+            "tags:\n",
+            "references: [~]\ntags:\n",
+            "a value is missing at line 7",
+        ),
+        (
+            "references-empty",
+            "tags:\n",
+            "references: [' ']\ntags:\n",
+            "an entry in `references` is empty",
+        ),
         ("no-kinds", "kinds:\n  fr: F\n", "", "kinds"),
         (
             "upper-case",
