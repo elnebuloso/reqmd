@@ -1,13 +1,15 @@
+use std::collections::BTreeMap;
 use std::fs;
 use std::io::Write;
 use std::path::Path;
+use std::str::FromStr;
 
 use serde::Deserialize;
 
 use crate::change::Change;
 use crate::project::Project;
-use crate::requirement::{Id, Requirement, State, parse_yaml, refers_to};
-use crate::{CreateArgs, Output, related, render_related};
+use crate::requirement::{Header, Id, Prefix, Requirement, State, parse_yaml, refers_to};
+use crate::{AddArgs, CreateArgs, Output, related, render_related, render_short};
 
 #[derive(Clone, Copy, PartialEq, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -50,6 +52,89 @@ pub fn create(project: &Project, args: &CreateArgs) -> Result<Output, String> {
         ));
     }
     write_if_judged(project, args, &draft, None)
+}
+
+/// How many of the closest rules `add` wants to be judged.
+const TO_JUDGE: usize = 3;
+
+/// A reason why a rule and the new one can both hold, written as `FR-LOAN-03: reason`.
+#[derive(Clone)]
+pub struct Judged {
+    id: Id,
+    reason: String,
+}
+
+impl FromStr for Judged {
+    type Err = String;
+
+    fn from_str(text: &str) -> Result<Self, String> {
+        let (id, reason) = text
+            .split_once(':')
+            .ok_or("expected a form like `FR-LOAN-12: <reason>`")?;
+        Ok(Judged {
+            id: id.trim().parse()?,
+            reason: reason.trim().to_string(),
+        })
+    }
+}
+
+/// Writes a rule that is given in the options instead of a file.
+pub fn add(project: &Project, args: &AddArgs) -> Result<Output, String> {
+    const SHOWN: &str = "the new rule";
+    let draft = parse(project, &args.prefix, SHOWN, content(args))?;
+    let change = prepare(project, SHOWN, &draft, None)?;
+
+    // The same search as in `related --text`, which has shown these rules before.
+    let no_fields = Header::default();
+    let related = related::find(
+        project,
+        None,
+        &no_fields,
+        &args.text,
+        &args.search_words,
+        &[],
+    );
+    let is_judged = |rule: &Requirement| {
+        let mut judged = args.judged.iter();
+        judged.any(|j| j.id == rule.id && !j.reason.is_empty())
+    };
+    let closest = related.matches.iter().chain(&related.neighbours);
+    let missing: Vec<&Requirement> = closest
+        .take(TO_JUDGE)
+        .copied()
+        .filter(|rule| !is_judged(rule))
+        .collect();
+    if !missing.is_empty() {
+        return Ok(Output {
+            text: missing.iter().map(|rule| render_short(rule)).collect(),
+            problems: vec![
+                "nothing written, add `--judged \"<ID>: <reason>\"` for each rule above, or ask the user if it cannot hold together with the new one"
+                    .to_string(),
+            ],
+        });
+    }
+    let text = write(change, &draft)? + "the rule is valid, nothing else to do\n";
+    Ok(Output {
+        text,
+        problems: Vec::new(),
+    })
+}
+
+fn content(args: &AddArgs) -> String {
+    let plain = format!("title: {}", args.title);
+    let is_plain = parse_yaml::<BTreeMap<String, String>>(&plain)
+        .is_ok_and(|fields| fields.get("title") == Some(&args.title));
+    let title = if is_plain {
+        plain
+    } else {
+        format!("title: '{}'", args.title.replace('\'', "''"))
+    };
+    let mut fields = format!("{title}\nstate: {}\n", args.state);
+    if !args.exception_to.is_empty() {
+        let ids: Vec<String> = args.exception_to.iter().map(Id::to_string).collect();
+        fields += &format!("relations:\n  exception_to: [{}]\n", ids.join(", "));
+    }
+    format!("---\n{fields}---\n{}\n", args.text.trim())
 }
 
 pub fn replace(
@@ -96,9 +181,17 @@ struct Draft {
 fn read(project: &Project, args: &CreateArgs) -> Result<Draft, String> {
     let shown = args.draft.display();
     let content = fs::read_to_string(&args.draft).map_err(|e| format!("{shown}: {e}"))?;
-    let id = args
-        .prefix
-        .next_id(project.requirements.iter().map(|r| &r.id));
+    parse(project, &args.prefix, &shown.to_string(), content)
+}
+
+/// `shown` names the draft in messages.
+fn parse(
+    project: &Project,
+    prefix: &Prefix,
+    shown: &str,
+    content: String,
+) -> Result<Draft, String> {
+    let id = prefix.next_id(project.requirements.iter().map(|r| &r.id));
     let path = Path::new(&project.config_path)
         .with_file_name(id.kind())
         .join(format!("{id}.md"));
@@ -119,7 +212,7 @@ fn write_if_judged(
     draft: &Draft,
     reason: Option<&str>,
 ) -> Result<Output, String> {
-    let change = prepare(project, args, draft, reason)?;
+    let change = prepare(project, &args.draft.display().to_string(), draft, reason)?;
 
     let header = &draft.rule.header;
     let related = related::find(
@@ -227,7 +320,7 @@ fn obstacles(
 /// Checks everything that is written besides the new rule and the new rule itself.
 fn prepare(
     project: &Project,
-    args: &CreateArgs,
+    shown: &str,
     draft: &Draft,
     reason: Option<&str>,
 ) -> Result<Change, String> {
@@ -238,7 +331,6 @@ fn prepare(
     change.replace_due(&new.header.replaces, reason, "--reason")?;
     let problems = change.problems(&new.path);
     if !problems.is_empty() {
-        let shown = args.draft.display();
         let lines: Vec<String> = problems.iter().map(|p| format!("{shown}{p}")).collect();
         return Err(lines.join("\n"));
     }

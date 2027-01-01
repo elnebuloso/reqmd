@@ -8,7 +8,8 @@ come from a made-up library.
 
 ## Find rules
 
-- `reqmd related --text "<the new rule>" --search-words "renew, prolong"` prints one line for each of the closest rules in force.
+- `reqmd related --text "<the new rule>" --search-words "renew, prolong"` prints one line for each of the closest rules in force
+  and how to go on.
   **Start with it before you write a rule or change behaviour**, no other search is needed. The search words are described below.
   If you have run it already for this rule, do not run it again.
 - `reqmd list` shows all rules in force or planned, `--domain loan`, `--tag <tag>` and `--state retired` narrow it down, and
@@ -34,6 +35,19 @@ change `config.yaml` or write the rule**, as a domain becomes part of every ID a
 end your work with the proposal. The same holds for a new kind or tag.
 
 ## Write a rule
+
+**A short rule without scenarios** is written with the one command that `reqmd related --text` prints, without any file:
+
+```sh
+reqmd add --prefix FR-LOAN --title "A reserved book cannot be extended" \
+  --text "A reader MUST NOT extend a loan while someone else has reserved the book." \
+  --search-words "renew, prolong" --judged "FR-LOAN-03: <a case and why both hold in it>"
+```
+
+Judge the first 3 rules of the list, each with its own `--judged`. If you find a rule in the list that cannot hold together with
+the new one, ask the user instead, as described below.
+
+**For a rule with scenarios, a `rationale`, `tags` or `uses`** write a draft:
 
 1. Write a draft outside of `.requirements`, such as `draft.md`, in the language of the existing rules:
 

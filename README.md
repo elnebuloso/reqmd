@@ -28,7 +28,7 @@ You ask a coding agent for a new rule: "A reader can extend a loan at any time."
 that a reserved book cannot be extended. The agent does not look there, and now your project demands both.
 
 With hundreds of rules that happens easily. So when a rule is written, `reqmd` searches for the rules about the same thing and
-shows them. It adds the new rule only after each of them was judged.
+shows them. It adds the new rule only after the closest of them were judged.
 
 **Does it help?** We measured it with version 0.1.0 on a real set of 476 rules with 40 known contradictions, in 160 agent runs:
 
@@ -181,9 +181,11 @@ What the search covers and what it cannot notice: [docs/file-format.md](docs/fil
 $ reqmd related --text "A reader can extend a loan at any time." --search-words "renew, prolong, reserved"
 FR-LOAN-01 (active) A reader can extend a loan before it is due.
 FR-LOAN-02 (planned) A reader MUST NOT extend a loan while someone else has reserved the book.
+...
 ```
 
-Only to write a rule they also run `reqmd agent-instructions`, which explains how to write, change and check rules. The
+The command also prints how to go on: ask the user if two rules contradict each other, or write the rule with `reqmd add`, all
+in one step. Agents need `reqmd agent-instructions` only for more than that, such as replacing a rule. These
 instructions are part of the tool, so they always fit the installed version. The block itself does not change with an update:
 run `reqmd init` again to renew it. If your agent does not read `AGENTS.md`, point it to that file.
 
@@ -196,7 +198,8 @@ run `reqmd init` again to renew it. If your agent does not read `AGENTS.md`, poi
 | `reqmd list` | List rules, by domain, tag or state; `--state active` leaves out rules that are `retiring` |
 | `reqmd show` | Print rules with their relations from both sides |
 | `reqmd related` | Find the rules about the same thing as a rule or a draft, with `--search-words` also in other words; `--text` takes a new rule without a file and prints one line per rule |
-| `reqmd create` | Add a rule once every related one is judged |
+| `reqmd add` | Add a short rule in one step, once the 3 closest ones are judged |
+| `reqmd create` | Add a rule from a file, for example with scenarios, once every related one is judged |
 | `reqmd replace` | Add a rule that takes the place of others |
 | `reqmd activate` | A planned rule is built, or one that is `retiring` stays after all |
 | `reqmd retire` | A rule no longer holds and has no successor, or with `--later` will be dropped |
@@ -208,7 +211,7 @@ run `reqmd init` again to renew it. If your agent does not read `AGENTS.md`, poi
 ## What it does not do
 
 - **It does not decide whether two rules contradict each other.** An agent or a person judges that, and both can miss a
-  contradiction. `reqmd` only makes sure that the related rules it found were judged.
+  contradiction. `reqmd` only makes sure that the closest rules it found were judged.
 - It does not manage tasks or plans.
 - It does not link rules to tests or code. It can only report wrong IDs in them.
 - It has no user interface, no MCP server and no import from other tools.

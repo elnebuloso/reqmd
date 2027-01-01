@@ -180,14 +180,20 @@ fn a_rule_given_as_text_prints_one_line_per_related_rule() {
     );
     let text = ["related", "--text", "Zebras sleep, unlike FR-USER-01."];
     let run = library.run(&text);
+    let (rules, next_step) = run.stdout.split_once("\n\n").unwrap();
     assert_eq!(
-        run.stdout,
-        "FR-USER-07 (planned) Zebras graze on the lawn.\nFR-USER-01 (active) A reader has one account.\n"
+        rules,
+        "FR-USER-07 (planned) Zebras graze on the lawn.\nFR-USER-01 (active) A reader has one account."
+    );
+    assert!(next_step.contains("reqmd add"), "{next_step}");
+    assert!(
+        next_step.contains("user (Readers and their accounts)"),
+        "{next_step}"
     );
     let run = library.run(&["related", "--text", "Dogs", "--search-words", "graze"]);
     assert!(run.stdout.starts_with("FR-USER-07 "), "{}", run.stdout);
     let run = library.run(&["related", "--text", "Dogs"]);
-    assert_eq!(run.stdout, "no related rules\n");
+    assert!(run.stdout.starts_with("no related rules\n\n"));
 }
 
 #[test]

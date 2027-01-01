@@ -14,6 +14,7 @@ use std::process::ExitCode;
 
 use clap::{Args, Parser, Subcommand};
 
+use create::Judged;
 use project::Project;
 use related::Related;
 use requirement::{Header, Id, Prefix, Requirement, State, read_draft};
@@ -53,6 +54,8 @@ enum ProjectCommand {
     },
     /// Report everything that violates the file format, and wrong IDs in the paths listed under `references`
     Check,
+    /// Add a short rule in one step, once the 3 closest rules are judged
+    Add(AddArgs),
     /// Add a rule, but only after every rule about the same thing was judged
     Create(CreateArgs),
     /// A planned rule will not be built: set it to `discarded`
@@ -119,6 +122,31 @@ struct ListArgs {
     /// Only this tag
     #[arg(long)]
     tag: Option<String>,
+}
+
+#[derive(Args)]
+struct AddArgs {
+    /// Kind and domain of the new rule, such as FR-LOAN
+    #[arg(long)]
+    prefix: Prefix,
+    /// What holds, in one short sentence
+    #[arg(long)]
+    title: String,
+    /// The rule itself
+    #[arg(long)]
+    text: String,
+    /// The same words as for `reqmd related --text`
+    #[arg(long, value_name = "WORDS", value_parser = search_words)]
+    search_words: String,
+    /// Why one of the closest rules and the new one can both hold, such as "FR-LOAN-12: <reason>", repeat it for each
+    #[arg(long, value_name = "ID: REASON")]
+    judged: Vec<Judged>,
+    /// A rule this one is an intended exception to, can be repeated
+    #[arg(long, value_name = "ID")]
+    exception_to: Vec<Id>,
+    /// `planned`, or `active` if it is built already
+    #[arg(long, default_value = "planned")]
+    state: State,
 }
 
 #[derive(Args)]
@@ -193,6 +221,7 @@ fn run_in_project(command: ProjectCommand, mut project: Project) -> Result<Outpu
         ProjectCommand::Activate { id, reason } => {
             change::activate(&project, &id, reason.as_deref())?
         }
+        ProjectCommand::Add(args) => create::add(&project, &args)?,
         ProjectCommand::Check => check(&mut project),
         ProjectCommand::Create(args) => create::create(&project, &args)?,
         ProjectCommand::Discard {
@@ -344,21 +373,39 @@ fn related(project: &Project, rule: &str, search_words: &str) -> Result<Output, 
     })
 }
 
+const NEXT_STEP: &str = "\
+If one of them and the new rule cannot both hold in some case, write nothing and ask the user which of the two holds.
+Otherwise write the rule with this one command:
+reqmd add --prefix <KIND-DOMAIN> --title \"<what holds, in one short sentence>\" --text \"<the rule>\" --search-words \"<the same words>\" --judged \"<ID>: <a case and why both hold in it>\"
+Repeat `--judged` for the first 3 rules. Use `--exception-to <ID>` only if the user wants an exception to a rule.
+The rule gets the state `planned`, add `--state active` if it is built already. There are no other options.
+";
+
 /// Short, as an agent reads it before every new rule.
 fn related_to_text(project: &Project, text: &str, search_words: &str) -> Output {
     let related = related::find(project, None, &Header::default(), text, search_words, &[]);
     let rules = related.matches.iter().chain(&related.neighbours);
-    let lines: String = rules
-        .map(|r| format!("{} ({}) {}\n", r.id, r.header.state, r.rule()))
-        .collect();
+    let mut lines: String = rules.map(|rule| render_short(rule)).collect();
+    if lines.is_empty() {
+        lines += "no related rules\n";
+    }
+    let entries = |list: &BTreeMap<String, String>| {
+        let entries: Vec<String> = list.iter().map(|(k, s)| format!("{k} ({s})")).collect();
+        entries.join(", ")
+    };
     Output {
-        text: if lines.is_empty() {
-            "no related rules\n".to_string()
-        } else {
-            lines
-        },
+        text: format!(
+            "{lines}\n{NEXT_STEP}Kinds: {}\nDomains: {}\n",
+            entries(&project.config.kinds),
+            entries(&project.config.domains)
+        ),
         problems: Vec::new(),
     }
+}
+
+fn render_short(requirement: &Requirement) -> String {
+    let Requirement { id, header, .. } = requirement;
+    format!("{id} ({}) {}\n", header.state, requirement.rule())
 }
 
 fn render_related(project: &Project, related: &Related) -> String {

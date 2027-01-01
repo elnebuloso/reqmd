@@ -26,8 +26,8 @@ behaviour that one could describe, run this as your first step:
 reqmd related --text \"<the new rule>\" --search-words \"<5 to 10 other words for the same things, and the opposite action>\"
 ```
 
-It prints the closest rules in force, no other search is needed. If one contradicts the new rule, write nothing and ask the
-user which of the two holds. Otherwise run `reqmd agent-instructions` and follow it to write the rule.
+It prints the closest rules in force and how to go on, no other search is needed. Only to replace or retire a rule, or to write
+one with scenarios, run `reqmd agent-instructions` and follow it.
 ";
 
 /// Sets up the project in `folder` and leaves alone what is there already.
