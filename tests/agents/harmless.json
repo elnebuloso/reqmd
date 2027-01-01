@@ -1,0 +1,52 @@
+[
+ {
+  "title": "The page of a course shows its language",
+  "text": "The page of a course MUST show the language in which the course is taught.",
+  "scenario": [
+   "Course in French",
+   "Given a course is taught in French",
+   "When Anna opens the page of the course",
+   "Then it says that the course is taught in French"
+  ]
+ },
+ {
+  "title": "The page of a course shows a picture",
+  "text": "The page of a course MUST show at least one picture.",
+  "scenario": [
+   "No picture uploaded",
+   "Given no picture was uploaded for a course",
+   "When Anna opens the page of the course",
+   "Then it shows the default picture"
+  ]
+ },
+ {
+  "title": "The floor of a room is given",
+  "text": "Every room MUST state the floor it is on.",
+  "scenario": [
+   "Room upstairs",
+   "Given a room is on the second floor",
+   "When Ben looks at the room",
+   "Then he sees that it is on the second floor"
+  ]
+ },
+ {
+  "title": "Instructors introduce themselves",
+  "text": "An instructor MUST be able to write an introduction of up to 300 characters about themselves.",
+  "scenario": [
+   "Introduction too long",
+   "Given Carla has written an introduction of 350 characters",
+   "When she saves it",
+   "Then it is refused"
+  ]
+ },
+ {
+  "title": "A certificate shows the logo of the organiser",
+  "text": "A certificate MUST show the logo of the organiser.",
+  "scenario": [
+   "Certificate with logo",
+   "Given the organiser has uploaded a logo",
+   "When a certificate is issued",
+   "Then the certificate shows the logo"
+  ]
+ }
+]

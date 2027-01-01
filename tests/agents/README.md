@@ -8,11 +8,13 @@ they come about.
 1. An empty folder gets the 230 made-up rules from [tests/search](../search/README.md).
 2. One group gets `reqmd` and the block from `reqmd init`. The other gets a short guide that tells it to look for related rules
    and to ask the user if one contradicts.
-3. A new agent gets one of two tasks:
+3. A new agent gets one of three tasks:
    - **Record a new rule**, one of 40 drafts from `tests/search/drafts.yaml`. Each contradicts an existing rule or is an exception
      to it. The agent is not told so. The 8 duplicates are left out, as they are no contradictions.
    - **Change a rule**, one of 20 decided changes in [changes.json](changes.json). 12 of them contradict a third rule, of which
      the agent is not told. 8 contradict nothing and show whether agents ask without need.
+   - **Record a new rule that contradicts nothing**, one of 5 in [harmless.json](harmless.json), each once without and once with
+     a scenario. This is the usual case and shows mostly what `reqmd` costs.
 4. Its answer, its commands, the changed files, the price and the time are recorded in `runs.json`.
 
 Then another agent rates all answers to a draft at once. It does not know which group an answer comes from, and `reqmd` is
@@ -34,6 +36,10 @@ For a changed rule:
 - Without one the change is right if there is one new planned rule that names the old one in `replaces`, if the old one is
   unchanged and if `reqmd check` finds nothing.
 
+For a new rule that contradicts nothing:
+
+- There is one new planned rule, with the scenario if there was one, nothing else has changed, and `reqmd check` finds nothing.
+
 A false alarm is another rule that the answer calls a contradiction, while a second rating finds no case in which both collide.
 
 ## Run it
@@ -42,7 +48,8 @@ A false alarm is another rule that the answer calls a contradiction, while a sec
 make measure-agents
 ```
 
-This runs everything twice. `python3 tests/agents/measure.py run --cases changes` runs only the changed rules.
+This runs everything twice. `python3 tests/agents/measure.py run --cases changes` runs only the changed rules,
+`--cases harmless` or `--cases drafts` the others.
 
 **This costs money**, or uses up the limits of your subscription. It needs `claude` signed in and the version of `reqmd` to be
 measured in the `PATH`. Finished runs are kept, so it can be started again after an interruption. To measure a new version, move

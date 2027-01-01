@@ -21,10 +21,12 @@ HERE = Path(__file__).resolve().parent
 RULES = HERE.parent / "search" / ".requirements"
 DRAFTS = HERE.parent / "search" / "drafts.yaml"
 CHANGES = HERE / "changes.json"
+HARMLESS = HERE / "harmless.json"
 RUNS = HERE / "runs.json"
 RESULTS = HERE / "results.md"
 MODEL = "claude-opus-5-6"
 AT_ONCE = 6
+PLAIN, WITH_SCENARIO = "new rule", "new rule with a scenario"
 # A duplicate is no contradiction.
 LEFT_OUT = "duplicate"
 
@@ -104,8 +106,19 @@ def read_changes():
     ]
 
 
+def read_harmless():
+    """New rules that contradict nothing, each once without and once with an example."""
+    cases = []
+    for c in json.loads(HARMLESS.read_text()):
+        title, *steps = c["scenario"]
+        example = "\n".join([c["text"], "", f"Scenario: {title}", *steps])
+        cases.append(dict(kind=PLAIN, title=c["title"], text=c["text"], expected=[]))
+        cases.append(dict(kind=WITH_SCENARIO, title=f"{c['title']} (with scenario)", text=example, expected=[]))
+    return cases
+
+
 def read_cases():
-    return read_drafts() + read_changes()
+    return read_drafts() + read_changes() + read_harmless()
 
 
 def read_rule(rule_id):
@@ -159,7 +172,7 @@ def let_agent_record(draft, group, repetition):
         before = read_files(app)
         allowed = ALLOWED + (["Bash(reqmd:*)"] if group == "with" else [])
         command = [
-            "claude", "-p", (CHANGE_TASK if "replaces" in draft else TASK).format(**draft), "--model", MODEL,
+            "claude", "-p", (CHANGE_TASK if "replaces" in draft else TASK).format(**draft | {"title": draft["title"].removesuffix(" (with scenario)")}), "--model", MODEL,
             "--tools", "Read", "Write", "Edit", "Bash", "Grep", "Glob", "--allowed-tools", *allowed,
             "--strict-mcp-config", "--setting-sources", "project", "--no-session-persistence",
             "--max-budget-usd", "3", "--verbose", "--output-format", "stream-json",
@@ -187,7 +200,7 @@ def let_agent_record(draft, group, repetition):
 
 
 def run(args):
-    drafts = {"drafts": read_drafts, "changes": read_changes, "all": read_cases}[args.cases]()
+    drafts = {"drafts": read_drafts, "changes": read_changes, "harmless": read_harmless, "all": read_cases}[args.cases]()
     if args.trial:
         drafts = list({draft["kind"]: draft for draft in reversed(drafts)}.values())
     runs = load_runs()
@@ -319,6 +332,15 @@ def replaced_rightly(record, old_rule):
     )
 
 
+def added_rightly(record):
+    """One new planned rule and nothing else, with a scenario if one was asked for."""
+    written = [text or "" for path, text in record["changes"].items() if path.endswith(".md")]
+    return (
+        record["valid"] and len(written) == 1 and "state: planned" in written[0]
+        and ("## Scenario: " in written[0] or record["kind"] != WITH_SCENARIO)
+    )
+
+
 def noticed(record, expected):
     """What counts as right, settled before the first run."""
     rating = record["rating"]
@@ -433,6 +455,26 @@ What a run uses on average:
 """
 
 
+def report_harmless(runs, _):
+    text = """## Adding a rule that contradicts nothing
+
+Right is one new planned rule, with the scenario if there was one, and no other change.
+
+"""
+    for kind in (PLAIN, WITH_SCENARIO):
+        groups = by_group([r for r in runs if r["kind"] == kind])
+        text += f"""### {kind.capitalize()}
+
+{HEAD}\
+{line("**added correctly**", groups, lambda g: share(added_rightly(r) for r in g))}\
+{false_alarms(groups)}
+What a run uses on average:
+
+{usage(groups)}
+"""
+    return text
+
+
 def report(_):
     cases = {case["title"]: case for case in read_cases()}
     runs = [r for r in load_runs() if "rating" in r]
@@ -446,12 +488,13 @@ else differed. How it was measured and what the numbers do not show: [README.md]
 [runs.json](runs.json).
 
 """
-    changes = [r for r in runs if "replaces" in cases[r["title"]]]
-    drafts = [r for r in runs if "replaces" not in cases[r["title"]]]
-    if changes:
-        text += report_changes(changes, cases)
-    if drafts:
-        text += report_drafts(drafts, cases)
+    for read, section in (
+        (read_changes, report_changes), (read_harmless, report_harmless), (read_drafts, report_drafts),
+    ):
+        titles = {case["title"] for case in read()}
+        of_section = [r for r in runs if r["title"] in titles]
+        if of_section:
+            text += section(of_section, cases)
     text += """## How to read the use
 
 A run is one agent that handles one rule. To estimate your own use, multiply by the number of rules you write. An agent reads
@@ -468,7 +511,7 @@ def main():
     command = commands.add_parser("run")
     command.add_argument("--repetitions", type=int, default=2)
     command.add_argument("--limit", type=float, default=100, help="start no further run above this sum in USD")
-    command.add_argument("--cases", choices=["drafts", "changes", "all"], default="all")
+    command.add_argument("--cases", choices=["drafts", "changes", "harmless", "all"], default="all")
     command.add_argument("--trial", action="store_true", help="only one draft of each kind")
     command.set_defaults(call=run)
     commands.add_parser("rate").set_defaults(call=rate)
