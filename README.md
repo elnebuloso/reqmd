@@ -10,23 +10,42 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/elnebuloso/reqmd/releases">Releases</a> ·
+  <a href="https://github.com/elnebuloso/reqmd/actions/workflows/ci.yml"><img src="https://github.com/elnebuloso/reqmd/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/elnebuloso/reqmd/releases"><img src="https://img.shields.io/github/v/release/elnebuloso/reqmd" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/elnebuloso/reqmd" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#first-steps">First steps</a> ·
+  <a href="#work-with-agents">Work with agents</a> ·
   <a href="docs/file-format.md">File format</a>
 </p>
 
-A project easily collects hundreds of rules, and a new one can contradict an old one nobody thought of. So when you write a
-rule, `reqmd` searches for the rules about the same thing and shows them to you. It adds the new rule only after you have
-judged each of them.
+## Why
+
+You ask a coding agent for a new rule: "A reader can extend a loan at any time." In another file, written months ago, it says
+that a reserved book cannot be extended. The agent does not look there, and now your project demands both.
+
+With hundreds of rules that happens easily. So when a rule is written, `reqmd` searches for the rules about the same thing and
+shows them. It adds the new rule only after each of them was judged.
+
+**Does it help?** We measured it with version 0.1.0 on a real set of 476 rules with 40 known contradictions, in 160 agent runs:
+
+| | Agent noticed the contradiction and asked before writing |
+| --- | --- |
+| without `reqmd` | 17 of 80 runs (21 %) |
+| with `reqmd` | 38 of 80 runs (48 %) |
+
+So agents notice clearly more, but still miss about half. Without `reqmd` they had the same files and a short guide that told
+them to look for contradictions. [More about the measurement](.backlog/decisions/Build-a-requirements-tool-of-our-own.md)
+
+- **Plain files:** one Markdown file per rule, versioned in Git, readable without the tool.
+- **Made for agents:** `reqmd init` tells them in `AGENTS.md` how to find, write and change rules.
+- **Fits into a CI:** `reqmd check` reports broken files, and tests or code that name a rule that no longer holds.
+- **One program:** no server, no database, no account.
 
 This is an early version, and the file format and commands may still change.
-
-## What it does not do
-
-- **It does not decide whether two rules contradict each other.** An agent or a person judges that, and both can miss a
-  contradiction. `reqmd` only makes sure that the related rules it found were judged.
-- It does not manage tasks or plans.
-- It does not link rules to tests or code. It can only report wrong IDs in them.
-- It has no user interface, no MCP server and no import from other tools.
 
 ## Install
 
@@ -170,8 +189,17 @@ agent does not read `AGENTS.md`, point it to that file.
 
 `reqmd <command> --help` shows the options.
 
+## What it does not do
+
+- **It does not decide whether two rules contradict each other.** An agent or a person judges that, and both can miss a
+  contradiction. `reqmd` only makes sure that the related rules it found were judged.
+- It does not manage tasks or plans.
+- It does not link rules to tests or code. It can only report wrong IDs in them.
+- It has no user interface, no MCP server and no import from other tools.
+
 ## More
 
 - [docs/file-format.md](docs/file-format.md) describes the files, fields and states.
 - `make help` lists the commands for working on `reqmd` itself.
+- Missing something or found a bug? [Open an issue](https://github.com/elnebuloso/reqmd/issues).
 - `reqmd` is released under the [MIT License](LICENSE).
