@@ -20,7 +20,7 @@
 - kind: same words
   title: The organiser can move a participant up on the waiting list
   text: The organiser MUST be able to move a participant up on a waiting list.
-  expected: [FR-WAIT-19]
+  expected: [FR-WAIT-19, FR-WAIT-02]
 
 - kind: same words
   title: A report names the participants
@@ -106,10 +106,10 @@
 - kind: other domain
   title: A substitute can be anyone who is free
   text: When an instructor is ill, any free instructor MUST be able to take over, whatever they teach.
-  expected: [FR-STAFF-05, FR-STAFF-09]
+  expected: [FR-STAFF-05]
 
 - kind: other domain
-  title: Chairs are added when a course is in demand
+  title: A course can have more places than its room has seats
   text: The organiser MUST be able to raise the capacity of a course above the seats of its room.
   expected: [FR-ROOM-03]
 
@@ -127,7 +127,7 @@
 
 - kind: other domain
   held_back: true
-  title: Certificates are sent to the employer
+  title: Exam results are sent to the employer
   text: The result of an exam MUST be sent to the company that got the invoice.
   expected: [FR-CERT-16]
 

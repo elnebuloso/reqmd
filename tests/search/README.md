@@ -24,6 +24,10 @@ The same version always gives the same result. `make test` fails if the result i
   other drafts get better and these do not, the search was only tuned to the drafts.
 - New rules and drafts change the numbers. Commit them apart from changes to the search, so that results stay comparable.
 
+In January 2027 two agents with different models read all rules and drafts without knowing the expectations. Each of them named all
+55 expected rules. One rule that both found missing was added, one that both called arguable was removed, and two titles that did
+not fit their text were changed. No person has checked the expectations yet.
+
 ## What it does not show
 
 - Whether an agent recognises a contradiction that is shown to it.
