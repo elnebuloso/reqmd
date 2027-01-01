@@ -10,6 +10,39 @@ use serde::Deserialize;
 
 const RESULTS: &str = "tests/search/results.md";
 
+const EXPLANATION: &str = "\
+## What you see here
+
+Before a new rule is written, `reqmd` shows up to 20 existing rules that could contradict it. A rule that is missing in this
+list is easily overlooked. So for each draft of a new rule it was written down beforehand which existing rules have to be shown.
+The tables count how many of them really are.
+
+For example, the draft \"An offered place is held for 24 hours\" contradicts the rule `FR-WAIT-03`, which says 12 hours. If
+`FR-WAIT-03` is the third rule in the list, it counts as found in the first 5, the first 10 and the first 20.
+
+## How to read the numbers
+
+- **In the first 20** matters most: everything below is not shown at all. 100 % means that no expected rule was missed.
+- **In the first 5** says how far up they are. It matters less, as every rule shown has to be judged.
+- **With search words** is how `reqmd create` and `reqmd replace` work: whoever writes the rule also names other words for the
+  same things. **Without** is the search with the draft alone.
+- **Held back** drafts were never looked at one by one to improve the search. If they do much worse than the others, the search
+  was only tuned to the known drafts.
+- With only 8 to 11 rules per kind, one rule more or less changes the share by about 10 points.
+
+| Kind | How the draft relates to the expected rule |
+| --- | --- |
+| duplicate | says the same in other words |
+| exception | is a special case that deviates from the rule |
+| only another number | contradicts it only by a number, such as 24 instead of 12 hours |
+| other domain | contradicts a rule that is mostly about another subject |
+| other words | contradicts it, but uses other words for the same things |
+| same words | contradicts it and uses the same words |
+
+The numbers do not say whether an agent recognises the contradiction once it sees the rule, and they come from made-up rules.
+More about the method: [README.md](README.md)
+";
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Draft {
@@ -136,10 +169,11 @@ fn the_search_finds_the_expected_rules_as_well_as_recorded() {
     let results = format!(
         "# Results of the search\n\n\
          Written by `make search`, do not edit. {} drafts, {} rules in force.\n\n\
+         {EXPLANATION}\n\
          ## With search words\n\n{}\n\
          ## Without search words\n\n{}\n\
          ## Each draft\n\n\
-         Those held back are left out.\n\n\
+         The place is the position in the list that `reqmd` shows, 1 is the top. Those held back are left out.\n\n\
          | Kind | Draft | Expected | Place without search words | Place with them |\n\
          | --- | --- | --- | --- | --- |\n{single}",
         drafts.len(),
