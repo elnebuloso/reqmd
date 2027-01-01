@@ -7,9 +7,9 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2027-01-01T22:58:00Z'
-updated_date: '2027-01-01T23:28:20Z'
+updated_date: '2027-01-01T23:38:10Z'
 field_updated_at:
-  content: '2027-01-01T23:28:20.574Z'
+  content: '2027-01-01T23:38:10.490Z'
 labels: []
 dependencies: []
 references:
@@ -47,4 +47,6 @@ Good to know: the price of the same number of runs was about 84 USD in December.
 
 <!-- SECTION:NOTES:BEGIN -->
 The first trial with 0.12.3 showed no difference for new rules, and a higher price with `reqmd`. That led to TASK-22 to TASK-24. The user then asked for a larger measurement of replacements, as they showed the first difference. 12 changes with a hidden contradiction and 8 without were written down and committed before the run. The two changes known from the trial are left out.
+
+Results with 0.15.0 are recorded: 80 runs for changed rules and 40 for rules that contradict nothing. The 40 drafts that contradict a rule were not run again. `README.md` still has the old numbers.
 <!-- SECTION:NOTES:END -->

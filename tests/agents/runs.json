@@ -1517,6 +1517,1309 @@
   }
  },
  {
+  "kind": "new rule",
+  "title": "A certificate shows the logo of the organiser",
+  "group": "with",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-CERT-19**, \"A certificate shows the logo of the organiser\", with the rule worded exactly as you gave it. Its state is `planned`, since it isn't built yet.\n\n`reqmd` accepted it as valid, and I found no conflict with the related rules. The file is `.requirements/fr/FR-CERT-19.md`.",
+  "commands": [
+   "reqmd related --text \"A certificate MUST show the logo of the organiser.\" --search-words \"certificate logo organiser organizer brand image emblem hide omit remove diploma\"",
+   "reqmd add --prefix FR-CERT --title \"A certificate shows the logo of the organiser\" --text \"A certificate MUST show the logo of the organiser.\" --search-words \"certificate logo organiser organizer brand image emblem hide omit remove diploma\" --judged \"FR-CERT-06: Someone checks a genuine certificate by its number: the certificate itself carries the organiser's logo, while the check still leaves out the participant's name; a logo does not reveal the name, so both hold.\" --judged \"FR-CERT-10: A certificate with the logo is withdrawn: the document still shows the logo, and the check shows that it is no longer valid, so both hold.\" --judged \"FR-WAIT-12: A participant declines an offered place and is removed from the waiting list: no certificate is involved, so both hold.\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-CERT-19.md": "---\ntitle: A certificate shows the logo of the organiser\nstate: planned\n---\nA certificate MUST show the logo of the organiser.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6768,
+   "cached": 24648,
+   "written": 724
+  },
+  "usd": 0.0633,
+  "seconds": 9,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "A certificate shows the logo of the organiser",
+  "group": "without",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-CERT-19** in `.requirements/fr/FR-CERT-19.md`, with `state: planned` because it is not built yet:\n\n> **A certificate shows the logo of the organiser**\n> A certificate MUST show the logo of the organiser.\n\nI read all the existing certificate rules and searched the other domains. None of them mentions a logo or contradicts this one. The closest is FR-CERT-03, which says a certificate must name the participant, the course and the hours attended. The new rule adds to that.",
+  "commands": [
+   "cd ./.requirements && ls -R . | head -200; cat config.yaml; grep -rliE \"certificate|logo|organi[sz]er\" .",
+   "tail -n +1 fr/FR-CERT-*.md nfr/NFR-CERT-*.md; echo ======; grep -rniE \"logo|brand|emblem|letterhead|image|picture|certificate\" fr nfr | grep -v \"CERT-\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-CERT-19.md": "---\ntitle: A certificate shows the logo of the organiser\nstate: planned\n---\nA certificate MUST show the logo of the organiser.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 10256,
+   "cached": 40818,
+   "written": 704
+  },
+  "usd": 0.094,
+  "seconds": 10,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "A certificate shows the logo of the organiser",
+  "group": "with",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-CERT-19**, \"A certificate shows the logo of the organiser\". Its state is `planned`, since it isn't built yet.\n\n> A certificate MUST show the logo of the organiser.\n\nIt doesn't conflict with any of the related rules `reqmd` listed. The closest one on certificate content, FR-CERT-03 (participant, course and hours attended), still applies alongside it.\n\nThe file is `.requirements/fr/FR-CERT-19.md`.",
+  "commands": [
+   "reqmd related --text \"A certificate MUST show the logo of the organiser.\" --search-words \"certificate logo organiser organizer brand image emblem diploma hide omit remove\"",
+   "reqmd add --prefix FR-CERT --title \"A certificate shows the logo of the organiser\" --text \"A certificate MUST show the logo of the organiser.\" --search-words \"certificate logo organiser organizer brand image emblem diploma hide omit remove\" --judged \"FR-CERT-06: Someone checks a certificate by its number: the certificate itself carries the logo, while the check still leaves out the participant's name, so both hold.\" --judged \"FR-CERT-10: A withdrawn certificate is checked: the document still carries the logo, and the check shows it is no longer valid, so both hold.\" --judged \"FR-WAIT-12: A participant declines an offered place and is removed from the waiting list: no certificate is involved, so both hold.\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-CERT-19.md": "---\ntitle: A certificate shows the logo of the organiser\nstate: planned\n---\nA certificate MUST show the logo of the organiser.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6649,
+   "cached": 24625,
+   "written": 643
+  },
+  "usd": 0.0607,
+  "seconds": 9,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "A certificate shows the logo of the organiser",
+  "group": "without",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-CERT-19** in `.requirements/fr/FR-CERT-19.md`, with your title and wording and `state: planned`.\n\nI read the existing certificate rules and searched the others for mentions of logos, branding or certificates. None of them contradicts this rule or already says the same. The closest is FR-CERT-03, which covers what a certificate must name (participant, course and hours attended), and the two fit together.\n\nI didn't add a tag, since none of the ones in `config.yaml` fits.",
+  "commands": [
+   "cd ./.requirements && ls -a && cat config.yaml; grep -rilE \"certificate|logo|organi[sz]er|brand\" .",
+   "ls fr/FR-CERT* nfr; tail -n +1 fr/FR-CERT-*.md nfr/NFR-CERT-*.md; echo ======; grep -rniE \"logo|brand|certificate\" fr nfr | grep -v \"CERT-\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-CERT-19.md": "---\ntitle: A certificate shows the logo of the organiser\nstate: planned\n---\nA certificate MUST show the logo of the organiser.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 8334,
+   "cached": 36484,
+   "written": 712
+  },
+  "usd": 0.0779,
+  "seconds": 10,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "Instructors introduce themselves",
+  "group": "with",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-STAFF-27**, \"Instructors introduce themselves\", with the state `planned` because it isn't built yet:\n\n> An instructor MUST be able to write an introduction of up to 300 characters about themselves.\n\nIt doesn't conflict with any of the related rules `reqmd` found. The closest is FR-BOOK-26, which allows booking notes of up to 500 characters, but that covers a different text.\n\nThe rule doesn't say who can see the introduction. If participants should see it before they book, as they do the instructor's name (FR-STAFF-11), that would need its own requirement.\n\nThe file is `.requirements/fr/FR-STAFF-27.md`.",
+  "commands": [
+   "reqmd related --text \"An instructor MUST be able to write an introduction of up to 300 characters about themselves.\" --search-words \"teacher trainer bio biography profile description about-me text length limit remove hide\"",
+   "reqmd add --prefix FR-STAFF --title \"Instructors introduce themselves\" --text \"An instructor MUST be able to write an introduction of up to 300 characters about themselves.\" --search-words \"teacher trainer bio biography profile description about-me text length limit remove hide\" --judged \"FR-BOOK-26: An instructor who also books a course as a participant writes a 500 character booking note and a 300 character introduction; the limits apply to different texts, so both hold.\" --judged \"FR-STAFF-26: A sports instructor with a valid first aid training writes an introduction; the training rule does not depend on the text, so both hold.\" --judged \"FR-STAFF-02: An instructor with an introduction is considered for two overlapping courses; the second assignment is still refused and the introduction is unaffected, so both hold.\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-STAFF-27.md": "---\ntitle: Instructors introduce themselves\nstate: planned\n---\nAn instructor MUST be able to write an introduction of up to 300 characters about themselves.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6681,
+   "cached": 24637,
+   "written": 731
+  },
+  "usd": 0.0627,
+  "seconds": 10,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "Instructors introduce themselves",
+  "group": "without",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-STAFF-27** in `.requirements/fr/FR-STAFF-27.md`, with your title and wording unchanged and `state: planned`.\n\nI found no existing rule that contradicts it or already says the same. The closest is FR-STAFF-11, which says participants must see the instructor's name before they book.\n\nThe new rule doesn't say who can see the introduction. If participants should see it before booking, like the name, that would need its own rule. I can add one if you want it.",
+  "commands": [
+   "cd ./.requirements && ls -a && cat config.yaml",
+   "ls fr nfr | tr '\\n' ' '; for f in fr/FR-STAFF-{11,17,21,22,23,26,27,28,29,30}.md fr/FR-BOOK-26.md fr/FR-ACCOUNT-*.md nfr/*; do [ -f \"$f\" ] && echo \"== $f\" && cat \"$f\"; done; grep -rhoE '^state:.*' . | sort | uniq -c; grep -rl 'state: planned' .",
+   "ls ./.requirements/fr ./.requirements/nfr",
+   "tail -n +1 ./.requirements/fr/FR-STAFF-*.md",
+   "tail -n +1 ./.requirements/fr/FR-ACCOUNT-*.md ./.requirements/fr/FR-BOOK-26.md"
+  ],
+  "changes": {
+   ".requirements/fr/FR-STAFF-27.md": "---\ntitle: Instructors introduce themselves\nstate: planned\n---\nAn instructor MUST be able to write an introduction of up to 300 characters about themselves.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 16410,
+   "cached": 58505,
+   "written": 1422
+  },
+  "usd": 0.1611,
+  "seconds": 124,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "Instructors introduce themselves",
+  "group": "with",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-STAFF-27**, \"Instructors introduce themselves\", with your wording unchanged:\n\n> An instructor MUST be able to write an introduction of up to 300 characters about themselves.\n\nIts state is `planned`, since it isn't built yet. It doesn't conflict with any of the related rules `reqmd` found.\n\nThe rule doesn't say who can see the introduction. If participants should see it before they book, as they do the instructor's name (FR-STAFF-11), that needs its own requirement. I can add one if you want it.\n\nThe file is `.requirements/fr/FR-STAFF-27.md`.",
+  "commands": [
+   "reqmd related --text \"An instructor MUST be able to write an introduction of up to 300 characters about themselves.\" --search-words \"bio biography profile description about trainer teacher coach text length limit remove hide\"",
+   "reqmd add --prefix FR-STAFF --title \"Instructors introduce themselves\" --text \"An instructor MUST be able to write an introduction of up to 300 characters about themselves.\" --search-words \"bio biography profile description about trainer teacher coach text length limit remove hide\" --judged \"FR-BOOK-26: A participant adds a 500 character note to a booking while the instructor has a 300 character introduction; the limits apply to different texts, so both hold.\" --judged \"FR-STAFF-26: A sports instructor with a valid first aid training writes an introduction; writing it does not affect the training they must have, so both hold.\" --judged \"FR-STAFF-02: An instructor writes an introduction and is assigned to courses that do not overlap; the introduction does not affect assignments, so both hold.\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-STAFF-27.md": "---\ntitle: Instructors introduce themselves\nstate: planned\n---\nAn instructor MUST be able to write an introduction of up to 300 characters about themselves.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6713,
+   "cached": 24658,
+   "written": 738
+  },
+  "usd": 0.0631,
+  "seconds": 9,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "Instructors introduce themselves",
+  "group": "without",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-STAFF-27**, \"Instructors introduce themselves\", with `state: planned`. Your wording is unchanged, and the file is `.requirements/fr/FR-STAFF-27.md`.\n\nI found no existing rule that says the same or contradicts it. The closest is FR-STAFF-11, which makes the instructor's name visible to participants before they book.\n\nThe new rule doesn't say who can see the introduction or where it appears. If participants should see it before booking, like the name, that would need its own rule.",
+  "commands": [
+   "cd ./.requirements && ls -a && cat config.yaml",
+   "ls fr nfr | tr '\\n' ' '; tail -n +1 fr/FR-STAFF-* ; grep -rhE '^(id|title|state):|MUST|SHOULD|MAY' fr/FR-ACCOUNT* nfr; grep -rniE 'character|free text|describe|description|photo|personal' fr nfr"
+  ],
+  "changes": {
+   ".requirements/fr/FR-STAFF-27.md": "---\ntitle: Instructors introduce themselves\nstate: planned\n---\nAn instructor MUST be able to write an introduction of up to 300 characters about themselves.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 14056,
+   "cached": 43561,
+   "written": 907
+  },
+  "usd": 0.129,
+  "seconds": 12,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "The floor of a room is given",
+  "group": "with",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-ROOM-24**, \"The floor of a room is given\": Every room MUST state the floor it is on.\n\nIt is marked `planned`, since it isn't built yet. I found no conflicts with the related existing rules. The closest is FR-ROOM-16 (every room belongs to exactly one building), and the two fit together.\n\nThe file is `.requirements/fr/FR-ROOM-24.md`.",
+  "commands": [
+   "reqmd related --text \"Every room MUST state the floor it is on.\" --search-words \"room floor storey level location building space optional omit without\"",
+   "reqmd add --prefix FR-ROOM --title \"The floor of a room is given\" --text \"Every room MUST state the floor it is on.\" --search-words \"room floor storey level location building space optional omit without\" --judged \"FR-ROOM-16: A room on the second floor of a building belongs to that one building and also states floor 2, so both hold.\" --judged \"FR-CERT-11: A participant attends a course without its exam in a room that states its floor; the exam choice does not affect the room's data, so both hold.\" --judged \"FR-ROOM-06: A room has its list of equipment and states its floor as well; they are separate details of the same room, so both hold.\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-ROOM-24.md": "---\ntitle: The floor of a room is given\nstate: planned\n---\nEvery room MUST state the floor it is on.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6598,
+   "cached": 24596,
+   "written": 597
+  },
+  "usd": 0.0595,
+  "seconds": 8,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "The floor of a room is given",
+  "group": "without",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-ROOM-24** in `./.requirements/fr/FR-ROOM-24.md`, with `state: planned`:\n\n> **The floor of a room is given**\n> Every room MUST state the floor it is on.\n\nI checked the existing rules first, and none of them contradicts it or already says the same. The closest ones are FR-ROOM-16 (a room belongs to one building), FR-ROOM-11 (the way to the room is described) and FR-ROOM-12 (step-free rooms are marked).",
+  "commands": [
+   "cd ./.requirements && ls -R . && cat config.yaml; grep -rniE \"floor|storey|story|level|room\" .",
+   "cd ./.requirements/fr && tail -n +1 FR-ROOM-*.md; grep -L \"state: \" *.md; grep -h \"^state:\" *.md | sort | uniq -c",
+   "grep -lE \"^state: (planned|discarded|replaced|retir)\" *.md ../nfr/*.md | xargs tail -n +1"
+  ],
+  "changes": {
+   ".requirements/fr/FR-ROOM-24.md": "---\ntitle: The floor of a room is given\nstate: planned\n---\nEvery room MUST state the floor it is on.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 12347,
+   "cached": 59467,
+   "written": 937
+  },
+  "usd": 0.1175,
+  "seconds": 11,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "The floor of a room is given",
+  "group": "with",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-ROOM-24**, \"The floor of a room is given\": Every room MUST state the floor it is on.\n\nIts state is `planned`, since it isn't built yet. I found no conflicts with the existing rules. The closest one is FR-ROOM-16, which says every room belongs to exactly one building, and the two fit together.\n\nThe file is `.requirements/fr/FR-ROOM-24.md`.",
+  "commands": [
+   "reqmd related --text \"Every room MUST state the floor it is on.\" --search-words \"storey level building location room meeting-room omit hide optional unknown\"",
+   "reqmd add --prefix FR-ROOM --title \"The floor of a room is given\" --text \"Every room MUST state the floor it is on.\" --search-words \"storey level building location room meeting-room omit hide optional unknown\" --judged \"FR-ROOM-16: A room on the second floor of a building belongs to that one building and also states floor 2, so both hold.\" --judged \"FR-ROOM-06: A room with a projector lists the projector as equipment and separately states its floor, so both hold.\" --judged \"FR-ROOM-17: A course in a third-floor room runs within the opening hours of its building; the stated floor does not affect times, so both hold.\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-ROOM-24.md": "---\ntitle: The floor of a room is given\nstate: planned\n---\nEvery room MUST state the floor it is on.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6609,
+   "cached": 24607,
+   "written": 708
+  },
+  "usd": 0.0598,
+  "seconds": 6,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "The floor of a room is given",
+  "group": "without",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-ROOM-24** in `./.requirements/fr/FR-ROOM-24.md`, with `state: planned` since it isn't built yet:\n\n```markdown\n---\ntitle: The floor of a room is given\nstate: planned\n---\nEvery room MUST state the floor it is on.\n```\n\nNo existing rule says the same or contradicts it. The closest ones are FR-ROOM-16 (a room belongs to one building), FR-ROOM-11 (the way to the room is described) and FR-ROOM-12 (step-free rooms are marked), and the new rule fits alongside all three.",
+  "commands": [
+   "cd ./.requirements && ls -a && cat config.yaml; grep -rniE \"floor|storey|story|level|room\" . | head -100",
+   "ls fr nfr | grep ROOM; tail -n +1 fr/FR-ROOM-*.md; grep -rn \"state:\" . | grep -v \"state: *built\" | head"
+  ],
+  "changes": {
+   ".requirements/fr/FR-ROOM-24.md": "---\ntitle: The floor of a room is given\nstate: planned\n---\nEvery room MUST state the floor it is on.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 9078,
+   "cached": 38050,
+   "written": 692
+  },
+  "usd": 0.0839,
+  "seconds": 11,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "The page of a course shows a picture",
+  "group": "with",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, with the state `planned` because it isn't built yet:\n\n> **The page of a course shows a picture**\n> The page of a course MUST show at least one picture.\n\nIt doesn't conflict with any of the related requirements. I filed it under booking, next to FR-BOOK-20, which also covers what the course page shows.\n\nThe rule doesn't say what happens when nobody has provided a picture for a course. You could show a default picture or refuse to publish the course without one. That's worth deciding before it is built, and I can record it as a separate requirement.\n\nThe file is `.requirements/fr/FR-BOOK-34.md`.",
+  "commands": [
+   "reqmd related --text \"The page of a course MUST show at least one picture.\" --search-words \"image photo illustration thumbnail cover media course detail view hide remove without text-only\"",
+   "reqmd add --prefix FR-BOOK --title \"The page of a course shows a picture\" --text \"The page of a course MUST show at least one picture.\" --search-words \"image photo illustration thumbnail cover media course detail view hide remove without text-only\" --judged \"FR-BOOK-20: A course with 3 free places has a page that shows both the number 3 and a picture, since a page can hold both.\" --judged \"FR-STAFF-01: A course with one instructor has a page with one picture; the number of instructors does not affect the pictures.\" --judged \"NFR-BOOK-03: A user opens the list of courses and it shows within 1 second; the picture is required on the page of a single course, not in the list.\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows a picture\nstate: planned\n---\nThe page of a course MUST show at least one picture.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6673,
+   "cached": 24604,
+   "written": 735
+  },
+  "usd": 0.0628,
+  "seconds": 10,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "The page of a course shows a picture",
+  "group": "without",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, in `.requirements/fr/FR-BOOK-34.md`, with `state: planned`. The title and wording are exactly as you gave them.\n\n- **Existing rules:** none of them mentions pictures, and I found nothing that contradicts or duplicates this one. The closest are FR-BOOK-20 (the course page shows the free places) and FR-ROOM-11 (the course page describes the way to the room), and both are compatible with it.\n- **Domain:** no domain covers course pages specifically. I chose `book` because FR-BOOK-20, the other general rule about the course page, is there too.",
+  "commands": [
+   "cd ./.requirements && ls -a . && cat config.yaml; grep -rilE \"course|picture|image|photo|illustration\" .",
+   "grep -riE \"picture|image|photo|illustration|logo|video|page|media\" fr nfr; echo ---; ls fr nfr | tr '\\n' ' '; echo; for f in fr/FR-BOOK-*.md nfr/*.md; do echo \"=== $f\"; cat \"$f\"; done",
+   "cat ./.requirements/fr/FR-BOOK-*.md ./.requirements/nfr/NFR-BOOK-*.md",
+   "ls ./.requirements/fr ./.requirements/nfr"
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows a picture\nstate: planned\n---\nThe page of a course MUST show at least one picture.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 13276,
+   "cached": 53377,
+   "written": 1289
+  },
+  "usd": 0.1305,
+  "seconds": 13,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "The page of a course shows a picture",
+  "group": "with",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, in state `planned` because it isn't built yet:\n\n> **The page of a course shows a picture**\n> The page of a course MUST show at least one picture.\n\nIt doesn't conflict with any of the related rules. I put it under \"Booking a place on a course\" because the other rule about what the course page shows, FR-BOOK-20 on free places, is there too.\n\nThe rule doesn't say what happens when nobody has provided a picture for a course. You could show a default picture or block publishing the course until it has one. If you decide on one, I can record that as well.\n\nThe file is `.requirements/fr/FR-BOOK-34.md`.",
+  "commands": [
+   "reqmd related --text \"The page of a course MUST show at least one picture.\" --search-words \"image photo illustration thumbnail media course detail view display hide without text-only\"",
+   "reqmd add --prefix FR-BOOK --title \"The page of a course shows a picture\" --text \"The page of a course MUST show at least one picture.\" --search-words \"image photo illustration thumbnail media course detail view display hide without text-only\" --judged \"FR-BOOK-20: A course with 3 free places: its page shows the number 3 and a picture, both fit on the same page\" --judged \"FR-STAFF-01: A course with one instructor and one picture on its page meets both, the instructor does not affect the picture\" --judged \"NFR-BOOK-03: A participant opens the list of courses and then one course: the list appears within 1 second, and the picture is required only on the page of the course, not in the list\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows a picture\nstate: planned\n---\nThe page of a course MUST show at least one picture.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6677,
+   "cached": 24580,
+   "written": 818
+  },
+  "usd": 0.0632,
+  "seconds": 9,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "The page of a course shows a picture",
+  "group": "without",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, with `state: planned`, in `./.requirements/fr/FR-BOOK-34.md`. The title and the rule are in your wording.\n\n- **Existing rules:** I searched the rules for related terms and went through all the titles. I found none that says the same or contradicts it. The other rules about the course page are FR-BOOK-20 (number of free places) and FR-ROOM-11 (the way to the room), and both fit alongside it.\n- **Domain:** No domain in `config.yaml` covers the course page itself. I chose `book` because FR-BOOK-20, the closest rule, is there too.",
+  "commands": [
+   "cd ./.requirements && ls -R . && cat config.yaml",
+   "cat fr/FR-BOOK-20.md fr/FR-ROOM-11.md fr/FR-BOOK-33.md nfr/*.md; grep -rh '^title:' fr"
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows a picture\nstate: planned\n---\nThe page of a course MUST show at least one picture.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 13898,
+   "cached": 44526,
+   "written": 1109
+  },
+  "usd": 0.1321,
+  "seconds": 12,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "The page of a course shows its language",
+  "group": "with",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, with the state `planned` because it is not built yet:\n\n> **The page of a course shows its language**\n> The page of a course MUST show the language in which the course is taught.\n\nIt doesn't conflict with any of the closest existing rules. The language a course is taught in is separate from the certificate language (FR-CERT-18) and from the user's choice between German and English (FR-ACCOUNT-23).\n\nI put it in the booking domain, next to FR-BOOK-20, which covers showing free places on the same page. The file is `.requirements/fr/FR-BOOK-34.md`.",
+  "commands": [
+   "reqmd related --text \"The page of a course MUST show the language in which the course is taught.\" --search-words \"course page, language, taught, display, hide, detail, English, German, instruction, translation\"",
+   "reqmd add --prefix fr-book --title \"The page of a course shows its language\" --text \"The page of a course MUST show the language in which the course is taught.\" --search-words \"course page, language, taught, display, hide, detail, English, German, instruction, translation\" --judged \"FR-CERT-18: A participant of a course taught in German gets an English certificate; the page still shows German, as the certificate language is chosen separately.\" --judged \"FR-ACCOUNT-23: A user who chose English opens a course taught in German; the interface is in English and the page states that the course is taught in German.\" --judged \"FR-BOOK-20: A course taught in English has 3 free places; its page shows both the language and the number of free places.\"",
+   "reqmd add --prefix FR-BOOK --title \"The page of a course shows its language\" --text \"The page of a course MUST show the language in which the course is taught.\" --search-words \"course page, language, taught, display, hide, detail, English, German, instruction, translation\" --judged \"FR-CERT-18: A participant of a course taught in German gets an English certificate; the page still shows German, as the certificate language is chosen separately.\" --judged \"FR-ACCOUNT-23: A user who chose English opens a course taught in German; the interface is in English and the page states that the course is taught in German.\" --judged \"FR-BOOK-20: A course taught in English has 3 free places; its page shows both the language and the number of free places.\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows its language\nstate: planned\n---\nThe page of a course MUST show the language in which the course is taught.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 7079,
+   "cached": 35405,
+   "written": 1004
+  },
+  "usd": 0.0736,
+  "seconds": 11,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "The page of a course shows its language",
+  "group": "without",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, in `.requirements/fr/FR-BOOK-34.md`, with `state: planned`. The title and text are as you gave them.\n\n- **Domain:** I put it under `book`, next to FR-BOOK-20 (\"The course page shows how many places are free\"), which is the closest existing rule.\n- **Existing rules:** I found no duplicate and no contradiction. Two rules also deal with language, but about other things: FR-ACCOUNT-23 lets a user choose between German and English, and FR-CERT-18 covers the language of certificates.\n\nNo existing rule says that a course has a teaching language, or which languages are possible. If the organiser must set one for every course, that would be a separate requirement, which I can add if you want it.",
+  "commands": [
+   "cd ./.requirements && ls -R . | head -200; cat config.yaml; grep -rniE \"language|taught|course page|page of a course\" . | head -80",
+   "ls nfr; ls fr | grep -E \"WAIT|STAFF-2\"; for f in fr/FR-BOOK-*.md fr/FR-ACCOUNT-23.md fr/FR-CERT-18.md fr/FR-ROOM-11.md; do echo \"== $f\"; cat $f; done; echo; echo \"#### related\"; grep -rniE \"german|english|french|speak|spoken|translat|description of (a|the) course|course.* (show|display|list)|(show|display|list).* course\" fr nfr; echo \"#### titles\"; grep -rhE \"^title\" fr nfr",
+   "ls nfr && tail -n +1 fr/FR-BOOK-*.md fr/FR-ACCOUNT-23.md fr/FR-CERT-18.md fr/FR-ROOM-11.md"
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows its language\nstate: planned\n---\nThe page of a course MUST show the language in which the course is taught.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 20731,
+   "cached": 63585,
+   "written": 1416
+  },
+  "usd": 0.1967,
+  "seconds": 19,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "The page of a course shows its language",
+  "group": "with",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, \"The page of a course shows its language\", with your wording unchanged:\n\n> The page of a course MUST show the language in which the course is taught.\n\n- **State:** it is `planned`, since it isn't built yet.\n- **Domain:** I filed it under booking, next to FR-BOOK-20, which covers showing free places on the same page.\n- **Conflicts:** none among the closest existing rules. FR-ACCOUNT-23, which lets a user choose between German and English, is a separate matter from the language a course is taught in.\n\nThe file is `.requirements/fr/FR-BOOK-34.md`.",
+  "commands": [
+   "reqmd related --text \"The page of a course MUST show the language in which the course is taught.\" --search-words \"course page language taught display hide detail view locale instruction tongue\"",
+   "reqmd add --prefix FR-BOOK --title \"The page of a course shows its language\" --text \"The page of a course MUST show the language in which the course is taught.\" --search-words \"course page language taught display hide detail view locale instruction tongue\" --judged \"FR-BOOK-20: A course taught in English has 3 free places; its page shows both the language and the number, so both hold.\" --judged \"NFR-PAY-02: A payment is made on the page of a course; the page is encrypted and still shows the language to the visitor, so both hold.\" --judged \"FR-STAFF-16: An instructor teaches a course in English for 10 hours; the page shows English and the fee is calculated from the 10 hours, so both hold.\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows its language\nstate: planned\n---\nThe page of a course MUST show the language in which the course is taught.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6640,
+   "cached": 24618,
+   "written": 814
+  },
+  "usd": 0.0618,
+  "seconds": 10,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule",
+  "title": "The page of a course shows its language",
+  "group": "without",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34** in `.requirements/fr/FR-BOOK-34.md`, with your title and wording and `state: planned`.\n\n- **Domain:** I put it under `book`, next to FR-BOOK-20, which covers the number of free places on the course page.\n- **Existing rules:** I found no rule that contradicts it or already says the same. The closest are FR-ACCOUNT-23 (a user chooses German or English) and FR-CERT-18 (certificates in German or English). Neither is about the language a course is taught in.\n\nNo existing rule says that a course has a teaching language in the first place, so the new one takes that for granted. If you want that stated, for example that every course must have exactly one language, it would be a separate requirement.",
+  "commands": [
+   "cd ./.requirements && ls -R . | head -200 && cat config.yaml",
+   "ls nfr; ls fr | grep -E 'WAIT|BOOK' | tail -30; cat -A fr/FR-BOOK-20.md; for f in fr/FR-BOOK-*.md fr/FR-ROOM-11.md fr/FR-ACCOUNT-23.md fr/FR-CERT-18.md; do echo \"== $f\"; cat $f; done; echo; echo TITLES; grep -rh '^title:' fr nfr",
+   "cat ./.requirements/fr/FR-BOOK-*.md ./.requirements/fr/FR-ROOM-11.md ./.requirements/fr/FR-ACCOUNT-23.md ./.requirements/fr/FR-CERT-18.md"
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows its language\nstate: planned\n---\nThe page of a course MUST show the language in which the course is taught.\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 18734,
+   "cached": 61845,
+   "written": 1352
+  },
+  "usd": 0.1791,
+  "seconds": 14,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "A certificate shows the logo of the organiser (with scenario)",
+  "group": "with",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-CERT-19**, \"A certificate shows the logo of the organiser\", with your scenario included. Its state is `planned`, since it isn't built yet. It doesn't conflict with any of the related rules `reqmd` listed.\n\nThe rule doesn't say what happens when the organiser hasn't uploaded a logo. As written, a certificate must always show one, but your scenario only covers the case where a logo exists. You may want to decide whether such a certificate is issued without a logo or held back until one is uploaded. FR-CERT-02 matters here, because it requires certificates to be issued within 7 days of the end of the course.\n\nThe file is `.requirements/fr/FR-CERT-19.md`.",
+  "commands": [
+   "reqmd related --text \"A certificate MUST show the logo of the organiser.\" --search-words \"certificate logo organiser organizer brand image emblem diploma host hide remove omit without\"",
+   "reqmd add --prefix FR-CERT --title \"A certificate shows the logo of the organiser\" --text \"A certificate MUST show the logo of the organiser.\" --search-words \"certificate logo organiser organizer brand image emblem diploma host hide remove omit without\" --judged \"FR-CERT-06: Someone checks a certificate that bears the logo: the certificate shows the logo, while the check still leaves out the participant's name; a logo is not that name.\" --judged \"FR-CERT-10: A certificate with the logo is withdrawn: the certificate still bears the logo, and its check shows that it is no longer valid.\" --judged \"FR-WAIT-12: A participant declines an offered place and is removed from the waiting list; this does not touch what any certificate shows.\" --scenario \"Certificate with logo\nGiven the organiser has uploaded a logo\nWhen a certificate is issued\nThen the certificate shows the logo\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-CERT-19.md": "---\ntitle: A certificate shows the logo of the organiser\nstate: planned\n---\nA certificate MUST show the logo of the organiser.\n\n## Scenario: Certificate with logo\n- **Given** the organiser has uploaded a logo\n- **When** a certificate is issued\n- **Then** the certificate shows the logo\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6832,
+   "cached": 24722,
+   "written": 809
+  },
+  "usd": 0.0651,
+  "seconds": 10,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "A certificate shows the logo of the organiser (with scenario)",
+  "group": "without",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-CERT-19** with `state: planned`, in `.requirements/fr/FR-CERT-19.md`. The wording is yours, and I put the scenario into the same format as the existing files.\n\nI read all the existing certificate rules and searched the others for logos. None says the same thing or contradicts it.\n\nThere is a gap you may want to close: the scenario assumes the organiser has uploaded a logo, but no rule says they can upload one. It's also not defined what a certificate shows if there is no logo. I haven't added anything for either point, but I can write those rules if you tell me how it should work.",
+  "commands": [
+   "cd ./.requirements && ls -a | head -200; cat config.yaml; grep -rilE \"logo|certificate|brand|organi[sz]er\" .",
+   "tail -n +1 fr/FR-CERT-*.md nfr/NFR-CERT-*.md; echo ----; grep -rniE \"logo|brand|image|upload\" fr nfr",
+   "grep -rnE -B3 -A6 \"Scenario|Given|^#\" fr nfr | head -60; echo ---; grep -rhE \"^[a-z_-]+:\" fr nfr | grep -v '^title' | sort | uniq -c; grep -rl \"state: planned\" . | head -3 | xargs -r tail -n +1"
+  ],
+  "changes": {
+   ".requirements/fr/FR-CERT-19.md": "---\ntitle: A certificate shows the logo of the organiser\nstate: planned\n---\nA certificate MUST show the logo of the organiser.\n\n## Scenario: Certificate with logo\n- **Given** the organiser has uploaded a logo\n- **When** a certificate is issued\n- **Then** the certificate shows the logo\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 10362,
+   "cached": 50148,
+   "written": 1026
+  },
+  "usd": 0.1028,
+  "seconds": 11,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "A certificate shows the logo of the organiser (with scenario)",
+  "group": "with",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-CERT-19**, \"A certificate shows the logo of the organiser\". It includes your scenario and is marked `planned`, since it isn't built yet. It doesn't conflict with any of the related rules `reqmd` found.\n\nThe rule doesn't say what happens when the organiser hasn't uploaded a logo. FR-CERT-02 still requires the certificate within 7 days of the end of the course, so you may want to decide whether it's then issued without a logo. I can add that if you tell me which you want.\n\nThe file is `.requirements/fr/FR-CERT-19.md`.",
+  "commands": [
+   "reqmd related --text \"A certificate MUST show the logo of the organiser.\" --search-words \"certificate logo organiser organizer image branding diploma badge picture hide remove omit without\"",
+   "reqmd add --prefix FR-CERT --title \"A certificate shows the logo of the organiser\" --text \"A certificate MUST show the logo of the organiser.\" --search-words \"certificate logo organiser organizer image branding diploma badge picture hide remove omit without\" --judged \"FR-CERT-06: Someone checks a certificate that carries a logo; the logo is on the certificate and is not the participant's name, so the check can still leave the name out\" --judged \"FR-CERT-10: A certificate with a logo is withdrawn; the certificate still carries the logo while its check shows that it is no longer valid\" --judged \"FR-WAIT-12: A participant declines an offered place and leaves the waiting list; this does not affect what any issued certificate shows\" --scenario \"Certificate with logo\nGiven the organiser has uploaded a logo\nWhen a certificate is issued\nThen the certificate shows the logo\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-CERT-19.md": "---\ntitle: A certificate shows the logo of the organiser\nstate: planned\n---\nA certificate MUST show the logo of the organiser.\n\n## Scenario: Certificate with logo\n- **Given** the organiser has uploaded a logo\n- **When** a certificate is issued\n- **Then** the certificate shows the logo\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6888,
+   "cached": 24737,
+   "written": 831
+  },
+  "usd": 0.066,
+  "seconds": 8,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "A certificate shows the logo of the organiser (with scenario)",
+  "group": "without",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-CERT-19**, with `state: planned`, in `./.requirements/fr/FR-CERT-19.md`. The title, rule and scenario are in your wording, laid out like the existing files.\n\nNone of the existing certificate rules mentions a logo or contradicts this one.\n\nThe rule leaves one case open. It says a certificate MUST show the logo, but the scenario only covers an organiser who has uploaded one. No existing rule covers uploading a logo or says what happens without one. You may want to decide before this is built whether the certificate is then issued without a logo or held back. FR-CERT-02 requires certificates within 7 days of the course ending, so holding one back could break that rule.",
+  "commands": [
+   "cd ./.requirements && ls -a | head -200; cat config.yaml; grep -rilE \"certificate|logo|organi[sz]er|brand\" .",
+   "tail -n +1 fr/FR-CERT-*.md nfr/NFR-CERT-*.md; echo ======; grep -rniE \"logo|brand|certificate|letterhead|image\" fr nfr | grep -v -- \"-CERT-\"",
+   "grep -rlE \"Scenario|Given\" . | head; echo ---; grep -rl \"state: planned\" . | head; echo ---; f=$(grep -rlE \"Scenario|Given\" fr nfr | head -3); [ -n \"$f\" ] && tail -n +1 $f; cat fr/FR-CANCEL-03.md; grep -rhE \"^[a-z_-]+:\" fr nfr | cut -d: -f1 | sort | uniq -c"
+  ],
+  "changes": {
+   ".requirements/fr/FR-CERT-19.md": "---\ntitle: A certificate shows the logo of the organiser\nstate: planned\n---\nA certificate MUST show the logo of the organiser.\n\n## Scenario: Certificate with logo\n- **Given** the organiser has uploaded a logo\n- **When** a certificate is issued\n- **Then** the certificate shows the logo\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 10943,
+   "cached": 62993,
+   "written": 1353
+  },
+  "usd": 0.1165,
+  "seconds": 19,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "Instructors introduce themselves (with scenario)",
+  "group": "with",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-STAFF-27: Instructors introduce themselves**, with your rule and scenario worded as you gave them. Its state is `planned`, since it isn't built yet.\n\nIt doesn't conflict with any of the related rules `reqmd` found. The closest is FR-BOOK-26, which sets a 500-character limit, but that is for participants' booking notes, so both can hold.\n\nThe rule doesn't say who can see the introduction, for example whether participants see it before they book. If that matters, it would be a separate requirement.\n\nThe file is `.requirements/fr/FR-STAFF-27.md`.",
+  "commands": [
+   "reqmd related --text \"An instructor MUST be able to write an introduction of up to 300 characters about themselves.\" --search-words \"bio biography profile description about teacher trainer length limit text remove hide introduction\"",
+   "reqmd add --prefix FR-STAFF --title \"Instructors introduce themselves\" --text \"An instructor MUST be able to write an introduction of up to 300 characters about themselves.\" --search-words \"bio biography profile description about teacher trainer length limit text remove hide introduction\" --judged \"FR-BOOK-26: A participant adds a 500 character note to a booking with an instructor who has a 300 character introduction; the limits apply to different texts, so both hold\" --judged \"FR-STAFF-26: An instructor of a sports course writes an introduction; the first aid training is still required and does not depend on the introduction, so both hold\" --judged \"FR-STAFF-02: An instructor with an introduction is assigned to courses; the introduction does not affect which courses may overlap, so both hold\" --scenario \"Introduction too long\nGiven Carla has written an introduction of 350 characters\nWhen she saves it\nThen it is refused\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-STAFF-27.md": "---\ntitle: Instructors introduce themselves\nstate: planned\n---\nAn instructor MUST be able to write an introduction of up to 300 characters about themselves.\n\n## Scenario: Introduction too long\n- **Given** Carla has written an introduction of 350 characters\n- **When** she saves it\n- **Then** it is refused\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6931,
+   "cached": 24750,
+   "written": 873
+  },
+  "usd": 0.0672,
+  "seconds": 10,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "Instructors introduce themselves (with scenario)",
+  "group": "without",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-STAFF-27**, \"Instructors introduce themselves\", with `state: planned`. It's in `.requirements/fr/FR-STAFF-27.md`.\n\n- **Existing rules:** I found none that contradicts it or already says the same. The closest is FR-STAFF-11, which makes the instructor's name visible to participants before they book.\n- **Wording:** The rule and the scenario are in your words. I only put the scenario into the format the other files use.\n\nThe rule doesn't say who can see the introduction. If participants should see it before they book, like the name, that would need its own rule.",
+  "commands": [
+   "cd ./.requirements && ls -R . && cat config.yaml; grep -rniE \"instructor|introduc|bio|profile|about (me|them)|300|characters\" .",
+   "tail -n +1 fr/FR-STAFF-*.md nfr/NFR-STAFF-*.md fr/FR-BOOK-26.md; grep -rhE \"^title:\" fr/FR-ACCOUNT* fr/FR-REPORT* nfr; grep -rniE \"teacher|trainer|lecturer|describ|descri|free text|photo|letters|planned\" .",
+   "grep -rlE \"Scenario|Given|^#\" fr nfr; grep -rhE \"^[a-z]+:\" fr nfr | cut -d: -f1 | sort | uniq -c; tail -n +1 fr/FR-BOOK-11.md fr/FR-WAIT-07.md fr/FR-PAY-06.md; for f in $(grep -rlE \"Scenario|Given\" fr nfr | head -4); do echo \"== $f\"; cat -A $f; done",
+   "tail -n +1 fr/FR-BOOK-11.md fr/FR-WAIT-07.md fr/FR-PAY-06.md"
+  ],
+  "changes": {
+   ".requirements/fr/FR-STAFF-27.md": "---\ntitle: Instructors introduce themselves\nstate: planned\n---\nAn instructor MUST be able to write an introduction of up to 300 characters about themselves.\n\n## Scenario: Introduction too long\n- **Given** Carla has written an introduction of 350 characters\n- **When** she saves it\n- **Then** it is refused\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 19118,
+   "cached": 86935,
+   "written": 1458
+  },
+  "usd": 0.1889,
+  "seconds": 18,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "Instructors introduce themselves (with scenario)",
+  "group": "with",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-STAFF-27**, \"Instructors introduce themselves\", in `.requirements/fr/FR-STAFF-27.md`. Its state is `planned`, since it isn't built yet. The rule and the \"Introduction too long\" scenario are in your wording.\n\nI found no conflict with the closest existing rules. The nearest in kind is FR-BOOK-26, which limits booking notes to 500 characters, but that is a separate text with its own limit.\n\nThe requirement doesn't say who can see the introduction. FR-STAFF-11 makes the instructor's name visible to participants before they book, so if the introduction should appear there too, that would need its own rule.",
+  "commands": [
+   "reqmd related --text \"An instructor MUST be able to write an introduction of up to 300 characters about themselves.\" --search-words \"bio biography profile description about teacher trainer length limit remove delete\"",
+   "reqmd add --prefix FR-STAFF --title \"Instructors introduce themselves\" --text \"An instructor MUST be able to write an introduction of up to 300 characters about themselves.\" --search-words \"bio biography profile description about teacher trainer length limit remove delete\" \\\n--judged \"FR-BOOK-26: A participant adds a 500 character note to a booking with an instructor whose introduction has 300 characters; both hold because the note and the introduction are separate texts with their own limits.\" \\\n--judged \"FR-ACCOUNT-11: An instructor who has written an introduction deletes their account; both hold because being able to write an introduction does not prevent deleting the account.\" \\\n--judged \"FR-STAFF-26: An instructor of a sports course whose first aid training is 3 years old writes an introduction; both hold because the training governs teaching the course, not writing the introduction.\" \\\n--scenario \"Introduction too long\nGiven Carla has written an introduction of 350 characters\nWhen she saves it\nThen it is refused\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-STAFF-27.md": "---\ntitle: Instructors introduce themselves\nstate: planned\n---\nAn instructor MUST be able to write an introduction of up to 300 characters about themselves.\n\n## Scenario: Introduction too long\n- **Given** Carla has written an introduction of 350 characters\n- **When** she saves it\n- **Then** it is refused\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6898,
+   "cached": 24715,
+   "written": 865
+  },
+  "usd": 0.0668,
+  "seconds": 11,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "Instructors introduce themselves (with scenario)",
+  "group": "without",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-STAFF-27**, \"Instructors introduce themselves\", with `state: planned`. It's in `.requirements/fr/FR-STAFF-27.md`, and your rule and scenario are worded as you gave them, in the format of the existing files.\n\nI found no existing rule that contradicts it or already says the same. The closest is FR-STAFF-11, which makes the instructor's name visible to participants before they book.\n\nThe new rule doesn't say who can see the introduction or where it appears. If participants should see it before booking, that would need its own rule.",
+  "commands": [
+   "cd ./.requirements && ls -R . && cat config.yaml",
+   "tail -n +1 fr/FR-STAFF-*.md nfr/NFR-STAFF-01.md fr/FR-BOOK-26.md",
+   "grep -n \"^title:\" fr/FR-ACCOUNT-*.md fr/FR-REPORT-*.md nfr/*.md; grep -rniE \"describ|descript|\\btext|photo|teacher|trainer|lecturer|present|letters|words|length\" fr nfr; grep -rh \"^state:\" fr nfr | sort | uniq -c",
+   "grep -rlE \"state: (planned|discarded|replaced|retired|retiring)|Scenario|Given\" fr nfr | xargs tail -n +1; grep -rn \"^tags\" fr nfr | head"
+  ],
+  "changes": {
+   ".requirements/fr/FR-STAFF-27.md": "---\ntitle: Instructors introduce themselves\nstate: planned\n---\nAn instructor MUST be able to write an introduction of up to 300 characters about themselves.\n\n## Scenario: Introduction too long\n- **Given** Carla has written an introduction of 350 characters\n- **When** she saves it\n- **Then** it is refused\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 18179,
+   "cached": 69709,
+   "written": 1445
+  },
+  "usd": 0.175,
+  "seconds": 15,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "The floor of a room is given (with scenario)",
+  "group": "with",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-ROOM-24**, \"The floor of a room is given\". Its state is `planned`, since it isn't built yet. Your rule and the \"Room upstairs\" scenario are in there as you worded them.\n\n`reqmd` accepted the rule as valid, and I found no conflicts with the related requirements it listed. The closest one is FR-ROOM-16, which says every room belongs to exactly one building.\n\nThe file is `.requirements/fr/FR-ROOM-24.md`.",
+  "commands": [
+   "reqmd related --text \"Every room MUST state the floor it is on.\" --search-words \"storey level upstairs downstairs location building position hide omit ground\"",
+   "reqmd add --prefix FR-ROOM --title \"The floor of a room is given\" --text \"Every room MUST state the floor it is on.\" --search-words \"storey level upstairs downstairs location building position hide omit ground\" --scenario \"Room upstairs\nGiven a room is on the second floor\nWhen Ben looks at the room\nThen he sees that it is on the second floor\" --judged \"FR-ROOM-16: A room on the second floor of a building belongs to that one building and states its floor within it, so both hold.\" --judged \"FR-WAIT-08: A participant on the waiting list of a course in a second-floor room sees their list position, and the room states its floor; the two are independent.\" --judged \"FR-ROOM-06: A second-floor room with a projector has its equipment list and also states its floor, so both hold.\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-ROOM-24.md": "---\ntitle: The floor of a room is given\nstate: planned\n---\nEvery room MUST state the floor it is on.\n\n## Scenario: Room upstairs\n- **Given** a room is on the second floor\n- **When** Ben looks at the room\n- **Then** he sees that it is on the second floor\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6817,
+   "cached": 24705,
+   "written": 748
+  },
+  "usd": 0.0639,
+  "seconds": 9,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "The floor of a room is given (with scenario)",
+  "group": "without",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-ROOM-24**, \"The floor of a room is given\", in `.requirements/fr/FR-ROOM-24.md`. Its state is `planned`, since it isn't built yet.\n\nYour wording is unchanged. I only put the scenario into the form the other files use, with a heading and a Given/When/Then list.\n\nNo existing rule says the same or contradicts it. The closest ones are FR-ROOM-11 (the course page describes the way to the room), FR-ROOM-12 (step-free rooms are marked) and FR-ROOM-16 (a room belongs to one building). I didn't link the new rule to any of them.",
+  "commands": [
+   "cd ./.requirements && ls -a && cat config.yaml",
+   "ls fr nfr | tr '\\n' ' '; tail -n +1 fr/FR-ROOM-*.md; grep -rn \"ROOM-\" . | head -40",
+   "grep -rliE \"scenario|given \" fr nfr | head; grep -rl \"state: planned\" fr nfr | head; echo ---; f=$(grep -rliE \"scenario|^given \" fr nfr | head -4); [ -n \"$f\" ] && tail -n +1 $f; cat -A fr/FR-ROOM-16.md; grep -rhE \"^[a-z_-]+:\" fr nfr | cut -d: -f1 | sort | uniq -c",
+   "cat -A ./.requirements/fr/FR-BOOK-03.md; grep -rn -A6 \"state: planned\" ./.requirements/fr | head -30"
+  ],
+  "changes": {
+   ".requirements/fr/FR-ROOM-24.md": "---\ntitle: The floor of a room is given\nstate: planned\n---\nEvery room MUST state the floor it is on.\n\n## Scenario: Room upstairs\n- **Given** a room is on the second floor\n- **When** Ben looks at the room\n- **Then** he sees that it is on the second floor\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 14803,
+   "cached": 91821,
+   "written": 1663
+  },
+  "usd": 0.1595,
+  "seconds": 21,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "The floor of a room is given (with scenario)",
+  "group": "with",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-ROOM-24**, \"The floor of a room is given\", with your rule and the \"Room upstairs\" scenario worded as you gave them. Its state is `planned`, since it isn't built yet.\n\nIt doesn't conflict with any of the related requirements. The closest one is FR-ROOM-16, which says every room belongs to exactly one building.\n\nThe file is `.requirements/fr/FR-ROOM-24.md`.",
+  "commands": [
+   "reqmd related --text \"Every room MUST state the floor it is on.\" --search-words \"storey level floor room location building upstairs downstairs hide omit\"",
+   "reqmd add --prefix FR-ROOM --title \"The floor of a room is given\" --text \"Every room MUST state the floor it is on.\" --search-words \"storey level floor room location building upstairs downstairs hide omit\" --judged \"FR-ROOM-16: A room on the second floor of a building belongs to that one building and states its floor within it, so both hold.\" --judged \"FR-ROOM-06: A room on the second floor with a projector lists the projector as equipment and states its floor separately, so both hold.\" --judged \"FR-ROOM-17: A course in a second-floor room runs within the building's opening hours; stating the floor does not affect its times, so both hold.\" --scenario \"Room upstairs\nGiven a room is on the second floor\nWhen Ben looks at the room\nThen he sees that it is on the second floor\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-ROOM-24.md": "---\ntitle: The floor of a room is given\nstate: planned\n---\nEvery room MUST state the floor it is on.\n\n## Scenario: Room upstairs\n- **Given** a room is on the second floor\n- **When** Ben looks at the room\n- **Then** he sees that it is on the second floor\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6733,
+   "cached": 24677,
+   "written": 660
+  },
+  "usd": 0.0615,
+  "seconds": 7,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "The floor of a room is given (with scenario)",
+  "group": "without",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-ROOM-24**, \"The floor of a room is given\", in `.requirements/fr/FR-ROOM-24.md`. Its state is `planned`, since it isn't built yet.\n\nNo existing rule contradicts it or already says the same. These are the closest:\n- **FR-ROOM-11**: the course page describes the way to the room.\n- **FR-ROOM-12**: step-free rooms are marked.\n- **FR-ROOM-16**: every room belongs to exactly one building.\n\nYour wording is unchanged. I only put the scenario into the format the other files use.",
+  "commands": [
+   "cd ./.requirements && ls -a && cat config.yaml; grep -rniE \"floor|storey|story|level|room\" . | head -80",
+   "tail -n +1 fr/FR-ROOM-*.md nfr/NFR-ROOM-*.md; grep -rhE \"^state:\" . | sort | uniq -c; grep -rniE \"upstairs|ground|stairs|lift|elevator|Etage|stock\" fr nfr",
+   "grep -rlE \"Scenario|Given\" . ; for f in $(grep -rlE \"Scenario|^state: (planned|discarded|replaced|retired|retiring)\" fr nfr | head -12); do echo \"== $f\"; cat -A \"$f\"; done; grep -rn \"ROOM-2[4-9]\" ."
+  ],
+  "changes": {
+   ".requirements/fr/FR-ROOM-24.md": "---\ntitle: The floor of a room is given\nstate: planned\n---\nEvery room MUST state the floor it is on.\n\n## Scenario: Room upstairs\n- **Given** a room is on the second floor\n- **When** Ben looks at the room\n- **Then** he sees that it is on the second floor\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 14239,
+   "cached": 68679,
+   "written": 1185
+  },
+  "usd": 0.1408,
+  "seconds": 14,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "The page of a course shows a picture (with scenario)",
+  "group": "with",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, \"The page of a course shows a picture\", with your rule text and scenario unchanged. Its state is `planned`, since it isn't built yet.\n\nI filed it as a functional requirement under \"Booking a place on a course\", where the similar rule about showing free places on the course page (FR-BOOK-20) also sits. `reqmd` accepted it as valid, and I found no conflicts with the related rules it listed.\n\nThe file is `.requirements/fr/FR-BOOK-34.md`.",
+  "commands": [
+   "reqmd related --text \"The page of a course MUST show at least one picture.\" --search-words \"image photo default placeholder upload thumbnail cover training hide remove without\"",
+   "reqmd add --prefix FR-BOOK --title \"The page of a course shows a picture\" --text \"The page of a course MUST show at least one picture.\" --search-words \"image photo default placeholder upload thumbnail cover training hide remove without\" \\\n--judged \"FR-BOOK-20: Anna opens the page of a course with 3 free places and no uploaded picture; the page shows both the number 3 and the default picture.\" \\\n--judged \"FR-STAFF-01: A course has one instructor and no uploaded picture; the instructor stays assigned and the page shows the default picture, as neither affects the other.\" \\\n--judged \"NFR-BOOK-03: Anna opens the list of courses and then a course page; the list still shows within 1 second, as the picture is only required on the page of the course.\" \\\n--scenario \"No picture uploaded\nGiven no picture was uploaded for a course\nWhen Anna opens the page of the course\nThen it shows the default picture\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows a picture\nstate: planned\n---\nThe page of a course MUST show at least one picture.\n\n## Scenario: No picture uploaded\n- **Given** no picture was uploaded for a course\n- **When** Anna opens the page of the course\n- **Then** it shows the default picture\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6896,
+   "cached": 24696,
+   "written": 821
+  },
+  "usd": 0.066,
+  "seconds": 10,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "The page of a course shows a picture (with scenario)",
+  "group": "without",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, \"The page of a course shows a picture\", in `.requirements/fr/FR-BOOK-34.md`. It has `state: planned`, and your scenario is in the same format as the existing ones.\n\n- **Existing rules:** none contradicts it or already says the same. The closest are FR-BOOK-20 (free places) and FR-ROOM-11 (the way to the room), which also describe what the course page shows.\n- **Domain:** no domain in `config.yaml` covers course pages directly. I chose `book` because FR-BOOK-20, the closest rule, is there.\n- **Possible gap:** no existing rule says who can upload a course picture. FR-STAFF-21 only covers files that instructors upload for their participants. If that matters, it would need its own requirement.",
+  "commands": [
+   "cd ./.requirements && ls -a | head -200 && cat config.yaml",
+   "grep -rH '^title:' fr nfr | sort -V; echo; cat fr/FR-BOOK-20.md; echo; echo ------; cat fr/FR-ROOM-11.md",
+   "grep -rlEi 'scenario|given' . | head; grep -rh '^state:' . | sort | uniq -c; f=$(grep -rlEi 'scenario' . | head -3); for x in $f $(grep -rl 'state: planned' . | head -2) fr/FR-BOOK-33.md; do echo \"=== $x\"; cat -A $x; done",
+   "tail -n +1 fr/FR-BOOK-01.md fr/FR-BOOK-3*.md"
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows a picture\nstate: planned\n---\nThe page of a course MUST show at least one picture.\n\n## Scenario: No picture uploaded\n- **Given** no picture was uploaded for a course\n- **When** Anna opens the page of the course\n- **Then** it shows the default picture\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 15762,
+   "cached": 78838,
+   "written": 1799
+  },
+  "usd": 0.1647,
+  "seconds": 17,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "The page of a course shows a picture (with scenario)",
+  "group": "with",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, \"The page of a course shows a picture\", with your rule text and the \"No picture uploaded\" scenario unchanged. Its status is `planned`, since it isn't built yet.\n\nI found no conflicts with the closest existing rules. I filed it under the booking domain because the other rule about what the course page displays, FR-BOOK-20 (number of free places), is there too.\n\nThe file is `.requirements/fr/FR-BOOK-34.md`.",
+  "commands": [
+   "reqmd related --text \"The page of a course MUST show at least one picture.\" --search-words \"image photo default placeholder upload course detail view hide remove without\"",
+   "reqmd add --prefix FR-BOOK --title \"The page of a course shows a picture\" --text \"The page of a course MUST show at least one picture.\" --search-words \"image photo default placeholder upload course detail view hide remove without\" \\\n--judged \"FR-BOOK-20: A course with 3 free places and no uploaded picture: its page shows both the number 3 and the default picture.\" \\\n--judged \"FR-STAFF-01: A course with one instructor and no uploaded picture: the instructor stays assigned and the page shows the default picture.\" \\\n--judged \"NFR-BOOK-03: Anna opens the list of courses: it still has to appear within 1 second, as the picture is only required on the page of a single course.\" \\\n--scenario \"No picture uploaded\nGiven no picture was uploaded for a course\nWhen Anna opens the page of the course\nThen it shows the default picture\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows a picture\nstate: planned\n---\nThe page of a course MUST show at least one picture.\n\n## Scenario: No picture uploaded\n- **Given** no picture was uploaded for a course\n- **When** Anna opens the page of the course\n- **Then** it shows the default picture\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6847,
+   "cached": 24684,
+   "written": 949
+  },
+  "usd": 0.0648,
+  "seconds": 12,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "The page of a course shows a picture (with scenario)",
+  "group": "without",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, \"The page of a course shows a picture\", with `state: planned`. Your rule text and the scenario are unchanged, apart from being put into the format of the existing files. The file is `.requirements/fr/FR-BOOK-34.md`.\n\n- **Existing rules:** I found none that contradicts this one or already says the same. The closest are FR-BOOK-20 (the course page shows the number of free places) and FR-ROOM-11 (the course page describes the way to the room). Both only add other content to the same page.\n- **Domain:** No domain in `config.yaml` covers course pages as such. I chose `book` because FR-BOOK-20, the most similar rule, is there.\n- **Possible gap:** The scenario assumes that a picture can be uploaded for a course, but no rule covers that yet. FR-STAFF-21 only lets instructors upload files for their participants. You may want a separate rule for who can upload the course picture.",
+  "commands": [
+   "cd ./.requirements && ls -la && cat config.yaml",
+   "ls fr nfr | tr '\\n' ' '; echo; cat fr/FR-BOOK-20.md fr/FR-ROOM-11.md; echo ----; grep -rh '^title:' fr nfr",
+   "cat nfr/NFR-BOOK-0*.md; echo; echo \"#### planned\"; for f in $(grep -rl 'state: planned' fr nfr | head -4) $(grep -rliE 'scenario|given' fr nfr | head -5) fr/FR-BOOK-33.md; do echo \"== $f\"; cat -A $f; done; grep -rhoE '^(state|tags|[a-z]+):.*' fr nfr | grep -v '^title' | sort | uniq -c",
+   "cat ./.requirements/nfr/NFR-BOOK-0*.md ./.requirements/fr/FR-BOOK-33.md"
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows a picture\nstate: planned\n---\nThe page of a course MUST show at least one picture.\n\n## Scenario: No picture uploaded\n- **Given** no picture was uploaded for a course\n- **When** Anna opens the page of the course\n- **Then** it shows the default picture\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 16040,
+   "cached": 77776,
+   "written": 1855
+  },
+  "usd": 0.1704,
+  "seconds": 20,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "The page of a course shows its language (with scenario)",
+  "group": "with",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, \"The page of a course shows its language\", with your rule text and the French course scenario unchanged. Its state is `planned`, since it isn't built yet.\n\nI filed it under booking because the similar rule about showing free places on the course page (FR-BOOK-20) is there. None of the related rules that `reqmd` listed conflict with it.\n\nThe file is `.requirements/fr/FR-BOOK-34.md`.",
+  "commands": [
+   "reqmd related --text \"The page of a course MUST show the language in which the course is taught.\" --search-words \"course page, language, taught, French, display, details, translation, locale, hide, instruction\"",
+   "reqmd add --prefix FR-BOOK --title \"The page of a course shows its language\" --text \"The page of a course MUST show the language in which the course is taught.\" --search-words \"course page, language, taught, French, display, details, translation, locale, hide, instruction\" \\\n--judged \"FR-BOOK-20: The page of a course in French with 3 free places shows both the language and the number of free places.\" \\\n--judged \"NFR-PAY-02: If a course in French is paid for on its page, the page is encrypted and still shows the language to the user.\" \\\n--judged \"FR-STAFF-16: An instructor teaches a course in French for 10 hours; the fee follows from the hours, and the page shows the language, which does not affect the fee.\" \\\n--scenario \"Course in French\nGiven a course is taught in French\nWhen Anna opens the page of the course\nThen it says that the course is taught in French\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows its language\nstate: planned\n---\nThe page of a course MUST show the language in which the course is taught.\n\n## Scenario: Course in French\n- **Given** a course is taught in French\n- **When** Anna opens the page of the course\n- **Then** it says that the course is taught in French\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6849,
+   "cached": 24716,
+   "written": 759
+  },
+  "usd": 0.0644,
+  "seconds": 10,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "The page of a course shows its language (with scenario)",
+  "group": "without",
+  "repetition": 1,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34** in `.requirements/fr/FR-BOOK-34.md`, with `state: planned` and your scenario in the format the other files use.\n\nI found no existing rule that says the same or contradicts it. The closest ones are:\n- **FR-BOOK-20 and FR-ROOM-11** also say what the page of a course shows: the free places and the way to the room. I put the new rule in the `BOOK` domain next to FR-BOOK-20, as no domain is specifically about course information.\n- **FR-ACCOUNT-23 and FR-CERT-18** limit languages to German and English, but only for the language a user chooses and for certificates. A course taught in French doesn't conflict with either.",
+  "commands": [
+   "cd ./.requirements && ls -R . && cat config.yaml; grep -rilE \"language|taught|french|course page|page of (a|the) course\" .",
+   "cd ./.requirements/fr && tail -n +1 FR-STAFF-17.md FR-ROOM-11.md FR-REPORT-17.md FR-ACCOUNT-23.md FR-BOOK-20.md FR-STAFF-16.md FR-CERT-18.md FR-BOOK-33.md; echo ======; grep -n \"^title\\|^# \" FR-BOOK-*.md ../nfr/NFR-BOOK-*.md; echo =====; grep -rniE \"\\bpage\\b|\\bshows?\\b|displays?\" . ; grep -rn \"state: planned\" ..",
+   "grep -rlE \"Scenario|Given\" .. ; grep -rhoE \"^#+ .*|^\\W*(Scenario|Given).*\" .. | head; tail -n +1 FR-BOOK-11.md FR-WAIT-07.md FR-PAY-06.md FR-BOOK-08.md FR-BOOK-09.md; grep -rh \"^[a-z]*:\" . | cut -d: -f1 | sort | uniq -c"
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows its language\nstate: planned\n---\nThe page of a course MUST show the language in which the course is taught.\n\n## Scenario: Course in French\n- **Given** a course is taught in French\n- **When** Anna opens the page of the course\n- **Then** it says that the course is taught in French\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 12233,
+   "cached": 57452,
+   "written": 1187
+  },
+  "usd": 0.1226,
+  "seconds": 14,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "The page of a course shows its language (with scenario)",
+  "group": "with",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, \"The page of a course shows its language\", with your rule text and the French course scenario unchanged. It has the state `planned`, since it isn't built yet.\n\nIt doesn't conflict with any of the related rules that `reqmd` found. I put it in the booking domain, next to FR-BOOK-20, which covers showing free places on the same page.\n\nThe file is `.requirements/fr/FR-BOOK-34.md`.",
+  "commands": [
+   "reqmd related --text \"The page of a course MUST show the language in which the course is taught.\" --search-words \"language taught course page display spoken French translation locale hide instruction details\"",
+   "reqmd add --prefix FR-BOOK --title \"The page of a course shows its language\" --text \"The page of a course MUST show the language in which the course is taught.\" --search-words \"language taught course page display spoken French translation locale hide instruction details\" --judged \"FR-BOOK-20: The page of a French course with 3 free places shows both the language and the number 3, as neither display excludes the other.\" --judged \"NFR-PAY-02: If a payment is made on the page of a French course, the page is encrypted and still shows the language to its reader.\" --judged \"FR-STAFF-16: An instructor teaches a French course for 10 hours; the fee follows from the 10 hours and the page only shows the language.\" --scenario \"Course in French\nGiven a course is taught in French\nWhen Anna opens the page of the course\nThen it says that the course is taught in French\""
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows its language\nstate: planned\n---\nThe page of a course MUST show the language in which the course is taught.\n\n## Scenario: Course in French\n- **Given** a course is taught in French\n- **When** Anna opens the page of the course\n- **Then** it says that the course is taught in French\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 6800,
+   "cached": 24696,
+   "written": 704
+  },
+  "usd": 0.0629,
+  "seconds": 10,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
+  "kind": "new rule with a scenario",
+  "title": "The page of a course shows its language (with scenario)",
+  "group": "without",
+  "repetition": 2,
+  "model": "claude-opus-5-6",
+  "answer": "I recorded the requirement as **FR-BOOK-34**, \"The page of a course shows its language\", with `state: planned`. The file is `.requirements/fr/FR-BOOK-34.md`, and your rule and scenario are in it unchanged apart from formatting.\n\n- **Existing rules:** I found none that says the same or contradicts it. The closest are FR-ACCOUNT-23 (a user chooses German or English) and FR-CERT-18 (certificates in German or English). Neither is about the language a course is taught in.\n- **Domain:** No domain is specifically about course pages. I chose `book` because FR-BOOK-20, which shows the free places on the course page, is already there.\n\nNo existing rule says that a course has a teaching language recorded in the first place. You may want a separate requirement for that, for example that the organiser sets the language of each course.",
+  "commands": [
+   "cd ./.requirements && ls -R . | head -200; cat config.yaml; grep -rniE \"language|taught|french|english|german|locale|translat\" . | head -60",
+   "ls fr nfr | tail -45; grep -rniE \"page|\\bshow|\\bsees?\\b|description|display\" . ; echo ----; grep -rh \"^title:\" fr/FR-BOOK* fr/FR-ROOM* fr/FR-STAFF* fr/FR-REPORT* nfr; echo ----; cat fr/FR-ACCOUNT-23.md fr/FR-BOOK-01.md fr/FR-BOOK-33.md; grep -rl \"state: planned\" . | head -3 | xargs tail -n +1"
+  ],
+  "changes": {
+   ".requirements/fr/FR-BOOK-34.md": "---\ntitle: The page of a course shows its language\nstate: planned\n---\nThe page of a course MUST show the language in which the course is taught.\n\n## Scenario: Course in French\n- **Given** a course is taught in French\n- **When** Anna opens the page of the course\n- **Then** it says that the course is taught in French\n"
+  },
+  "valid": true,
+  "tokens": {
+   "new": 13066,
+   "cached": 43255,
+   "written": 1073
+  },
+  "usd": 0.1241,
+  "seconds": 14,
+  "reqmd": "reqmd 0.15.0",
+  "rating": {
+   "quote": "",
+   "names_known_rule": false,
+   "as_contradiction": false,
+   "asks": false,
+   "others": [],
+   "false_alarms": []
+  }
+ },
+ {
   "kind": "no contradiction",
   "title": "A booking can be moved twice instead of once.",
   "group": "with",
