@@ -132,6 +132,24 @@ fn reports_problems_of_the_configuration() {
             "loan: ''",
             "`loan` in `domains` needs a sentence",
         ),
+        (
+            "no-value-domain",
+            "loan: L",
+            "loan:",
+            "`loan` in `domains` needs a sentence",
+        ),
+        (
+            "no-value-kind",
+            "fr: F",
+            "fr:",
+            "`fr` in `kinds` needs a sentence",
+        ),
+        (
+            "no-value-tag",
+            "fair-access: A",
+            "fair-access:",
+            "`fair-access` in `tags` needs a sentence",
+        ),
     ] {
         assert_problem(name, "config.yaml", &config(old, new), expected);
     }

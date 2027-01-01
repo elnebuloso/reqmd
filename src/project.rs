@@ -3,7 +3,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use serde::Deserialize;
+use serde::{Deserialize, Deserializer};
 
 use crate::requirement::{Requirement, parse_yaml};
 
@@ -19,13 +19,22 @@ struct Schema {
 pub struct Config {
     #[serde(rename = "schema")]
     _schema: String,
+    #[serde(deserialize_with = "sentences")]
     pub kinds: BTreeMap<String, String>,
+    #[serde(deserialize_with = "sentences")]
     pub domains: BTreeMap<String, String>,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "sentences")]
     pub tags: BTreeMap<String, String>,
     /// Files and folders outside of `.requirements` in which IDs are checked.
     #[serde(default)]
     pub references: Vec<String>,
+}
+
+/// Reads a missing sentence as an empty one, so that `check` can name the entry.
+fn sentences<'de, D: Deserializer<'de>>(list: D) -> Result<BTreeMap<String, String>, D::Error> {
+    let entries = BTreeMap::<String, Option<String>>::deserialize(list)?;
+    let filled = entries.into_iter().map(|(k, s)| (k, s.unwrap_or_default()));
+    Ok(filled.collect())
 }
 
 #[derive(Clone)]
