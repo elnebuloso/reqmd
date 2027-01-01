@@ -8,6 +8,9 @@ come from a made-up library.
 
 ## Find rules
 
+- `reqmd related --text "<the new rule>" --search-words "renew, prolong"` prints one line for each of the closest rules in force.
+  **Start with it before you write a rule or change behaviour**, no other search is needed. The search words are described below.
+  If you have run it already for this rule, do not run it again.
 - `reqmd list` shows all rules in force or planned, `--domain loan`, `--tag <tag>` and `--state retired` narrow it down, and
   `--full` prints them in full.
 - `reqmd show FR-LOAN-12` prints a rule with its relations from both sides.
@@ -15,7 +18,7 @@ come from a made-up library.
   `--search-words "renew, prolong"` also finds rules that use these words, as described below.
   Rules in force that name each other, in a relation or in the text, are always shown.
 
-Look for rules before you change behaviour. If the change goes against one, ask the user whether the rule changes too.
+If a change of behaviour goes against one, ask the user whether the rule changes too.
 
 ## Agree on domains first
 

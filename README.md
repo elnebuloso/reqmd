@@ -175,9 +175,17 @@ What the search covers and what it cannot notice: [docs/file-format.md](docs/fil
 
 ## Work with agents
 
-`reqmd init` also adds a short block to `AGENTS.md`. It tells agents to run `reqmd agent-instructions`, which explains how to
-find, write, change and check rules. The instructions are part of the tool, so they always fit the installed version. If your
-agent does not read `AGENTS.md`, point it to that file.
+`reqmd init` also adds a short block to `AGENTS.md`. It tells agents to check a new rule with one command first:
+
+```console
+$ reqmd related --text "A reader can extend a loan at any time." --search-words "renew, prolong, reserved"
+FR-LOAN-01 (active) A reader can extend a loan before it is due.
+FR-LOAN-02 (planned) A reader MUST NOT extend a loan while someone else has reserved the book.
+```
+
+Only to write a rule they also run `reqmd agent-instructions`, which explains how to write, change and check rules. The
+instructions are part of the tool, so they always fit the installed version. The block itself does not change with an update:
+run `reqmd init` again to renew it. If your agent does not read `AGENTS.md`, point it to that file.
 
 ## Commands
 
@@ -187,7 +195,7 @@ agent does not read `AGENTS.md`, point it to that file.
 | `reqmd agent-instructions` | Explain to a coding agent how to work with requirements |
 | `reqmd list` | List rules, by domain, tag or state; `--state active` leaves out rules that are `retiring` |
 | `reqmd show` | Print rules with their relations from both sides |
-| `reqmd related` | Find the rules about the same thing as a rule or a draft, with `--search-words` also in other words |
+| `reqmd related` | Find the rules about the same thing as a rule or a draft, with `--search-words` also in other words; `--text` takes a new rule without a file and prints one line per rule |
 | `reqmd create` | Add a rule once every related one is judged |
 | `reqmd replace` | Add a rule that takes the place of others |
 | `reqmd activate` | A planned rule is built, or one that is `retiring` stays after all |

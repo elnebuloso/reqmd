@@ -19,8 +19,15 @@ const END: &str = "<!-- REQMD GUIDELINES END -->";
 const GUIDELINES: &str = "
 ## Requirements
 
-The requirements of this project are in `.requirements` and managed with `reqmd`. Before you read, write or change
-one, or change behaviour that one could describe, run `reqmd agent-instructions` and follow it.
+The requirements of this project are in `.requirements` and managed with `reqmd`. Before you write or change one, or change
+behaviour that one could describe, run this as your first step:
+
+```sh
+reqmd related --text \"<the new rule>\" --search-words \"<5 to 10 other words for the same things, and the opposite action>\"
+```
+
+It prints the closest rules in force, no other search is needed. If one contradicts the new rule, write nothing and ask the
+user which of the two holds. Otherwise run `reqmd agent-instructions` and follow it to write the rule.
 ";
 
 /// Sets up the project in `folder` and leaves alone what is there already.

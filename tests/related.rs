@@ -170,3 +170,30 @@ fn search_words_find_rules_that_use_other_words() {
     assert!(run.stdout.contains("best first: 1 "), "{}", run.stdout);
     assert!(run.stdout.contains("FR-USER-01  "), "{}", run.stdout);
 }
+
+#[test]
+fn a_rule_given_as_text_prints_one_line_per_related_rule() {
+    let library = Library::new("related-as-text");
+    library.write(
+        "fr/FR-USER-07.md",
+        "---\ntitle: T\nstate: planned\n---\nZebras graze\non the lawn.\n\n## Scenario: S\n- **Given** a\n- **When** b\n- **Then** c\n",
+    );
+    let text = ["related", "--text", "Zebras sleep, unlike FR-USER-01."];
+    let run = library.run(&text);
+    assert_eq!(
+        run.stdout,
+        "FR-USER-07 (planned) Zebras graze on the lawn.\nFR-USER-01 (active) A reader has one account.\n"
+    );
+    let run = library.run(&["related", "--text", "Dogs", "--search-words", "graze"]);
+    assert!(run.stdout.starts_with("FR-USER-07 "), "{}", run.stdout);
+    let run = library.run(&["related", "--text", "Dogs"]);
+    assert_eq!(run.stdout, "no related rules\n");
+}
+
+#[test]
+fn a_rule_is_given_either_by_name_or_as_text() {
+    let library = Library::new("related-either");
+    assert!(!library.run(&["related"]).success);
+    let both = ["related", "FR-LOAN-03", "--text", "Zebras"];
+    assert!(!library.run(&both).success);
+}

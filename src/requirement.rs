@@ -100,9 +100,10 @@ impl FromStr for Prefix {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, ValueEnum)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize, ValueEnum)]
 #[serde(rename_all = "lowercase")]
 pub enum State {
+    #[default]
     Planned,
     Active,
     Retiring,
@@ -143,7 +144,7 @@ pub struct Relations {
     pub uses: Vec<Id>,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Header {
     pub title: String,
@@ -223,6 +224,12 @@ impl Requirement {
             others.map(move |(_, id)| (field, id))
         })
         .collect()
+    }
+
+    /// The text up to the first heading, on one line.
+    pub fn rule(&self) -> String {
+        let rule = self.text.split("\n## ").next().unwrap_or_default();
+        rule.split_whitespace().collect::<Vec<_>>().join(" ")
     }
 
     fn others_in(&self, text: &str) -> Vec<(usize, Id)> {

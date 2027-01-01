@@ -16,7 +16,7 @@ use clap::{Args, Parser, Subcommand};
 
 use project::Project;
 use related::Related;
-use requirement::{Id, Prefix, Requirement, State, read_draft};
+use requirement::{Header, Id, Prefix, Requirement, State, read_draft};
 
 // The release build passes the version in, so no release has to change Cargo.toml.
 const VERSION: &str = match option_env!("REQMD_VERSION") {
@@ -70,7 +70,11 @@ enum ProjectCommand {
     /// Print the 20 rules in force that share the most telling words with a rule, and those linked to it or named in the text
     Related {
         /// An ID such as FR-LOAN-12, or a file such as draft.md with a rule that has no ID yet
-        rule: String,
+        #[arg(required_unless_present = "text", conflicts_with = "text")]
+        rule: Option<String>,
+        /// A new rule as text instead of a file, prints only one line per related rule
+        #[arg(long)]
+        text: Option<String>,
         /// Other names for the things in the rule, such as "voucher, cash, payout"
         #[arg(long, value_name = "WORDS", value_parser = search_words)]
         search_words: Option<String>,
@@ -197,8 +201,16 @@ fn run_in_project(command: ProjectCommand, mut project: Project) -> Result<Outpu
             replaced_reason,
         } => change::discard(&project, &id, &reason, replaced_reason.as_deref())?,
         ProjectCommand::List(args) => list(&project, &args)?,
-        ProjectCommand::Related { rule, search_words } => {
-            related(&project, &rule, search_words.as_deref().unwrap_or_default())?
+        ProjectCommand::Related {
+            rule,
+            text,
+            search_words,
+        } => {
+            let search_words = search_words.unwrap_or_default();
+            match text {
+                Some(text) => related_to_text(&project, &text, &search_words),
+                None => related(&project, &rule.unwrap_or_default(), &search_words)?,
+            }
         }
         ProjectCommand::Replace { args, reason } => {
             create::replace(&project, &args, reason.as_deref())?
@@ -330,6 +342,23 @@ fn related(project: &Project, rule: &str, search_words: &str) -> Result<Output, 
         text: render_related(project, &related),
         problems,
     })
+}
+
+/// Short, as an agent reads it before every new rule.
+fn related_to_text(project: &Project, text: &str, search_words: &str) -> Output {
+    let related = related::find(project, None, &Header::default(), text, search_words, &[]);
+    let rules = related.matches.iter().chain(&related.neighbours);
+    let lines: String = rules
+        .map(|r| format!("{} ({}) {}\n", r.id, r.header.state, r.rule()))
+        .collect();
+    Output {
+        text: if lines.is_empty() {
+            "no related rules\n".to_string()
+        } else {
+            lines
+        },
+        problems: Vec::new(),
+    }
 }
 
 fn render_related(project: &Project, related: &Related) -> String {
