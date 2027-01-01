@@ -478,7 +478,7 @@ What a run uses on average:
 def report(_):
     cases = {case["title"]: case for case in read_cases()}
     runs = [r for r in load_runs() if "rating" in r]
-    versions = ", ".join(sorted({r["reqmd"] for r in runs}))
+    versions = ", ".join(sorted({r["reqmd"] for r in runs if r["group"] == "with"}))
     text = f"""# Results of the agents
 
 Written by `tests/agents/measure.py report`, do not edit. {len(runs)} runs, `{MODEL}`, {versions}.
