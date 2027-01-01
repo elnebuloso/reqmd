@@ -1,0 +1,32 @@
+# Measuring the search
+
+`reqmd related` has to show the rules a new one could contradict, and a rule it does not show is easily overlooked. Here it is
+measured how well that works. The rules are about a made-up course booking, so everybody can repeat the measurement.
+
+- `.requirements/`: 230 rules. Try it yourself in this folder, for example with `reqmd related FR-CANCEL-01`.
+- `drafts.yaml`: drafts of new rules, and for each the rules in force that should be shown because they contradict the draft, say
+  the same or are the rule it makes an exception to.
+- `results.md`: at which place the expected rules appear.
+
+## Run it
+
+```sh
+make search
+```
+
+The same version always gives the same result. `make test` fails if the result is no longer the one in `results.md`. Then run
+`make search`, look at the diff and commit it only if the change is wanted.
+
+## Keep it honest
+
+- Write down what you expect before you measure. Correct an expectation only if it is wrong, never because the search misses it.
+- Drafts with `held_back: true` are only counted in the totals. Do not look at their single places to improve the search. If the
+  other drafts get better and these do not, the search was only tuned to the drafts.
+- New rules and drafts change the numbers. Commit them apart from changes to the search, so that results stay comparable.
+
+## What it does not show
+
+- Whether an agent recognises a contradiction that is shown to it.
+- False alarms: `related` always shows up to 20 rules, also for a draft that fits none.
+- How it works for other projects and languages. The rules are in English, made up, and the drafts with other words avoid the
+  words of the rules on purpose.

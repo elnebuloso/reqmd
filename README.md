@@ -43,6 +43,10 @@ contradiction that is none. Without `reqmd` they had the same files and a short 
 **You cannot check these numbers yourself:** the rules come from a private project and are not public. It was also only one
 project and one model. [More about the measurement](.backlog/decisions/Build-a-requirements-tool-of-our-own.md)
 
+What you can repeat is how well the search finds the rules that matter, with `make search` and a made-up set of 230 rules. It
+finds rules that use the same words reliably, but most rules that say it in other words are missed. So use the same term for the
+same thing. [Results](tests/search/results.md) · [How it is measured](tests/search/README.md)
+
 - **Plain files:** one Markdown file per rule, versioned in Git, readable without the tool.
 - **Made for agents:** `reqmd init` tells them in `AGENTS.md` how to find, write and change rules.
 - **Fits into a CI:** `reqmd check` reports broken files, and tests or code that name a rule that no longer holds.

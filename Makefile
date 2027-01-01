@@ -1,4 +1,4 @@
-.PHONY: help build test lint dist
+.PHONY: help build test search lint dist
 
 help: ## List available targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-8s %s\n", $$1, $$2}'
@@ -9,6 +9,10 @@ build: ## Build the debug binary
 test: ## Run all tests
 	cargo test
 	scripts/test-install.sh
+
+search: ## Measure how well related rules are found, writes tests/search/results.md
+	UPDATE_SEARCH_RESULTS=1 cargo test --test search
+	git diff --stat -- tests/search/results.md
 
 lint: ## Check formatting and lint rules
 	cargo fmt --check

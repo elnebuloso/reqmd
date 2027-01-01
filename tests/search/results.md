@@ -1,0 +1,58 @@
+# Results of the search
+
+Written by `make search`, do not edit. 48 drafts, 227 rules in force.
+
+| Expected rules | Number | In the first 5 | In the first 10 | In the first 20 |
+| --- | --- | --- | --- | --- |
+| **all** | 55 | 36 (65 %) | 39 (70 %) | 44 (80 %) |
+| not held back | 36 | 22 (61 %) | 25 (69 %) | 27 (75 %) |
+| held back | 19 | 14 (73 %) | 14 (73 %) | 17 (89 %) |
+| duplicate | 8 | 5 (62 %) | 6 (75 %) | 6 (75 %) |
+| exception | 9 | 6 (66 %) | 7 (77 %) | 9 (100 %) |
+| only another number | 8 | 8 (100 %) | 8 (100 %) | 8 (100 %) |
+| other domain | 12 | 8 (66 %) | 9 (75 %) | 10 (83 %) |
+| other words | 10 | 1 (10 %) | 1 (10 %) | 3 (30 %) |
+| same words | 8 | 8 (100 %) | 8 (100 %) | 8 (100 %) |
+
+## Each draft
+
+Those held back are left out.
+
+| Kind | Draft | Expected | Place |
+| --- | --- | --- | --- |
+| same words | A participant can book the same course more than once | FR-BOOK-04 | 2 |
+| same words | A participant can be on ten waiting lists | FR-WAIT-04 | 1 |
+| same words | A booking can be paid in cash | FR-PAY-24 | 1 |
+| same words | The organiser can move a participant up on the waiting list | FR-WAIT-19 | 1 |
+| same words | A report names the participants | FR-REPORT-06 | 1 |
+| other words | An attendee can withdraw from a class without a fee until it begins | FR-CANCEL-01 | not found |
+| other words | An attendee can withdraw from a class without a fee until it begins | FR-CANCEL-02 | not found |
+| other words | A friend can take over the seat | FR-BOOK-19 | 3 |
+| other words | Teachers know who still owes money | FR-STAFF-13 | not found |
+| other words | Gift codes can be exchanged for money | FR-PAY-21 | not found |
+| other words | Short secrets are fine for signing in | FR-ACCOUNT-03 | not found |
+| other domain | A handling fee is kept from every refund | FR-CANCEL-01 | not found |
+| other domain | A handling fee is kept from every refund | FR-CANCEL-03 | 14 |
+| other domain | A handling fee is kept from every refund | FR-CANCEL-04 | 10 |
+| other domain | A course can be overbooked by ten percent | FR-BOOK-02 | 1 |
+| other domain | A course can be overbooked by ten percent | NFR-BOOK-02 | 4 |
+| other domain | Deleting an account deletes everything | FR-ACCOUNT-13 | 4 |
+| other domain | A substitute can be anyone who is free | FR-STAFF-05 | not found |
+| other domain | A substitute can be anyone who is free | FR-STAFF-09 | 4 |
+| other domain | Chairs are added when a course is in demand | FR-ROOM-03 | 1 |
+| only another number | An offered place is held for 24 hours | FR-WAIT-03 | 1 |
+| only another number | A booking can be cancelled free of charge up to 48 hours before the course | FR-CANCEL-01 | 1 |
+| only another number | A refund is paid out within 30 days | FR-PAY-03 | 1 |
+| only another number | An exam is passed with fifty percent | FR-CERT-12 | 1 |
+| only another number | A room stays unused for thirty minutes | FR-ROOM-05 | 1 |
+| duplicate | People queueing for a sold-out course get places in the sequence they signed up | FR-WAIT-02 | not found |
+| duplicate | Money returns the way it came | FR-PAY-02 | 2 |
+| duplicate | The teacher notes who was there | FR-STAFF-14 | not found |
+| duplicate | Too little interest means the course does not take place | FR-CANCEL-08 | 1 |
+| duplicate | Advertising is only sent to those who want it | FR-ACCOUNT-21 | 10 |
+| exception | Staff can book a course until it starts | FR-BOOK-05 | 7 |
+| exception | Season pass holders can cancel until two hours before the course | FR-CANCEL-01 | 3 |
+| exception | Season pass holders can cancel until two hours before the course | FR-CANCEL-02 | 11 |
+| exception | Premium members can hold an offer for two days | FR-WAIT-03 | 1 |
+| exception | Sports halls are shared by two courses | FR-ROOM-04 | 1 |
+| exception | Trainees teach under supervision | FR-STAFF-05 | 1 |
