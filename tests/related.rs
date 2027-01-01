@@ -117,15 +117,18 @@ fn a_link_of_a_draft_to_an_unknown_rule_is_reported() {
 }
 
 #[test]
-fn at_most_20_matches_are_shown() {
+fn at_most_20_matches_are_shown_in_full_and_30_in_short() {
     let library = Library::new("related-limit");
-    for number in 10..35 {
+    for number in 10..45 {
         library.write(&format!("fr/FR-USER-{number}.md"), &rule("Dogs bark", ""));
     }
     let run = library.run(&["related", "FR-USER-10"]);
     let (matches, _) = ids(&run);
     assert_eq!(matches.len(), 20);
     assert_eq!((matches[0], matches[19]), ("FR-USER-11", "FR-USER-30"));
+    let run = library.run(&["related", "--text", "Dogs bark"]);
+    let (lines, _) = run.stdout.split_once("\n\n").unwrap();
+    assert_eq!(lines.lines().count(), 30);
 }
 
 #[test]

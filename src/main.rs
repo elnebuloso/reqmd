@@ -70,12 +70,12 @@ enum ProjectCommand {
     },
     /// List requirements, one line each
     List(ListArgs),
-    /// Print the 20 rules in force that share the most telling words with a rule, and those linked to it or named in the text
+    /// Print the 20 rules in force that share the most telling words with a rule, and those linked to it or named in it
     Related {
         /// An ID such as FR-LOAN-12, or a file such as draft.md with a rule that has no ID yet
         #[arg(required_unless_present = "text", conflicts_with = "text")]
         rule: Option<String>,
-        /// A new rule as text instead of a file, prints only one line per related rule
+        /// A new rule as text instead of a file, prints one line for each of the 30 closest rules
         #[arg(long)]
         text: Option<String>,
         /// Other names for the things in the rule, such as "voucher, cash, payout"
@@ -366,7 +366,15 @@ fn related(project: &Project, rule: &str, search_words: &str) -> Result<Output, 
 
     let mut problems = Vec::new();
     let related = if let Some(r) = existing {
-        related::find(project, Some(&r.id), &r.header, &r.text, search_words, &[])
+        related::find(
+            project,
+            Some(&r.id),
+            &r.header,
+            &r.text,
+            search_words,
+            &[],
+            related::FULL,
+        )
     } else {
         let (header, text) = read_draft(Path::new(rule)).map_err(|e| format!("{rule}: {e}"))?;
         for id in header.links() {
@@ -374,7 +382,15 @@ fn related(project: &Project, rule: &str, search_words: &str) -> Result<Output, 
                 problems.push(format!("{rule}: {id} not found"));
             }
         }
-        related::find(project, None, &header, &text, search_words, &[])
+        related::find(
+            project,
+            None,
+            &header,
+            &text,
+            search_words,
+            &[],
+            related::FULL,
+        )
     };
     Ok(Output {
         text: render_related(project, &related),
@@ -398,7 +414,15 @@ Then <...>\"          an example, more steps start with And
 
 /// Short, as an agent reads it before every new rule.
 fn related_to_text(project: &Project, text: &str, search_words: &str) -> Output {
-    let related = related::find(project, None, &Header::default(), text, search_words, &[]);
+    let related = related::find(
+        project,
+        None,
+        &Header::default(),
+        text,
+        search_words,
+        &[],
+        related::SHORT,
+    );
     let rules = related.matches.iter().chain(&related.neighbours);
     let mut lines: String = rules.map(|rule| render_short(rule)).collect();
     if lines.is_empty() {

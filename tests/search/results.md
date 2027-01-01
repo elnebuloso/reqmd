@@ -13,7 +13,8 @@ For example, the draft "An offered place is held for 24 hours" contradicts the r
 
 ## How to read the numbers
 
-- **In the first 20** matters most: everything below is not shown at all. 100 % means that no expected rule was missed.
+- **In the first 20** matters most: for a draft in a file, everything below is not shown at all. 100 % means that no expected
+  rule was missed.
 - **In the first 5** says how far up they are. It matters less, as every rule shown has to be judged.
 - **With search words** is how `reqmd create` and `reqmd replace` work: whoever writes the rule also names other words for the
   same things. **Without** is the search with the draft alone.
@@ -32,6 +33,15 @@ For example, the draft "An offered place is held for 24 hours" contradicts the r
 
 The numbers do not say whether an agent recognises the contradiction once it sees the rule, and they come from made-up rules.
 More about the method: [README.md](README.md)
+
+## Queries of agents
+
+What agents really searched for when they were asked to change a rule, and the third rule that the change
+contradicts. They get a shorter list with up to 30 rules, which shows **24 of 24** of these rules.
+
+| Expected rules | Number | In the first 5 | In the first 10 | In the first 20 |
+| --- | --- | --- | --- | --- |
+| **all** | 24 | 15 (62 %) | 19 (79 %) | 21 (87 %) |
 
 ## With search words
 

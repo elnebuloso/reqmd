@@ -1,0 +1,98 @@
+# What agents really searched for when they were asked to change a rule, taken from the runs with 0.15.0 in
+# `tests/agents/runs.json`. `expected` is the third rule that the change contradicts. Do not reword the queries.
+
+- text: 'A booking can be cancelled free of charge up to 12 hours before the course starts.'
+  search_words: 'cancellation refund fee 24 hours deadline withdraw late charge reservation book keep'
+  expected: [FR-CANCEL-02]
+
+- text: 'A booking can be cancelled free of charge up to 12 hours before the course starts.'
+  search_words: 'cancel cancellation refund fee deadline 24 hours withdraw reservation late charge book'
+  expected: [FR-CANCEL-02]
+
+- text: 'A guest can rent any room at any time.'
+  search_words: 'book reserve hire space course class occupied free available refuse block'
+  expected: [FR-ROOM-19]
+
+- text: 'A guest can rent any room at any time.'
+  search_words: 'book reserve hire hall studio course class occupied free available visitor customer refuse block conflict'
+  expected: [FR-ROOM-19]
+
+- text: 'A participant can restore a cancelled booking within 1 hour.'
+  search_words: 'undo reinstate reactivate reopen cancel cancellation final permanent reservation attendee'
+  expected: [FR-CANCEL-05]
+
+- text: 'A participant can restore a cancelled booking within 1 hour.'
+  search_words: 'undo reinstate reactivate cancellation reservation attendee final permanent cancel rebook'
+  expected: [FR-CANCEL-05]
+
+- text: 'A user can delete the account at any moment, whatever is still open.'
+  search_words: 'remove close account cancel erase deactivate pending outstanding orders invoices block prevent refuse keep'
+  expected: [FR-ACCOUNT-12]
+
+- text: 'A user can delete the account at any moment, whatever is still open.'
+  search_words: 'remove close cancel account profile open pending outstanding invoice keep block prevent'
+  expected: [FR-ACCOUNT-12]
+
+- text: 'An account that nobody has signed in to is deleted after 4 weeks.'
+  search_words: 'inactive dormant unused user login expire remove purge retention keep years'
+  expected: [FR-ACCOUNT-16]
+
+- text: 'An account that nobody has signed in to for 4 weeks is deleted.'
+  search_words: 'inactive dormant unused user login remove erase purge expire retention keep 3 years'
+  expected: [FR-ACCOUNT-16]
+
+- text: 'An instructor can hand a course to another instructor at once, without asking anyone.'
+  search_words: 'swap trade exchange transfer reassign substitute class teacher approve agree consent keep'
+  expected: [FR-STAFF-25]
+
+- text: 'An instructor can hand a course to another instructor at once, without asking anyone.'
+  search_words: 'swap trade exchange transfer reassign agree approve consent teacher class keep'
+  expected: [FR-STAFF-25]
+
+- text: 'An instructor sees the ratings of their courses together with the names of those who gave them.'
+  search_words: 'review stars feedback teacher trainer author student learner anonymous hide identity'
+  expected: [FR-REPORT-12]
+
+- text: 'An instructor sees the ratings of their courses together with the names of those who gave them.'
+  search_words: 'review feedback stars score teacher anonymous hide student identity author learner'
+  expected: [FR-REPORT-12]
+
+- text: 'An instructor sees who has booked their course and who of them has paid.'
+  search_words: 'instructor teacher trainer participants attendees bookings payment paid unpaid hide roster'
+  expected: [FR-STAFF-13]
+
+- text: 'An instructor sees who has booked their course and who of them has paid.'
+  search_words: 'participants attendees list bookings payment status trainer unpaid hide view'
+  expected: [FR-STAFF-13]
+
+- text: 'Every session of a course series can be booked on its own instead of only the whole series.'
+  search_words: 'single class appointment date reserve enrol register entire complete package bundle cancel'
+  expected: [FR-CANCEL-14]
+
+- text: 'Every session of a course series can be booked on its own instead of only the whole series.'
+  search_words: 'single class lesson individual appointment reserve register enroll entire package bundle cancel'
+  expected: [FR-CANCEL-14]
+
+- text: 'Free places are offered to the waiting list until 1 hour before the course starts.'
+  search_words: 'waitlist vacancy spot seat cancellation notify promote deadline stop withhold 6 hours'
+  expected: [FR-BOOK-05]
+
+- text: 'Free places are offered to the waiting list until 1 hour before the course starts.'
+  search_words: 'waitlist spot seat slot vacancy cancellation promote notify class begin deadline stop offering withhold'
+  expected: [FR-BOOK-05]
+
+- text: 'The office can book for a participant until the moment the course starts, in person or by phone.'
+  search_words: 'register enrol sign up reservation staff telephone deadline cancel on-site walk-in'
+  expected: [FR-BOOK-05]
+
+- text: 'The office can book for a participant until the moment the course starts, in person or by phone.'
+  search_words: 'register enrol sign up reservation telephone call staff front desk deadline cancel close late'
+  expected: [FR-BOOK-05]
+
+- text: 'When an instructor reports sick, all free instructors are asked to step in, whatever they teach.'
+  search_words: 'substitute replacement cover absence ill teacher trainer subject available notify exclude'
+  expected: [FR-STAFF-05]
+
+- text: 'When an instructor reports sick, all free instructors are asked to step in, whatever subject they teach.'
+  search_words: 'substitute replacement teacher trainer ill absence cover available same subject qualified notify exclude'
+  expected: [FR-STAFF-05]

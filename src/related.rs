@@ -5,7 +5,10 @@ use rust_stemmers::{Algorithm, Stemmer};
 use crate::project::Project;
 use crate::requirement::{Header, Id, Requirement, refers_to};
 
-const MAX_MATCHES: usize = 20;
+/// How many matches are shown in full, each of which has to be judged for `create`.
+pub const FULL: usize = 20;
+/// How many matches are shown with one line each.
+pub const SHORT: usize = 30;
 
 pub struct Related<'a> {
     /// Best first.
@@ -15,7 +18,7 @@ pub struct Related<'a> {
 }
 
 /// Finds the rules in force about the same thing, except those to `leave_out`. `id` is missing for a draft.
-/// `search_words` are other names for what the rule is about.
+/// `search_words` are other names for what the rule is about, `most` is the highest number of matches.
 pub fn find<'a>(
     project: &'a Project,
     id: Option<&Id>,
@@ -23,6 +26,7 @@ pub fn find<'a>(
     text: &str,
     search_words: &str,
     leave_out: &[Id],
+    most: usize,
 ) -> Related<'a> {
     let others: Vec<&Requirement> = project
         .requirements
@@ -37,7 +41,7 @@ pub fn find<'a>(
     let matches: Vec<&Requirement> =
         rank(&format!("{} {text} {search_words}", header.title), &texts)
             .into_iter()
-            .take(MAX_MATCHES)
+            .take(most)
             .map(|index| others[index])
             .collect();
 

@@ -94,6 +94,7 @@ pub fn add(project: &Project, args: &AddArgs) -> Result<Output, String> {
         &args.text,
         &args.search_words,
         &args.replaces,
+        related::SHORT,
     );
     let is_judged = |rule: &Requirement| {
         let mut judged = args.judged.iter();
@@ -251,6 +252,7 @@ fn write_if_judged(
         &draft.rule.text,
         &args.search_words,
         &header.replaces,
+        related::FULL,
     );
     let to_judge: Vec<&Requirement> = related
         .matches

@@ -9,6 +9,8 @@ measured how well that works. The rules are about a made-up course booking, so e
 - `search_words` in `drafts.yaml`: what an agent passes to `--search-words`. An agent named them for each draft in January 2027.
   It saw only the drafts and `config.yaml`, neither the rules nor the expectations. Of two agents tried, the one with the weaker
   result was taken.
+- `queries.yaml`: what agents really searched for in the [measurement of the agents](../agents/README.md), and the rule they had
+  to find.
 - `results.md`: at which place the expected rules appear, with and without the search words.
 
 ## Run it
@@ -35,6 +37,6 @@ not fit their text were changed. No person has checked the expectations yet.
 ## What it does not show
 
 - Whether an agent recognises a contradiction that is shown to it.
-- False alarms: `related` always shows up to 20 rules, also for a draft that fits none.
+- False alarms: `related` always shows 20 or 30 rules if there are as many, also for a draft that fits none.
 - How it works for other projects and languages. The rules are in English, made up and use common terms that an agent easily
   guesses. The drafts with other words avoid the words of the rules on purpose.
