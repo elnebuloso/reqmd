@@ -45,6 +45,24 @@ behind a kind, domain or tag is required and says what belongs there. It can onl
 | `kinds` | Allowed first parts of an ID | yes |
 | `domains` | Allowed middle parts of an ID | yes |
 | `tags` | Allowed tags | no |
+| `references` | Files and folders outside of `.requirements` in which IDs are checked | no |
+
+### References
+
+Tests and code can name rules by their ID. `reqmd check` searches the paths listed in `references`, which are relative to the
+folder that holds `.requirements`:
+
+```yaml
+references: [src, tests]
+```
+
+- It reports IDs that do not exist, IDs without the hyphen before the number, and rules that are `replaced`, `retired` or
+  `discarded`. Only names with a kind from `kinds` count as an ID, so `AES-GCM-256` is fine.
+- IDs are found only as they are written in the files of the rules, not as `fr_loan_12`.
+- List only what is always kept up to date. A folder with finished tasks may rightly name old rules, which would be reported.
+- Files and folders below a listed path are skipped if their name starts with a dot, and so are binary files and symbolic links.
+- If two branches took the same number and one rule gets a new one, the old ID belongs to the other rule. A test that still
+  names it is wrong, but cannot be noticed. Search for the old ID by hand when you give a rule a new number.
 
 ## Requirement
 

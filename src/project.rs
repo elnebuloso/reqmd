@@ -23,10 +23,16 @@ pub struct Config {
     pub domains: BTreeMap<String, String>,
     #[serde(default)]
     pub tags: BTreeMap<String, String>,
+    /// Files and folders outside of `.requirements` in which IDs are checked.
+    #[serde(default)]
+    pub references: Vec<String>,
 }
 
 #[derive(Clone)]
 pub struct Project {
+    /// The folder that holds `.requirements`.
+    pub folder: PathBuf,
+    start: PathBuf,
     pub config_path: String,
     pub config: Config,
     /// Sorted by ID.
@@ -41,12 +47,7 @@ impl Project {
         let root = find_root(start).ok_or(
             "no `.requirements/config.yaml` in this folder or above, set up a project with `reqmd init`",
         )?;
-        let show = |path: &Path| {
-            path.strip_prefix(start)
-                .unwrap_or(path)
-                .display()
-                .to_string()
-        };
+        let show = |path: &Path| shown_from(start, path);
 
         let config_path = root.join("config.yaml");
         let config =
@@ -68,12 +69,26 @@ impl Project {
         }
         requirements.sort_by(|a, b| a.id.cmp(&b.id));
         Ok(Project {
+            folder: root.parent().unwrap_or(start).to_path_buf(),
+            start: start.to_path_buf(),
             config_path: show(&config_path),
             config,
             requirements,
             unreadable,
         })
     }
+
+    /// The path to name in messages.
+    pub fn shown(&self, path: &Path) -> String {
+        shown_from(&self.start, path)
+    }
+}
+
+fn shown_from(start: &Path, path: &Path) -> String {
+    path.strip_prefix(start)
+        .unwrap_or(path)
+        .display()
+        .to_string()
 }
 
 /// The nearest `.requirements` in `start` or above.

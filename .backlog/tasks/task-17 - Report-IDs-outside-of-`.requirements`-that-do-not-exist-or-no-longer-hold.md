@@ -1,12 +1,15 @@
 ---
 id: TASK-17
 title: Report IDs outside of `.requirements` that do not exist or no longer hold
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@claude'
 created_date: '2027-01-01T21:30:52Z'
-updated_date: '2027-01-01T21:30:54Z'
+updated_date: '2027-01-01T21:33:59Z'
 field_updated_at:
-  content: '2027-01-01T21:30:54.937Z'
+  status: '2027-01-01T21:33:59.121Z'
+  assignee: '2027-01-01T21:33:42.887Z'
+  content: '2027-01-01T21:33:59.121Z'
 labels: []
 dependencies: []
 priority: medium
@@ -15,6 +18,13 @@ ordinal: 17000
 workflow_history:
   - at: '2027-01-01T21:30:54Z'
     status: To Do
+  - at: '2027-01-01T21:33:42Z'
+    from: To Do
+    status: In Progress
+  - at: '2027-01-01T21:33:59Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2, 3, 4, 5, 6]}
 ---
 
 ## Description
@@ -37,13 +47,35 @@ Good to know: `Config` in `src/project.rs` refuses unknown fields, so versions u
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Paths to search can be listed in `config.yaml`, and a project without them works as before
-- [ ] #2 An ID in these paths that does not exist is reported with file and line
-- [ ] #3 An ID in these paths whose rule is `replaced`, `retired` or `discarded` is reported with file, line and state
-- [ ] #4 Names of a kind that is not in `config.yaml`, such as `AES-GCM-256`, are not reported
-- [ ] #5 A listed path that does not exist is reported
-- [ ] #6 `docs/file-format.md`, `src/agent-instructions.md` and `README.md` describe the search and its limit with renumbered rules
+- [x] #1 Paths to search can be listed in `config.yaml`, and a project without them works as before
+- [x] #2 An ID in these paths that does not exist is reported with file and line
+- [x] #3 An ID in these paths whose rule is `replaced`, `retired` or `discarded` is reported with file, line and state
+- [x] #4 Names of a kind that is not in `config.yaml`, such as `AES-GCM-256`, are not reported
+- [x] #5 A listed path that does not exist is reported
+- [x] #6 `docs/file-format.md`, `src/agent-instructions.md` and `README.md` describe the search and its limit with renumbered rules
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. `references` in `config.yaml` is a plain list of files and folders, relative to the folder that holds `.requirements`. The split into tests and tasks from the proposal is left out, as nothing depends on it yet.
+2. `src/references.rs` searches them and reuses `wrong_name` and `without_hyphen`. Hidden files and folders below a listed path, binary files and symbolic links are skipped.
+3. Only the command `check` calls it. `Change::problems` also uses `check::run` and must not refuse a change because a test names the old rule.
+4. Tests in `tests/references.rs`, then the documentation.
+<!-- SECTION:PLAN:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+`reqmd check` searches the files and folders listed in `references` of `config.yaml` and reports IDs that do not exist, lack the hyphen before the number or belong to a rule that no longer holds, as errors with file and line.
+
+- `activate`, `retire` and the other commands that change rules do not look at these paths, so a test that names the old rule does not block them. The next `check` reports it.
+- Hidden files and folders below a listed path, binary files and symbolic links are skipped.
+- IDs are only found as written in the files of the rules, not as `fr_loan_12`.
+- Versions up to 0.9.0 refuse a `config.yaml` with `references`.
+
+Verified with `make lint`, `make test` and the made-up project from the description, which now fails with both mentions.
+<!-- SECTION:FINAL_SUMMARY:END -->
 
 ## Questions & answers
 
@@ -54,9 +86,17 @@ Asked 2027-01-01T21:30:54Z by @claude
 
 > Is the search part of `reqmd check` or a command of its own such as `reqmd refs`?
 
+Answered 2027-01-01T21:32:03Z by @claude
+
+> Part of `reqmd check`. Without listed paths nothing changes, and a second command would easily be forgotten. Decided by the user.
+
 ### Q2
 
 Asked 2027-01-01T21:30:54Z by @claude
 
 > Is a mention of a rule that no longer holds an error or a warning? Finished tasks may rightly name an old rule.
+
+Answered 2027-01-01T21:32:55Z by @claude
+
+> An error, as inside of the rules. Warnings are easily overlooked. The old rule stays `active` until its successor is, so nothing is reported too early. The documentation says to list only paths that are always kept up to date, so no folder with finished tasks. Decided by the user.
 <!-- SECTION:QUESTIONS:END -->

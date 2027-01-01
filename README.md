@@ -25,7 +25,7 @@ This is an early version, and the file format and commands may still change.
 - **It does not decide whether two rules contradict each other.** An agent or a person judges that, and both can miss a
   contradiction. `reqmd` only makes sure that the related rules it found were judged.
 - It does not manage tasks or plans.
-- It does not link rules to tests or code.
+- It does not link rules to tests or code. It can only report wrong IDs in them.
 - It has no user interface, no MCP server and no import from other tools.
 
 ## Install
@@ -128,6 +128,23 @@ no problems in 2 requirement(s)
 
 The drafts and the list are no longer needed.
 
+## Check IDs in tests and code
+
+Tests and code often name a rule by its ID. List the files and folders to search in `.requirements/config.yaml`, and
+`reqmd check` also reports IDs there that do not exist or whose rule no longer holds:
+
+```yaml
+references: [tests]
+```
+
+```console
+$ reqmd check
+tests/loan_test.py:1: names FR-LOAN-05, which is `replaced`
+error: 1 problem(s) in 2 requirement(s)
+```
+
+What the search covers and what it cannot notice: [docs/file-format.md](docs/file-format.md#references).
+
 ## Work with agents
 
 `reqmd init` also adds a short block to `AGENTS.md`. It tells agents to run `reqmd agent-instructions`, which explains how to
@@ -148,7 +165,7 @@ agent does not read `AGENTS.md`, point it to that file.
 | `reqmd activate` | A planned rule is built, or one that is `retiring` stays after all |
 | `reqmd retire` | A rule no longer holds and has no successor, or with `--later` will be dropped |
 | `reqmd discard` | A planned rule will not be built |
-| `reqmd check` | Report everything that violates the file format, for example in a CI |
+| `reqmd check` | Report everything that violates the file format, and wrong IDs in your tests and code, for example in a CI |
 
 `reqmd <command> --help` shows the options.
 

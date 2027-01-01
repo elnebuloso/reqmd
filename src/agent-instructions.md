@@ -111,5 +111,10 @@ deleted number could be given twice.
 
 ## Check
 
-Run `reqmd check` after every change. It reports everything that violates the format. `reqmd init` sets up a project and brings
+Run `reqmd check` after every change. It reports everything that violates the format. If `references` in `config.yaml` lists
+files or folders, such as `references: [tests]`, it also reports IDs there that do not exist or whose rule no longer holds.
+Do not just swap the ID: read the new rule and adapt the test or code to it. If a rule got a new number because two branches
+took the same one, search for the old ID yourself, as it now belongs to the other rule and is not reported.
+
+`reqmd init` sets up a project and brings
 the block in `AGENTS.md` up to date.

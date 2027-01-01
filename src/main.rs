@@ -3,6 +3,7 @@ mod check;
 mod create;
 mod init;
 mod project;
+mod references;
 mod related;
 mod requirement;
 
@@ -50,7 +51,7 @@ enum ProjectCommand {
         #[arg(long)]
         reason: Option<String>,
     },
-    /// Report everything that violates the file format, for example in a CI
+    /// Report everything that violates the file format, and wrong IDs in the paths listed under `references`
     Check,
     /// Add a rule, but only after every rule about the same thing was judged
     Create(CreateArgs),
@@ -205,6 +206,7 @@ fn check(project: &mut Project) -> Output {
     let count = project.requirements.len() + project.unreadable.len();
     let mut found = std::mem::take(&mut project.unreadable);
     found.append(&mut check::run(project));
+    found.append(&mut references::run(project));
     if found.is_empty() {
         return Output {
             text: format!("no problems in {count} requirement(s)\n"),

@@ -173,7 +173,7 @@ fn mentions(project: &Project, requirement: &Requirement) -> Vec<(usize, String)
 }
 
 /// Reports names such as `FR-LOAN12`, but only with a kind and a domain of the project, as other names look alike.
-fn without_hyphen(project: &Project, text: &str) -> BTreeSet<String> {
+pub fn without_hyphen(project: &Project, text: &str) -> BTreeSet<String> {
     let config = &project.config;
     let meant = |word: &str| -> Option<Id> {
         let (kind, rest) = word.split_once('-')?;
@@ -194,7 +194,7 @@ fn without_hyphen(project: &Project, text: &str) -> BTreeSet<String> {
 }
 
 /// Says why `id` must not be named, if it does not exist or no longer holds.
-fn wrong_name(project: &Project, id: &Id) -> Option<String> {
+pub fn wrong_name(project: &Project, id: &Id) -> Option<String> {
     // Other names look like an ID too, such as `AES-GCM-256`.
     if !project.config.kinds.contains_key(&id.kind()) {
         return None;
