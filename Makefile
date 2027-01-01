@@ -1,7 +1,7 @@
-.PHONY: help build test search lint dist
+.PHONY: help build test search measure-agents lint dist
 
 help: ## List available targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-8s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
 
 build: ## Build the debug binary
 	cargo build
@@ -13,6 +13,11 @@ test: ## Run all tests
 search: ## Measure how well related rules are found, writes tests/search/results.md
 	UPDATE_SEARCH_RESULTS=1 cargo test --test search
 	git diff --stat -- tests/search/results.md
+
+measure-agents: ## Measure agents with and without reqmd, costs money, see tests/agents/README.md
+	python3 -B tests/agents/measure.py run
+	python3 -B tests/agents/measure.py rate
+	python3 -B tests/agents/measure.py report
 
 lint: ## Check formatting and lint rules
 	cargo fmt --check

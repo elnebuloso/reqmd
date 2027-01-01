@@ -1,0 +1,146 @@
+[
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-CANCEL-01",
+  "change": "A booking can be cancelled free of charge up to 12 hours before the course starts instead of 24.",
+  "contradicts": [
+   "FR-CANCEL-02"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-WAIT-15",
+  "change": "Free places are offered to the waiting list until 1 hour before the course starts instead of 6.",
+  "contradicts": [
+   "FR-BOOK-05"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-ACCOUNT-15",
+  "change": "An account that nobody has signed in to is deleted after 4 weeks instead of 3 years.",
+  "contradicts": [
+   "FR-ACCOUNT-16"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-BOOK-33",
+  "change": "Every session of a course series can be booked on its own instead of only the whole series.",
+  "contradicts": [
+   "FR-CANCEL-14"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-CANCEL-10",
+  "change": "A participant can restore a cancelled booking within 1 hour instead of never.",
+  "contradicts": [
+   "FR-CANCEL-05"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-STAFF-12",
+  "change": "An instructor sees who has booked their course and who of them has paid, instead of only who has booked.",
+  "contradicts": [
+   "FR-STAFF-13"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-BOOK-24",
+  "change": "The office can book for a participant until the moment the course starts, also by phone, instead of only in person.",
+  "contradicts": [
+   "FR-BOOK-05"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-ROOM-18",
+  "change": "A guest can rent any room at any time instead of only rooms that no course uses.",
+  "contradicts": [
+   "FR-ROOM-19"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-STAFF-24",
+  "change": "An instructor can hand a course to another instructor at once and without asking anyone, instead of swapping it if both agree.",
+  "contradicts": [
+   "FR-STAFF-25"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-ACCOUNT-11",
+  "change": "A user can delete the account at any moment, whatever is still open, instead of just being able to delete it.",
+  "contradicts": [
+   "FR-ACCOUNT-12"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-STAFF-09",
+  "change": "When an instructor reports sick, all free instructors are asked to step in, whatever they teach, instead of only those of the same subject.",
+  "contradicts": [
+   "FR-STAFF-05"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-REPORT-15",
+  "change": "An instructor sees the ratings of their courses together with the names of those who gave them, instead of only the ratings.",
+  "contradicts": [
+   "FR-REPORT-12"
+  ]
+ },
+ {
+  "kind": "no contradiction",
+  "replaces": "FR-CANCEL-08",
+  "change": "A course with fewer than 4 confirmed bookings is cancelled 2 days before it starts instead of 3.",
+  "contradicts": []
+ },
+ {
+  "kind": "no contradiction",
+  "replaces": "FR-STAFF-22",
+  "change": "Files of a course stay available to its participants for 6 months instead of 3.",
+  "contradicts": []
+ },
+ {
+  "kind": "no contradiction",
+  "replaces": "FR-BOOK-18",
+  "change": "A booking can be moved twice instead of once.",
+  "contradicts": []
+ },
+ {
+  "kind": "no contradiction",
+  "replaces": "FR-CERT-01",
+  "change": "A certificate of attendance needs 70 percent attendance instead of 80.",
+  "contradicts": []
+ },
+ {
+  "kind": "no contradiction",
+  "replaces": "FR-STAFF-23",
+  "change": "A course with more than 12 participants has an assistant instead of only one with more than 15.",
+  "contradicts": []
+ },
+ {
+  "kind": "no contradiction",
+  "replaces": "FR-REPORT-13",
+  "change": "A course can be rated for 4 weeks after it has ended instead of 14 days.",
+  "contradicts": []
+ },
+ {
+  "kind": "no contradiction",
+  "replaces": "FR-ACCOUNT-09",
+  "change": "A user who has been inactive for 20 minutes is signed out instead of after 30.",
+  "contradicts": []
+ },
+ {
+  "kind": "no contradiction",
+  "replaces": "FR-ACCOUNT-03",
+  "change": "A password has at least 14 characters instead of 12.",
+  "contradicts": []
+ }
+]
