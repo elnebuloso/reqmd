@@ -370,6 +370,20 @@ fn reports_problems_of_the_links() {
 }
 
 #[test]
+fn two_rules_may_use_each_other() {
+    let library = Library::new("check-mutual-uses");
+    for (path, other) in [
+        ("fr/FR-LOAN-07.md", "FR-LOAN-08"),
+        ("fr/FR-LOAN-08.md", "FR-LOAN-07"),
+    ] {
+        let fields = format!("state: active\nrelations:\n  uses: [{other}]");
+        library.write(path, &rule(&fields));
+    }
+    let run = library.run(&["check"]);
+    assert!(run.success, "{}", run.stdout);
+}
+
+#[test]
 fn reports_ids_in_the_text_that_do_not_exist_or_no_longer_hold() {
     for (name, text, expected) in [
         (

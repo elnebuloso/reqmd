@@ -53,7 +53,8 @@ end your work with the proposal. The same holds for a new kind or tag.
    - Scenarios are optional examples. The words `Scenario`, `Given`, `When`, `Then` and `And` stay English, other headings are not
      allowed. A long step may continue on the next line, indented by two spaces.
    - Optional fields: `tags: [fair-access]`, and `relations:` with `exception_to: [FR-LOAN-03]` for an intended exception to
-     another rule or `uses: [FR-LOAN-03]` for a rule this one builds on. Write a relation in one of the two files only.
+     another rule or `uses: [FR-LOAN-03]` for a rule this one builds on. Write a relation only in the file
+     of the rule that uses the other or is the exception. Two rules may use each other if each really builds on the other.
    - `rationale: Readers who wait should not be blocked forever.` is optional too and says in a sentence why the rule exists. It
      helps most for an exception, a threshold or a rule from a law or contract. **Never invent it:** write only what the user or
      a source says, and otherwise leave it out. What the rule demands belongs in the text, not here.

@@ -125,7 +125,10 @@ The files hold no dates, Git knows when a state changed.
 | `exception_to` | This rule is an intended exception to the other one. |
 | `uses` | This rule builds on the other one, for example on a term it defines. |
 
-A relation is written in one of the two files only. A rule that is `planned`, `active` or `retiring` can only refer to
+If a rule uses another one or is an exception to it, only its own file says so. `reqmd show` prints the relation for both. Two
+rules may use each other if each of them really builds on the other.
+
+A rule that is `planned`, `active` or `retiring` can only refer to
 rules in one of these three states; one that no longer holds keeps its relations as they are. No rule refers to or replaces itself.
 
 ### Text
