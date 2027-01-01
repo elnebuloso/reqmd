@@ -3,6 +3,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
+use serde::de::Error;
 use serde::{Deserialize, Deserializer};
 
 use crate::requirement::{Requirement, parse_yaml};
@@ -32,7 +33,10 @@ pub struct Config {
 
 /// Reads a missing sentence as an empty one, so that `check` can name the entry.
 fn sentences<'de, D: Deserializer<'de>>(list: D) -> Result<BTreeMap<String, String>, D::Error> {
-    let entries = BTreeMap::<String, Option<String>>::deserialize(list)?;
+    let entries: Option<BTreeMap<String, Option<String>>> = Option::deserialize(list)?;
+    let entries = entries.ok_or(D::Error::custom(
+        "this list has no entries, add one or write `{}`",
+    ))?;
     let filled = entries.into_iter().map(|(k, s)| (k, s.unwrap_or_default()));
     Ok(filled.collect())
 }

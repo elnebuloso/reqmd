@@ -113,6 +113,18 @@ fn reports_problems_of_the_configuration() {
             "",
             "domains",
         ),
+        (
+            "empty-domains",
+            "domains:\n  loan: L\n  user: U\n",
+            "domains:\n",
+            "this list has no entries, add one or write `{}` at line 4",
+        ),
+        (
+            "empty-tags",
+            "tags:\n  fair-access: A\n",
+            "tags:\n",
+            "this list has no entries, add one or write `{}` at line 7",
+        ),
         ("no-kinds", "kinds:\n  fr: F\n", "", "kinds"),
         (
             "upper-case",
