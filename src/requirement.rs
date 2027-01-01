@@ -155,6 +155,7 @@ pub struct Header {
     /// Why the rule exists, unlike `reason`, which says why it no longer holds.
     #[serde(default, deserialize_with = "empty_without_value")]
     pub rationale: Option<String>,
+    #[serde(default, deserialize_with = "empty_without_value")]
     pub reason: Option<String>,
     #[serde(default)]
     pub replaces: Vec<Id>,

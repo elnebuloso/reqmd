@@ -322,6 +322,30 @@ fn reports_ids_in_the_title_that_do_not_exist_or_no_longer_hold() {
 }
 
 #[test]
+fn a_reason_without_a_value_counts_as_set() {
+    for (name, fields, expected) in [
+        (
+            "active",
+            "state: active\nreason:",
+            "a rule that is `active` cannot have a `reason`",
+        ),
+        (
+            "planned-null",
+            "state: planned\nreason: null",
+            "a rule that is `planned` cannot have a `reason`",
+        ),
+        (
+            "retired",
+            "state: retired\nreason:",
+            "a rule that is `retired` needs a `reason`",
+        ),
+    ] {
+        let name = format!("reason-no-value-{name}");
+        assert_problem(&name, "fr/FR-LOAN-07.md", &rule(fields), expected);
+    }
+}
+
+#[test]
 fn reports_problems_of_the_rationale() {
     for (name, rationale, expected) in [
         ("empty", "' '", "the `rationale` is empty"),
