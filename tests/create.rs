@@ -2,12 +2,20 @@ mod common;
 
 use common::{Library, Run};
 
-const FIRST: [&str; 4] = ["create", "draft.md", "--prefix", "FR-LOAN"];
-const REVIEWED: [&str; 6] = [
+// The search words match no rule, unless a test says so.
+const FIRST: [&str; 5] = [
     "create",
     "draft.md",
     "--prefix",
     "FR-LOAN",
+    "--search-words=zebra",
+];
+const REVIEWED: [&str; 7] = [
+    "create",
+    "draft.md",
+    "--prefix",
+    "FR-LOAN",
+    "--search-words=zebra",
     "--review",
     "list.yaml",
 ];
@@ -184,7 +192,13 @@ fn drafts_that_violate_the_format_are_refused_before_the_search() {
     assert!(!library.folder.join("draft.review.yaml").exists());
 
     library.draft(FIELDS, TEXT);
-    let unknown = ["create", "draft.md", "--prefix", "FR-DOG"];
+    let unknown = [
+        "create",
+        "draft.md",
+        "--prefix",
+        "FR-DOG",
+        "--search-words=zebra",
+    ];
     refused(&library, &unknown, &["domain `dog`"]);
 }
 
@@ -203,11 +217,35 @@ fn a_rationale_is_taken_over_from_the_draft() {
         "title: Zebras\nstate: active\nrationale: The law demands it",
         "Zebras.",
     );
-    let run = library.run(&["create", "draft.md", "--prefix", "FR-USER"]);
+    let run = library.run(&[
+        "create",
+        "draft.md",
+        "--prefix",
+        "FR-USER",
+        "--search-words=law",
+    ]);
     assert!(run.success, "{}", run.stderr);
     let created = library.read(".requirements/fr/FR-USER-02.md");
     assert!(
         created.contains("\nrationale: The law demands it\n"),
         "{created}"
     );
+}
+
+#[test]
+fn search_words_are_needed_and_find_rules_but_do_not_get_into_the_new_one() {
+    let library = Library::new("create-search-words");
+    library.draft("title: Zebras\nstate: active", "Zebras.");
+    let command = ["create", "draft.md", "--prefix", "FR-USER"];
+    refused(&library, &command, &["--search-words"]);
+    let empty = [&command[..], &["--search-words", " , "]].concat();
+    refused(&library, &empty, &["at least one word"]);
+
+    let words = [&command[..], &["--search-words", "animal, account"]].concat();
+    refused(&library, &words, &["judge the 1 rule(s)"]);
+    library.review(&[("FR-USER-01", "unrelated", "")]);
+    let run = library.run(&[&words[..], &["--review", "list.yaml"]].concat());
+    assert!(run.success, "{}", run.stderr);
+    let created = library.read(".requirements/fr/FR-USER-02.md");
+    assert_eq!(created, library.read("draft.md"));
 }

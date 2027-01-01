@@ -161,3 +161,12 @@ fn a_rationale_is_shown_but_does_not_count_as_a_match() {
         run.stdout
     );
 }
+
+#[test]
+fn search_words_find_rules_that_use_other_words() {
+    let library = Library::new("related-search-words");
+    library.draft("title: Zebras\nstate: active", "Zebras.");
+    let run = library.run(&["related", "draft.md", "--search-words", "animal, account"]);
+    assert!(run.stdout.contains("best first: 1 "), "{}", run.stdout);
+    assert!(run.stdout.contains("FR-USER-01  "), "{}", run.stdout);
+}

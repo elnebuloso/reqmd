@@ -15,11 +15,13 @@ pub struct Related<'a> {
 }
 
 /// Finds the rules in force about the same thing, except those to `leave_out`. `id` is missing for a draft.
+/// `search_words` are other names for what the rule is about.
 pub fn find<'a>(
     project: &'a Project,
     id: Option<&Id>,
     header: &Header,
     text: &str,
+    search_words: &str,
     leave_out: &[Id],
 ) -> Related<'a> {
     let others: Vec<&Requirement> = project
@@ -32,11 +34,12 @@ pub fn find<'a>(
         .iter()
         .map(|r| format!("{} {}", r.header.title, r.text))
         .collect();
-    let matches: Vec<&Requirement> = rank(&format!("{} {text}", header.title), &texts)
-        .into_iter()
-        .take(MAX_MATCHES)
-        .map(|index| others[index])
-        .collect();
+    let matches: Vec<&Requirement> =
+        rank(&format!("{} {text} {search_words}", header.title), &texts)
+            .into_iter()
+            .take(MAX_MATCHES)
+            .map(|index| others[index])
+            .collect();
 
     let is_linked = |r: &Requirement| {
         refers_to(header, text, &r.id) || id.is_some_and(|id| refers_to(&r.header, &r.text, id))

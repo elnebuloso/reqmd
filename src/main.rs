@@ -71,6 +71,9 @@ enum ProjectCommand {
     Related {
         /// An ID such as FR-LOAN-12, or a file such as draft.md with a rule that has no ID yet
         rule: String,
+        /// Other names for the things in the rule, such as "voucher, cash, payout"
+        #[arg(long, value_name = "WORDS", value_parser = search_words)]
+        search_words: Option<String>,
     },
     /// Like create, for a draft that names the rules it takes the place of in `replaces`
     Replace {
@@ -121,9 +124,19 @@ struct CreateArgs {
     /// Kind and domain of the new rule, such as FR-LOAN
     #[arg(long)]
     prefix: Prefix,
+    /// Other names for the things in the draft, only used to find related rules, such as "voucher, cash, payout"
+    #[arg(long, value_name = "WORDS", value_parser = search_words)]
+    search_words: String,
     /// The list with the judgements, which the first run without this option creates
     #[arg(long)]
     review: Option<PathBuf>,
+}
+
+fn search_words(words: &str) -> Result<String, String> {
+    if !words.contains(char::is_alphanumeric) {
+        return Err("name at least one word".to_string());
+    }
+    Ok(words.to_string())
 }
 
 struct Output {
@@ -184,7 +197,9 @@ fn run_in_project(command: ProjectCommand, mut project: Project) -> Result<Outpu
             replaced_reason,
         } => change::discard(&project, &id, &reason, replaced_reason.as_deref())?,
         ProjectCommand::List(args) => list(&project, &args)?,
-        ProjectCommand::Related { rule } => related(&project, &rule)?,
+        ProjectCommand::Related { rule, search_words } => {
+            related(&project, &rule, search_words.as_deref().unwrap_or_default())?
+        }
         ProjectCommand::Replace { args, reason } => {
             create::replace(&project, &args, reason.as_deref())?
         }
@@ -285,7 +300,7 @@ fn show(project: &Project, ids: &[Id]) -> Output {
     }
 }
 
-fn related(project: &Project, rule: &str) -> Result<Output, String> {
+fn related(project: &Project, rule: &str, search_words: &str) -> Result<Output, String> {
     let existing = if let Ok(id) = rule.parse::<Id>() {
         let found = project.requirements.iter().find(|r| r.id == id);
         Some(found.ok_or(format!("{id} not found"))?)
@@ -301,7 +316,7 @@ fn related(project: &Project, rule: &str) -> Result<Output, String> {
 
     let mut problems = Vec::new();
     let related = if let Some(r) = existing {
-        related::find(project, Some(&r.id), &r.header, &r.text, &[])
+        related::find(project, Some(&r.id), &r.header, &r.text, search_words, &[])
     } else {
         let (header, text) = read_draft(Path::new(rule)).map_err(|e| format!("{rule}: {e}"))?;
         for id in header.links() {
@@ -309,7 +324,7 @@ fn related(project: &Project, rule: &str) -> Result<Output, String> {
                 problems.push(format!("{rule}: {id} not found"));
             }
         }
-        related::find(project, None, &header, &text, &[])
+        related::find(project, None, &header, &text, search_words, &[])
     };
     Ok(Output {
         text: render_related(project, &related),

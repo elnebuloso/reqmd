@@ -11,7 +11,19 @@ fn library(name: &str, state: &str, replaces: &str) -> Library {
 }
 
 fn replace(library: &Library, options: &[&str]) -> Run {
-    library.run(&[&["replace", "draft.md", "--prefix", "FR-LOAN"], options].concat())
+    library.run(
+        &[
+            &[
+                "replace",
+                "draft.md",
+                "--prefix",
+                "FR-LOAN",
+                "--search-words=zebra",
+            ],
+            options,
+        ]
+        .concat(),
+    )
 }
 
 fn written(library: &Library, options: &[&str]) -> String {

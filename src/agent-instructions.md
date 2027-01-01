@@ -12,6 +12,7 @@ come from a made-up library.
   `--full` prints them in full.
 - `reqmd show FR-LOAN-12` prints a rule with its relations from both sides.
 - `reqmd related FR-LOAN-12` prints the rules about the same thing. It also takes a draft: `reqmd related draft.md`.
+  `--search-words "renew, prolong"` also finds rules that use these words, as described below.
   Rules in force that name each other, in a relation or in the text, are always shown.
 
 Look for rules before you change behaviour. If the change goes against one, ask the user whether the rule changes too.
@@ -58,13 +59,17 @@ end your work with the proposal. The same holds for a new kind or tag.
      a source says, and otherwise leave it out. What the rule demands belongs in the text, not here.
    - The text can name other rules by their ID, but only rules that are `planned`, `active` or `retiring` and those in `replaces`.
    - Put a value in quotes if it contains `: ` or ` #`.
-2. Run `reqmd create draft.md --prefix FR-LOAN`. It writes nothing yet, but prints the related rules and creates
-   `draft.review.yaml`.
-3. Read every rule and fill in the list as its first lines explain. The reason names a concrete case and what both rules
+2. The search compares words, so it misses a rule that says the same in other words. Think of 5 to 10 single words that such a
+   rule might use and the draft does not: other names for the same people, things and actions, and the opposite action, in the
+   language of the rules. Prefer words from `config.yaml`. For the draft above these could be
+   `"renew, prolong, borrower, period, hold, waiting"`.
+3. Run `reqmd create draft.md --prefix FR-LOAN --search-words "renew, prolong, ..."`. It writes nothing yet, but prints the
+   related rules and creates `draft.review.yaml`. The words are only used for the search and do not get into the rule.
+4. Read every rule and fill in the list as its first lines explain. The reason names a concrete case and what both rules
    demand in it.
-4. Run `reqmd create draft.md --prefix FR-LOAN --review draft.review.yaml`. It searches again and writes the rule under the next
-   number, unless a judgement forbids it.
-5. Delete the draft and the list.
+5. Run the same command again, with the same words and `--review draft.review.yaml`. It searches again and writes the rule under
+   the next number, unless a judgement forbids it.
+6. Delete the draft and the list.
 
 If a rule contradicts the draft, stop and ask the user which of the two holds. **Ask before you write** also if the two fit
 only when one of them is read in a certain way, or if the existing rule would have to be adapted. Say which reading you
@@ -81,7 +86,7 @@ refusal. If a rule says the same already, tell the user and do not write it agai
 
 - **The meaning stays**, for example a typo: correct the file.
 - **The meaning changes:** never rewrite the old rule. Write a draft for the new rule that names the old one, and run
-  `reqmd replace draft.md --prefix FR-LOAN`, which works like `create`:
+  `reqmd replace draft.md --prefix FR-LOAN --search-words "..."`, which works like `create`:
 
   ```yaml
   title: A loan lasts four weeks

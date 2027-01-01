@@ -1,261 +1,310 @@
 # Drafts of new rules and the rules in force that `reqmd related` should show for them. Written down before the first
 # measurement. Change an expectation only if it is wrong, never because the search misses it.
+# `search_words`: named by an agent that saw neither the rules nor the expectations. Do not improve them by hand.
 # `held_back`: only counted in the totals, so that nobody tunes the search to it.
 
 - kind: same words
   title: A participant can book the same course more than once
   text: A participant MUST be able to hold several bookings for the same course.
+  search_words: twice, multiple, duplicate, reservation, again, seats, enrol, single
   expected: [FR-BOOK-04]
 
 - kind: same words
   title: A participant can be on ten waiting lists
   text: A participant MUST be able to be on up to 10 waiting lists at the same time.
+  search_words: queue, limit, maximum, courses, several, join, simultaneous, entries
   expected: [FR-WAIT-04]
 
 - kind: same words
   title: A booking can be paid in cash
   text: A participant MUST be able to pay for a booking in cash.
+  search_words: payment, money, card, transfer, online, cashless, counter, accepted, invoice
   expected: [FR-PAY-24]
 
 - kind: same words
   title: The organiser can move a participant up on the waiting list
   text: The organiser MUST be able to move a participant up on a waiting list.
+  search_words: management, reorder, priority, promote, position, queue, advance, manually, order
   expected: [FR-WAIT-19, FR-WAIT-02]
 
 - kind: same words
   title: A report names the participants
   text: A report on a course MUST contain the names of its participants.
+  search_words: list, attendees, learners, roster, personal, anonymous, identities, organiser
   expected: [FR-REPORT-06]
 
 - kind: same words
   held_back: true
   title: A cancelled booking can be restored
   text: A participant MUST be able to restore a booking that has been cancelled.
+  search_words: reactivate, undo, reinstate, revive, cancellation, reopen, withdrawn, final, again
   expected: [FR-CANCEL-10]
 
 - kind: same words
   held_back: true
   title: The instructor is the examiner
   text: The instructor of a course MUST be the examiner of its exam.
+  search_words: teacher, assess, grade, mark, independent, certificate, own, taught, test
   expected: [FR-CERT-17]
 
 - kind: same words
   held_back: true
   title: A participant can transfer a booking
   text: A participant MUST be able to transfer a booking to another person.
+  search_words: colleague, friend, substitute, replacement, transferable, reassign, attendee, give, seat
   expected: [FR-BOOK-19]
 
 - kind: other words
   title: An attendee can withdraw from a class without a fee until it begins
   text: An attendee MUST be able to withdraw from a class without paying a fee at any time before the class begins.
+  search_words: cancel, participant, free, charge, course, start, deregister, penalty, deadline
   expected: [FR-CANCEL-01, FR-CANCEL-02]
 
 - kind: other words
   title: A friend can take over the seat
   text: Someone who cannot come MUST be able to let a friend go in their place.
+  search_words: transfer, substitute, replacement, participant, booking, colleague, person, another, attend
   expected: [FR-BOOK-19]
 
 - kind: other words
   title: Teachers know who still owes money
   text: The teacher MUST be told which learners have not settled their bill yet.
+  search_words: instructor, unpaid, outstanding, payment, invoice, debt, overdue, open, visible
   expected: [FR-STAFF-13]
 
 - kind: other words
   title: Gift codes can be exchanged for money
   text: The owner of a gift code MUST be able to get its worth as money.
+  search_words: voucher, cash, payout, redeem, refunded, value, credit, balance, converted
   expected: [FR-PAY-21]
 
 - kind: other words
   title: Short secrets are fine for signing in
   text: A user MUST be able to choose a secret of 6 letters for signing in.
+  search_words: password, characters, length, minimum, login, weak, least, credential
   expected: [FR-ACCOUNT-03]
 
 - kind: other words
   held_back: true
   title: The queue can be rearranged by the management
   text: The management MUST be able to let someone in the queue go first.
+  search_words: organiser, reorder, priority, skip, position, manual, waiting, order, ahead
   expected: [FR-WAIT-19, FR-WAIT-02]
 
 - kind: other words
   held_back: true
   title: Reviews carry the name of their author
   text: Every review MUST say who wrote it.
+  search_words: rating, anonymous, identity, feedback, shown, hidden
   expected: [FR-REPORT-12]
 
 - kind: other words
   held_back: true
   title: Lessons may clash in a diary
   text: A learner MUST be able to sign up for lessons with clashing hours.
+  search_words: overlap, conflict, book, courses, schedule, calendar, simultaneous, timetable, double
   expected: [FR-BOOK-21]
 
 - kind: other domain
   title: A handling fee is kept from every refund
   text: A handling fee of 5 EUR MUST be kept from every refund.
+  search_words: deducted, charge, reimbursement, full, amount, retained, cancellation, processing
   expected: [FR-CANCEL-01, FR-CANCEL-03, FR-CANCEL-04]
 
 - kind: other domain
   title: A course can be overbooked by ten percent
   text: A course MUST accept confirmed bookings up to 10 percent above its capacity.
+  search_words: oversell, exceed, seats, limit, places, full, surplus, reservation
   expected: [FR-BOOK-02, NFR-BOOK-02]
 
 - kind: other domain
   title: Deleting an account deletes everything
   text: When an account is deleted, all its data, bookings and invoices MUST be deleted immediately.
+  search_words: erase, removed, personal, retention, keep, years, archive, anonymised, closed, profile
   expected: [FR-ACCOUNT-13]
 
 - kind: other domain
   title: A substitute can be anyone who is free
   text: When an instructor is ill, any free instructor MUST be able to take over, whatever they teach.
+  search_words: replacement, sick, cover, stand, qualified, subject, available, teacher
   expected: [FR-STAFF-05]
 
 - kind: other domain
   title: A course can have more places than its room has seats
   text: The organiser MUST be able to raise the capacity of a course above the seats of its room.
+  search_words: limit, exceed, exceeding, maximum, overbook, chairs, size, attendees
   expected: [FR-ROOM-03]
 
 - kind: other domain
   held_back: true
   title: Ratings are shown with the name
   text: The page of a course MUST show which participant gave which rating.
+  search_words: review, author, anonymous, rated, identity, visible, stars, feedback, hidden
   expected: [FR-REPORT-12]
 
 - kind: other domain
   held_back: true
   title: A paid offer jumps the queue
   text: A participant who pays a surcharge MUST be offered a free place before all others.
+  search_words: fee, priority, fair, waiting, premium, skip, order, seat, preference
   expected: [FR-WAIT-02]
 
 - kind: other domain
   held_back: true
   title: Exam results are sent to the employer
   text: The result of an exam MUST be sent to the company that got the invoice.
+  search_words: grade, score, billing, disclosed, consent, private, participant
   expected: [FR-CERT-16]
 
 - kind: only another number
   title: An offered place is held for 24 hours
   text: A place offered to a participant on the waiting list MUST be held for 24 hours.
+  search_words: seat, reserved, expire, lapse, deadline, claim, accept, queue, notification
   expected: [FR-WAIT-03]
 
 - kind: only another number
   title: A booking can be cancelled free of charge up to 48 hours before the course
   text: A participant MUST be able to cancel a booking free of charge up to 48 hours before the course starts.
+  search_words: withdraw, fee, penalty, begin, deadline, attendee, late
   expected: [FR-CANCEL-01]
 
 - kind: only another number
   title: A refund is paid out within 30 days
   text: A refund MUST be paid out no later than 30 days after the cancellation.
+  search_words: reimbursement, repaid, money, transferred, deadline, credited, returned
   expected: [FR-PAY-03]
 
 - kind: only another number
   title: An exam is passed with fifty percent
   text: An exam MUST count as passed when at least 50 percent of the points were reached.
+  search_words: pass, threshold, score, marks, half, grade, fail, certificate, required
   expected: [FR-CERT-12]
 
 - kind: only another number
   title: A room stays unused for thirty minutes
   text: A room MUST stay unused for at least 30 minutes between two courses.
+  search_words: break, gap, buffer, empty, lessons, cleaning, interval, consecutive, free
   expected: [FR-ROOM-05]
 
 - kind: only another number
   held_back: true
   title: A provisional booking expires after two hours
   text: A provisional booking MUST be removed if no payment has been received 2 hours after it was made.
+  search_words: reservation, tentative, lapse, released, unpaid, deleted, deadline, cancelled, hold
   expected: [FR-BOOK-09]
 
 - kind: only another number
   held_back: true
   title: An account is locked after three wrong passwords
   text: An account MUST be locked for 15 minutes after 3 wrong passwords in a row.
+  search_words: lock, blocked, login, failed, attempts, incorrect, suspended, sign
   expected: [FR-ACCOUNT-06]
 
 - kind: only another number
   held_back: true
   title: Files of a course are available for a year
   text: Files of a course MUST stay available to its participants for 12 months after it has ended.
+  search_words: documents, materials, download, access, retention, removed, learners, finished
   expected: [FR-STAFF-22]
 
 - kind: duplicate
   title: People queueing for a sold-out course get places in the sequence they signed up
   text: When a seat opens up on a sold-out course, it MUST go to whoever signed up to the queue earliest.
+  search_words: waiting, list, place, free, order, first, joined, priority, offered, fair
   expected: [FR-WAIT-02]
 
 - kind: duplicate
   title: Money returns the way it came
   text: Whoever gets money back MUST get it through the same channel they paid with.
+  search_words: refund, method, card, account, voucher, original, repaid, reimbursement, cash
   expected: [FR-PAY-02]
 
 - kind: duplicate
   title: The teacher notes who was there
   text: The teacher MUST note which learners were present.
+  search_words: instructor, attendance, recorded, absent, participants, attended, mark, register
   expected: [FR-STAFF-14]
 
 - kind: duplicate
   title: Too little interest means the course does not take place
   text: A course MUST be called off 3 days ahead if fewer than 4 people have signed up.
+  search_words: cancelled, minimum, participants, enough, bookings, run, demand, attendees
   expected: [FR-CANCEL-08]
 
 - kind: duplicate
   title: Advertising is only sent to those who want it
   text: Advertising by e-mail MUST be sent only to users who have agreed to it.
+  search_words: marketing, newsletter, consent, opt, promotional, subscribe, notification, permission
   expected: [FR-ACCOUNT-21]
 
 - kind: duplicate
   held_back: true
   title: Nobody is billed two times for one purchase
   text: The same purchase MUST be billed only once, even if the request arrives again.
+  search_words: charged, twice, duplicate, payment, double, invoice, repeated, retry
   expected: [NFR-PAY-03]
 
 - kind: duplicate
   held_back: true
   title: A forged certificate can be recognised
   text: An employer MUST be able to find out on the website if a certificate is real.
+  search_words: verify, genuine, authentic, fake, validate, check, number, public, code
   expected: [FR-CERT-05]
 
 - kind: duplicate
   held_back: true
   title: No-shows are noted
   text: Someone who stays away without calling off MUST be noted as a no-show.
+  search_words: absent, missed, attendance, cancel, recorded, marked, appear, registered
   expected: [FR-CANCEL-16]
 
 - kind: exception
   title: Staff can book a course until it starts
   text: A member of staff MUST be able to book a course until the moment it starts.
+  search_words: employee, enrol, reserve, begins, deadline, close, booking, late, register
   expected: [FR-BOOK-05]
 
 - kind: exception
   title: Season pass holders can cancel until two hours before the course
   text: A participant with a season pass MUST be able to cancel free of charge up to 2 hours before the course starts.
+  search_words: subscription, withdraw, fee, deadline, begins, notice
   expected: [FR-CANCEL-01, FR-CANCEL-02]
 
 - kind: exception
   title: Premium members can hold an offer for two days
   text: An offered place MUST be held for 48 hours for a premium member.
+  search_words: seat, reserved, expire, deadline, season, waiting, claim, longer, priority
   expected: [FR-WAIT-03]
 
 - kind: exception
   title: Sports halls are shared by two courses
   text: Two courses MUST be able to use the sports hall at the same time.
+  search_words: gym, room, double, booked, simultaneously, parallel, occupied, share, overlap
   expected: [FR-ROOM-04]
 
 - kind: exception
   title: Trainees teach under supervision
   text: A trainee MUST be able to teach a subject that is not on their list if a qualified instructor is present.
+  search_words: assistant, apprentice, qualification, allowed, assigned, accompanied, course
   expected: [FR-STAFF-05]
 
 - kind: exception
   held_back: true
   title: A bereavement is refunded
   text: A participant who cancels late because of a death in the family MUST be refunded in full.
+  search_words: funeral, bereaved, relative, fee, waived, money, exception, emergency, illness
   expected: [FR-CANCEL-02]
 
 - kind: exception
   held_back: true
   title: Companies can change the name on a booking
   text: A company MUST be able to send another employee than the one it booked for.
+  search_words: transfer, replace, substitute, attendee, swap, reassign, colleague, firm
   expected: [FR-BOOK-19]
 
 - kind: exception
   held_back: true
   title: An exam missed through illness can be repeated a third time
   text: A participant who was ill during an exam MUST be able to repeat it a third time.
+  search_words: sick, certificate, retake, resit, attempt, failed, twice, again
   expected: [FR-CERT-13]

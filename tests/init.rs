@@ -122,7 +122,13 @@ fn the_instructions_are_printed_without_a_project_and_their_example_is_valid() {
     let config = config.replace("domains: {}", "domains:\n  loan: Borrowing books");
     library.write("config.yaml", &config);
     fs::write(library.folder.join("draft.md"), draft).unwrap();
-    let created = library.run(&["create", "draft.md", "--prefix", "FR-LOAN"]);
+    let created = library.run(&[
+        "create",
+        "draft.md",
+        "--prefix",
+        "FR-LOAN",
+        "--search-words=zebra",
+    ]);
     assert!(created.success, "{}", created.stderr);
     let check = library.run(&["check"]);
     assert!(check.success, "{}", check.stdout);

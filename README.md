@@ -44,8 +44,8 @@ contradiction that is none. Without `reqmd` they had the same files and a short 
 project and one model. [More about the measurement](.backlog/decisions/Build-a-requirements-tool-of-our-own.md)
 
 What you can repeat is how well the search finds the rules that matter, with `make search` and a made-up set of 230 rules. It
-finds rules that use the same words reliably, but most rules that say it in other words are missed. So use the same term for the
-same thing. [Results](tests/search/results.md) · [How it is measured](tests/search/README.md)
+shows 54 of the 55 rules expected if an agent names other words for the same things, which `reqmd create` demands, and 44 without
+them. Projects with a vocabulary of their own will gain less, so use the same term for the same thing. [Results](tests/search/results.md) · [How it is measured](tests/search/README.md)
 
 - **Plain files:** one Markdown file per rule, versioned in Git, readable without the tool.
 - **Made for agents:** `reqmd init` tells them in `AGENTS.md` how to find, write and change rules.
@@ -99,10 +99,11 @@ state: active
 A reader can extend a loan before it is due.
 ```
 
-Add it. No other rule exists yet, so there is nothing to judge:
+Add it. The search words are other names for the same things, so that rules with other words are found too. They do not get into
+the rule. No other rule exists yet, so there is nothing to judge:
 
 ```console
-$ reqmd create extend.md --prefix FR-LOAN
+$ reqmd create extend.md --prefix FR-LOAN --search-words "renew, prolong, period"
 created FR-LOAN-01: .requirements/fr/FR-LOAN-01.md
 ```
 
@@ -122,7 +123,7 @@ A reader MUST NOT extend a loan while someone else has reserved the book.
 `rationale` is optional and says why the rule exists. This time `reqmd` stops and shows what has to be judged:
 
 ```console
-$ reqmd create reserved.md --prefix FR-LOAN
+$ reqmd create reserved.md --prefix FR-LOAN --search-words "renew, hold, waiting"
 === Best matches, best first: 1 ===
 
 FR-LOAN-01  A loan can be extended
@@ -147,7 +148,7 @@ Fill in the list. Its first lines explain the four judgements:
 Then run the command again with the list:
 
 ```console
-$ reqmd create reserved.md --prefix FR-LOAN --review reserved.review.yaml
+$ reqmd create reserved.md --prefix FR-LOAN --search-words "renew, hold, waiting" --review reserved.review.yaml
 created FR-LOAN-02: .requirements/fr/FR-LOAN-02.md
 $ reqmd check
 no problems in 2 requirement(s)
@@ -186,7 +187,7 @@ agent does not read `AGENTS.md`, point it to that file.
 | `reqmd agent-instructions` | Explain to a coding agent how to work with requirements |
 | `reqmd list` | List rules, by domain, tag or state; `--state active` leaves out rules that are `retiring` |
 | `reqmd show` | Print rules with their relations from both sides |
-| `reqmd related` | Find the rules about the same thing as a rule or a draft |
+| `reqmd related` | Find the rules about the same thing as a rule or a draft, with `--search-words` also in other words |
 | `reqmd create` | Add a rule once every related one is judged |
 | `reqmd replace` | Add a rule that takes the place of others |
 | `reqmd activate` | A planned rule is built, or one that is `retiring` stays after all |

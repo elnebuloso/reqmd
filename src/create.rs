@@ -122,7 +122,14 @@ fn write_if_judged(
     let change = prepare(project, args, draft, reason)?;
 
     let header = &draft.rule.header;
-    let related = related::find(project, None, header, &draft.rule.text, &header.replaces);
+    let related = related::find(
+        project,
+        None,
+        header,
+        &draft.rule.text,
+        &args.search_words,
+        &header.replaces,
+    );
     let to_judge: Vec<&Requirement> = related
         .matches
         .iter()
