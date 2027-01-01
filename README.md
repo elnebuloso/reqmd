@@ -24,28 +24,32 @@
 
 ## Why
 
-You ask a coding agent for a new rule: "A reader can extend a loan at any time." In another file, written months ago, it says
-that a reserved book cannot be extended. The agent does not look there, and now your project demands both.
+You ask a coding agent to change a rule: "A refund is paid out within 7 days instead of 14." In another file, written months ago,
+it says that a medical certificate can be handed in up to a week after the course. Now a refund can be overdue before anyone
+knows that it is owed.
 
-With hundreds of rules that happens easily. So when a rule is written, `reqmd` searches for the rules about the same thing and
-shows them. It adds the new rule only after the closest of them were judged.
+To notice that, an agent has to look through all rules every time, and that costs time and tokens. `reqmd` shows it the closest
+rules with one command and writes the new rule with a second one. It adds the rule only after the closest of them were judged.
 
-**Does it help?** We measured it with version 0.1.0 on a real set of 476 rules with 40 known contradictions, in 160 agent runs:
+**What does it bring?** We let agents add and change rules in a made-up set of 230 rules, half of them with `reqmd`, half only
+with the files and a short guide:
 
-| | Agent noticed the contradiction and asked before writing |
-| --- | --- |
-| without `reqmd` | 17 of 80 runs (21 %) |
-| with `reqmd` | 38 of 80 runs (48 %) |
+| | with `reqmd` | without |
+| --- | --- | --- |
+| price of a new rule | **0.06 USD** | 0.13 USD |
+| price of a changed rule | **0.09 USD** | 0.15 USD |
+| time for a new rule | **8 s** | 24 s |
+| time for a changed rule | **13 s** | 19 s |
+| changes recorded correctly | **16 of 16** | 14 of 16 |
+| hidden contradictions reported to the user | 23 of 24 | 24 of 24 |
 
-So agents notice clearly more, but still miss about half. They also raise more false alarms: 12 instead of 3 rules were called a
-contradiction that is none. Without `reqmd` they had the same files and a short guide that told them to look for contradictions.
+So agents need about half the tokens and money, and the files stay in order. **They do not notice more contradictions than a good
+agent that searches on its own**, at least not in a set of this size. These are few runs with one model and made-up rules.
+[All results](tests/agents/results.md) · [How it was measured](tests/agents/README.md)
 
-**You cannot check these numbers yourself:** the rules come from a private project and are not public. It was also only one
-project and one model. [More about the measurement](.backlog/decisions/Build-a-requirements-tool-of-our-own.md)
-
-What you can repeat is how well the search finds the rules that matter, with `make search` and a made-up set of 230 rules. It
-shows 54 of the 55 rules expected if an agent names other words for the same things, which `reqmd create` demands, and 44 without
-them. Projects with a vocabulary of their own will gain less, so use the same term for the same thing. [Results](tests/search/results.md) · [How it is measured](tests/search/README.md)
+The search alone can be measured for free with `make search`. It shows 54 of 55 expected rules if an agent names other words for
+the same things, and 44 without them. Projects with a vocabulary of their own will gain less, so use the same term for the same
+thing. [Results](tests/search/results.md) · [How it is measured](tests/search/README.md)
 
 - **Plain files:** one Markdown file per rule, versioned in Git, readable without the tool.
 - **Made for agents:** `reqmd init` tells them in `AGENTS.md` how to find, write and change rules.
