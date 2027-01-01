@@ -308,3 +308,20 @@ fn retiring_names_the_titles_and_the_configuration_that_refer_to_the_rule() {
         assert!(output.contains(&note), "{output}");
     }
 }
+
+#[test]
+fn a_rationale_stays_when_the_rule_ends_and_others_that_name_the_rule_are_listed() {
+    let library = Library::new("state-rationale");
+    let rule = |rationale: &str| {
+        format!("---\ntitle: T\nstate: active\nrationale: {rationale}\n---\nRule.\n")
+    };
+    library.write("fr/FR-LOAN-07.md", &rule("The law demands it"));
+    library.write("fr/FR-LOAN-08.md", &rule("Follows from FR-LOAN-07"));
+    let output = changed(&library, &["retire", "FR-LOAN-07", "--reason", "New law"]);
+    assert!(output.contains("FR-LOAN-08 still refers to FR-LOAN-07"));
+    let shown = library.run(&["show", "FR-LOAN-07"]).stdout;
+    assert!(
+        shown.contains("state: retired\nrationale: The law demands it\nreason: New law\n"),
+        "{shown}"
+    );
+}

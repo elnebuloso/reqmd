@@ -115,12 +115,12 @@ impl Change {
         for rule in &self.after.requirements {
             let relations = &rule.header.relations;
             let mentions = rule.mentions();
-            let title = rule.title_mentions();
+            let fields = rule.field_mentions();
             for id in &self.gone {
                 let is_named = relations.exception_to.contains(id)
                     || relations.uses.contains(id)
                     || mentions.iter().any(|(_, mentioned)| mentioned == id)
-                    || title.contains(id);
+                    || fields.iter().any(|(_, mentioned)| mentioned == id);
                 if is_named && !rule.header.state.no_longer_holds() {
                     self.notes.push(format!(
                         "{} still refers to {id}, point it to another rule or remove the link",

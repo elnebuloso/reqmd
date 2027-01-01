@@ -3,7 +3,7 @@ use std::path::Path;
 use std::str::FromStr;
 
 use clap::ValueEnum;
-use serde::Deserialize;
+use serde::{Deserialize, Deserializer};
 use serde_saphyr::granit_parser::{Event, Parser};
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
@@ -152,9 +152,17 @@ pub struct Header {
     pub tags: Vec<String>,
     #[serde(default)]
     pub relations: Relations,
+    /// Why the rule exists, unlike `reason`, which says why it no longer holds.
+    #[serde(default, deserialize_with = "empty_without_value")]
+    pub rationale: Option<String>,
     pub reason: Option<String>,
     #[serde(default)]
     pub replaces: Vec<Id>,
+}
+
+/// Keeps a field without a value apart from a missing one, so that `check` can report it.
+fn empty_without_value<'de, D: Deserializer<'de>>(field: D) -> Result<Option<String>, D::Error> {
+    Option::deserialize(field).map(|value| Some(value.unwrap_or_default()))
 }
 
 impl Header {
@@ -201,10 +209,19 @@ impl Requirement {
         self.others_in(&self.text)
     }
 
-    /// Other rules named in the title, except those in `replaces`.
-    pub fn title_mentions(&self) -> Vec<Id> {
-        let title = self.others_in(&self.header.title);
-        title.into_iter().map(|(_, id)| id).collect()
+    /// Other rules named in the title and the rationale, except those in `replaces`.
+    pub fn field_mentions(&self) -> Vec<(&'static str, Id)> {
+        let rationale = self.header.rationale.as_deref().unwrap_or_default();
+        [
+            ("title", self.header.title.as_str()),
+            ("rationale", rationale),
+        ]
+        .into_iter()
+        .flat_map(|(field, text)| {
+            let others = self.others_in(text).into_iter();
+            others.map(move |(_, id)| (field, id))
+        })
+        .collect()
     }
 
     fn others_in(&self, text: &str) -> Vec<(usize, Id)> {

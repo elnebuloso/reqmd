@@ -88,11 +88,12 @@ title: A reserved book cannot be extended
 state: planned
 relations:
   exception_to: [FR-LOAN-01]
+rationale: Readers who wait for a book should not be blocked forever.
 ---
 A reader MUST NOT extend a loan while someone else has reserved the book.
 ```
 
-This time `reqmd` stops and shows what has to be judged:
+`rationale` is optional and says why the rule exists. This time `reqmd` stops and shows what has to be judged:
 
 ```console
 $ reqmd create reserved.md --prefix FR-LOAN

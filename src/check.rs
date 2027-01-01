@@ -101,6 +101,13 @@ fn fields(project: &Project, requirement: &Requirement) -> Vec<String> {
     if header.title.trim().is_empty() {
         problems.push("the `title` is empty".to_string());
     }
+    if header
+        .rationale
+        .as_ref()
+        .is_some_and(|r| r.trim().is_empty())
+    {
+        problems.push("the `rationale` is empty".to_string());
+    }
     for tag in &header.tags {
         if !project.config.tags.contains_key(tag) {
             problems.push(format!("the tag `{tag}` is not in config.yaml"));
@@ -108,10 +115,15 @@ fn fields(project: &Project, requirement: &Requirement) -> Vec<String> {
     }
     let state = header.state;
     if !state.no_longer_holds() {
-        let named = requirement.title_mentions();
-        let wrong = named.iter().filter_map(|id| wrong_name(project, id));
-        let wrong = wrong.chain(without_hyphen(project, &header.title));
-        problems.extend(wrong.map(|reason| format!("the `title` {reason}")));
+        for (field, id) in requirement.field_mentions() {
+            let wrong = wrong_name(project, &id);
+            problems.extend(wrong.map(|reason| format!("the `{field}` {reason}")));
+        }
+        let rationale = header.rationale.as_deref().unwrap_or_default();
+        for (field, text) in [("title", header.title.as_str()), ("rationale", rationale)] {
+            let wrong = without_hyphen(project, text).into_iter();
+            problems.extend(wrong.map(|reason| format!("the `{field}` {reason}")));
+        }
     }
     let has_reason = header.reason.as_ref().is_some_and(|r| !r.trim().is_empty());
     if state.needs_reason() && !has_reason {

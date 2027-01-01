@@ -142,3 +142,22 @@ fn unknown_ids_and_unreadable_files_are_refused() {
         assert!(run.stderr.contains(reason), "{}", run.stderr);
     }
 }
+
+#[test]
+fn a_rationale_is_shown_but_does_not_count_as_a_match() {
+    let library = Library::new("related-rationale");
+    library.write(
+        "fr/FR-USER-07.md",
+        "---\ntitle: Shelves are blue\nstate: active\nrationale: Zebras\n---\nPaint shelves.\n",
+    );
+    library.draft("title: Zebras\nstate: active", "Zebras.");
+    let run = library.run(&["related", "draft.md"]);
+    assert!(run.stdout.contains("best first: 0 "), "{}", run.stdout);
+    library.draft("title: Shelves\nstate: active", "Shelves.");
+    let run = library.run(&["related", "draft.md"]);
+    assert!(
+        run.stdout.contains("\nrationale: Zebras\n"),
+        "{}",
+        run.stdout
+    );
+}

@@ -195,3 +195,19 @@ fn nothing_is_written_while_a_file_cannot_be_read() {
     refused(&library, &FIRST, &["FR-LOAN-40.md"]);
     assert!(!library.folder.join("draft.review.yaml").exists());
 }
+
+#[test]
+fn a_rationale_is_taken_over_from_the_draft() {
+    let library = Library::new("create-rationale");
+    library.draft(
+        "title: Zebras\nstate: active\nrationale: The law demands it",
+        "Zebras.",
+    );
+    let run = library.run(&["create", "draft.md", "--prefix", "FR-USER"]);
+    assert!(run.success, "{}", run.stderr);
+    let created = library.read(".requirements/fr/FR-USER-02.md");
+    assert!(
+        created.contains("\nrationale: The law demands it\n"),
+        "{created}"
+    );
+}

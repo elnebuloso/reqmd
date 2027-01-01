@@ -70,6 +70,7 @@ references: [src, tests]
 ---
 title: A reserved book cannot be extended
 state: active
+rationale: Readers who wait for a book should not be blocked forever.
 tags: [fair-access]
 relations:
   exception_to: [FR-LOAN-03]
@@ -92,11 +93,17 @@ A reader MUST NOT extend a loan while someone else has reserved the book.
 | `state` | Whether the rule holds, does not hold yet or no longer holds | yes |
 | `tags` | Topics that cut across domains, only those listed in `config.yaml` | no |
 | `relations` | Links to other rules | no |
+| `rationale` | Why the rule exists, for example the law or contract it comes from or why an exception was granted | no |
 | `reason` | Why the rule no longer holds or will be dropped | for `retiring`, `replaced`, `retired` and `discarded`; not allowed otherwise |
 | `replaces` | IDs of the rules this one takes the place of | only for a successor |
 
 Put a value in quotes if it contains `: ` or ` #`. Without quotes, YAML rejects the first and silently drops everything
 after the second. As a comment cannot be told from text cut off by accident, comments are not allowed in the fields.
+
+`rationale` and `reason` are two different things: the first says why a rule was made and stays in the file when the rule no longer
+holds, the second says why it ended. `reqmd related` shows the `rationale`, but does not search in it.
+
+Leave `rationale` out if there is nothing to say, as an empty one is reported.
 
 ### States
 
@@ -133,7 +140,7 @@ it come only these steps, each written like `- **Given** Ben has borrowed a book
 
 A long step may continue on the next line, indented by two spaces.
 
-The title and the text can name other rules by their ID. As with relations, a rule that is `planned`, `active` or `retiring` can
+The title, the `rationale` and the text can name other rules by their ID. As with relations, a rule that is `planned`, `active` or `retiring` can
 only name rules in one of these three states. The rules in its `replaces` are an exception, so it can explain what it replaces.
 An ID without the hyphen before the number, such as `FR-LOAN12`, is reported, also in the sentences of `config.yaml`.
 

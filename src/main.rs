@@ -340,6 +340,9 @@ fn render(project: &Project, requirement: &Requirement) -> String {
         format!("{id}  {}", header.title),
         format!("state: {}", header.state),
     ];
+    if let Some(rationale) = &header.rationale {
+        lines.push(format!("rationale: {rationale}"));
+    }
     if let Some(reason) = &header.reason {
         lines.push(format!("reason: {reason}"));
     }

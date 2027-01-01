@@ -53,6 +53,9 @@ end your work with the proposal. The same holds for a new kind or tag.
      allowed. A long step may continue on the next line, indented by two spaces.
    - Optional fields: `tags: [fair-access]`, and `relations:` with `exception_to: [FR-LOAN-03]` for an intended exception to
      another rule or `uses: [FR-LOAN-03]` for a rule this one builds on. Write a relation in one of the two files only.
+   - `rationale: Readers who wait should not be blocked forever.` is optional too and says in a sentence why the rule exists. It
+     helps most for an exception, a threshold or a rule from a law or contract. **Never invent it:** write only what the user or
+     a source says, and otherwise leave it out. What the rule demands belongs in the text, not here.
    - The text can name other rules by their ID, but only rules that are `planned`, `active` or `retiring` and those in `replaces`.
    - Put a value in quotes if it contains `: ` or ` #`.
 2. Run `reqmd create draft.md --prefix FR-LOAN`. It writes nothing yet, but prints the related rules and creates

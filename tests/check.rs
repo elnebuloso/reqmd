@@ -322,6 +322,49 @@ fn reports_ids_in_the_title_that_do_not_exist_or_no_longer_hold() {
 }
 
 #[test]
+fn reports_problems_of_the_rationale() {
+    for (name, rationale, expected) in [
+        ("empty", "' '", "the `rationale` is empty"),
+        ("no-value", "", "the `rationale` is empty"),
+        ("null", "null", "the `rationale` is empty"),
+        (
+            "missing",
+            "See FR-LOAN-99",
+            "the `rationale` names FR-LOAN-99, which does not exist",
+        ),
+        (
+            "old",
+            "See FR-LOAN-05",
+            "the `rationale` names FR-LOAN-05, which is `replaced`",
+        ),
+        (
+            "hyphen",
+            "See FR-LOAN12",
+            "the `rationale` names FR-LOAN12, which is not an ID",
+        ),
+    ] {
+        let content = rule(&format!("state: active\nrationale: {rationale}"));
+        let name = format!("rationale-{name}");
+        assert_problem(&name, "fr/FR-LOAN-07.md", &content, expected);
+    }
+}
+
+#[test]
+fn a_rationale_may_name_what_the_rule_replaces_and_grow_old_with_the_rule() {
+    let library = Library::new("check-rationale-fine");
+    library.write(
+        "fr/FR-LOAN-20.md",
+        &rule("state: planned\nreplaces: [FR-LOAN-05]\nrationale: FR-LOAN-05 was too short"),
+    );
+    library.write(
+        "fr/FR-LOAN-07.md",
+        &rule("state: retired\nreason: R\nrationale: See FR-LOAN-05"),
+    );
+    let run = library.run(&["check"]);
+    assert!(run.success, "{}", run.stdout);
+}
+
+#[test]
 fn reports_ids_in_the_configuration_that_do_not_exist_or_no_longer_hold() {
     for (name, old, new, expected) in [
         (
