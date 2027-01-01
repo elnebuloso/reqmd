@@ -1,0 +1,18 @@
+schema: v1
+kinds:
+  fr: What the system does
+  nfr: How well the system does it
+domains:
+  book: Booking a place on a course
+  cancel: Cancelling a booking or a whole course
+  wait: Waiting lists for full courses
+  pay: Payments, refunds, invoices and vouchers
+  room: Rooms, buildings and their equipment
+  staff: Instructors, their schedules and their pay
+  cert: Certificates and exams
+  account: Accounts, sign-in and personal data
+  report: Reports and ratings for the organiser
+tags:
+  fair-access: Every participant gets a fair chance to get a place
+  refund: Money that is paid back to a participant
+  notification: Messages the system sends to participants
