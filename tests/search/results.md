@@ -34,14 +34,21 @@ For example, the draft "An offered place is held for 24 hours" contradicts the r
 The numbers do not say whether an agent recognises the contradiction once it sees the rule, and they come from made-up rules.
 More about the method: [README.md](README.md)
 
-## Queries of agents
+## What agents get, with 230 and with 1000 rules
 
-What agents really searched for when they were asked to change a rule, and the third rule that the change
-contradicts. They get a shorter list with up to 30 rules, which shows **24 of 24** of these rules.
+`reqmd related --text` shows agents up to 30 rules. A changed rule is harder: the query is about the rule that
+changes, and the expected rule is a third one that stands against the change. Those queries are the words that
+agents really used.
 
-| Expected rules | Number | In the first 5 | In the first 10 | In the first 20 |
-| --- | --- | --- | --- | --- |
-| **all** | 24 | 15 (62 %) | 19 (79 %) | 21 (87 %) |
+| Query for a | Rules in the set | Expected rules | In the first 10 | In the first 20 | In the first 30 |
+| --- | --- | --- | --- | --- | --- |
+| new rule | 230 | 55 | 53 (96 %) | 55 (100 %) | 55 (100 %) |
+| new rule | 1000 | 55 | 49 (89 %) | 53 (96 %) | 54 (98 %) |
+| new rule against one of the 770 | 1000 | 18 | 16 (88 %) | 17 (94 %) | 18 (100 %) |
+| changed rule | 230 | 24 | 19 (79 %) | 21 (87 %) | 24 (100 %) |
+| changed rule | 1000 | 24 | 13 (54 %) | 17 (70 %) | 19 (79 %) |
+
+The tables below are about drafts in a file and the 230 rules.
 
 ## With search words
 

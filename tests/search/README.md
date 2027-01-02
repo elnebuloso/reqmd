@@ -4,6 +4,8 @@
 measured how well that works. The rules are about a made-up course booking, so everybody can repeat the measurement.
 
 - `.requirements/`: 230 rules. Try it yourself in this folder, for example with `reqmd related FR-CANCEL-01`.
+- `more/`: 770 more rules, so that a set of 1000 can be measured too, and its own `drafts.yaml`. Five authors wrote them with
+  different words for the same things. The 230 stay as they are, so that results can be compared.
 - `drafts.yaml`: drafts of new rules, and for each the rules in force that should be shown because they contradict the draft, say
   the same or are the rule it makes an exception to.
 - `search_words` in `drafts.yaml`: what an agent passes to `--search-words`. An agent named them for each draft in January 2027.
@@ -33,6 +35,11 @@ The same version always gives the same result. `make test` fails if the result i
 In January 2027 two agents with different models read all rules and drafts without knowing the expectations. Each of them named all
 55 expected rules. One rule that both found missing was added, one that both called arguable was removed, and two titles that did
 not fit their text were changed. No person has checked the expectations yet.
+
+For the 1000 rules two agents looked for contradictions and duplicates, and a third one checked all corrections. What they found
+in the 770 was corrected or replaced. Among the 230 some remain, mostly a general permission against a limit, such as "can book
+while there is a free place" against "at most 5 bookings". Another agent judged all drafts and changes against the 1000 rules
+without knowing the expectations, and named each of the 99 expected rules.
 
 ## What it does not show
 

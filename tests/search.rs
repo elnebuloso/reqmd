@@ -2,11 +2,12 @@
 
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::thread;
 
 use serde::Deserialize;
+use serde::de::DeserializeOwned;
 
 const RESULTS: &str = "tests/search/results.md";
 
@@ -70,11 +71,15 @@ struct Query {
     expected: Vec<String>,
 }
 
-/// The output of `reqmd` for the made-up rules in `tests/search`.
+/// The output of `reqmd` for the 230 made-up rules in `tests/search`.
 fn reqmd(args: &[&str]) -> String {
+    reqmd_in(Path::new("tests/search"), args)
+}
+
+fn reqmd_in(folder: &Path, args: &[&str]) -> String {
     let output = Command::new(env!("CARGO_BIN_EXE_reqmd"))
         .args(args)
-        .current_dir("tests/search")
+        .current_dir(folder)
         .output()
         .unwrap();
     let error = String::from_utf8(output.stderr).unwrap();
@@ -108,19 +113,78 @@ fn places(number: usize, draft: &Draft, options: &[&str]) -> Vec<Option<usize>> 
     draft.expected.iter().map(place).collect()
 }
 
-/// The place of each expected rule in the short list that agents get.
-fn places_for_query(query: &Query) -> Vec<Option<usize>> {
-    let Query {
-        text, search_words, ..
-    } = query;
-    let output = reqmd(&["related", "--text", text, "--search-words", search_words]);
-    let (lines, _) = output.split_once("\n\n").unwrap();
-    let found: Vec<&str> = lines
-        .lines()
-        .map(|l| l.split(' ').next().unwrap())
-        .collect();
-    let place = |id: &String| found.iter().position(|f| f == id).map(|index| index + 1);
-    query.expected.iter().map(place).collect()
+/// Puts the 230 rules and the 770 others into one folder.
+fn all_rules(name: &str) -> PathBuf {
+    let folder = Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
+    let _ = fs::remove_dir_all(&folder);
+    for kind in ["fr", "nfr"] {
+        let target = folder.join(".requirements").join(kind);
+        fs::create_dir_all(&target).unwrap();
+        for source in ["tests/search/.requirements", "tests/search/more"] {
+            for file in fs::read_dir(Path::new(source).join(kind)).unwrap() {
+                let file = file.unwrap();
+                fs::copy(file.path(), target.join(file.file_name())).unwrap();
+            }
+        }
+    }
+    let config = folder.join(".requirements/config.yaml");
+    fs::copy("tests/search/more/config.yaml", config).unwrap();
+    folder
+}
+
+/// The place of each expected rule in the short list that agents get, all queries at the same time.
+fn places_in_short_list(folder: &Path, queries: &[Query]) -> Vec<Option<usize>> {
+    let places = |query: &Query| -> Vec<Option<usize>> {
+        let Query {
+            text, search_words, ..
+        } = query;
+        let args = ["related", "--text", text, "--search-words", search_words];
+        let output = reqmd_in(folder, &args);
+        let (lines, _) = output.split_once("\n\n").unwrap();
+        let found: Vec<&str> = lines
+            .lines()
+            .map(|l| l.split(' ').next().unwrap())
+            .collect();
+        let place = |id: &String| found.iter().position(|f| f == id).map(|index| index + 1);
+        query.expected.iter().map(place).collect()
+    };
+    thread::scope(|scope| {
+        let mut running = Vec::new();
+        for query in queries {
+            running.push(scope.spawn(move || places(query)));
+        }
+        running
+            .into_iter()
+            .flat_map(|run| run.join().unwrap())
+            .collect()
+    })
+}
+
+fn short_list_row(name: &str, rules: usize, places: &[Option<usize>]) -> String {
+    let within = |last: usize| {
+        let found = places.iter().flatten().filter(|p| **p <= last).count();
+        format!("{found} ({} %)", found * 100 / places.len())
+    };
+    format!(
+        "| {name} | {rules} | {} | {} | {} | {} |\n",
+        places.len(),
+        within(10),
+        within(20),
+        within(30)
+    )
+}
+
+fn queries_of(drafts: &[Draft]) -> Vec<Query> {
+    let query = |draft: &Draft| Query {
+        text: draft.text.clone(),
+        search_words: draft.search_words.clone(),
+        expected: draft.expected.clone(),
+    };
+    drafts.iter().map(query).collect()
+}
+
+fn read<T: DeserializeOwned>(path: &str) -> Vec<T> {
+    serde_saphyr::from_str(&fs::read_to_string(path).unwrap()).unwrap()
 }
 
 fn row(name: &str, places: &[Option<usize>]) -> String {
@@ -163,13 +227,29 @@ fn table(drafts: &[Draft], places: &[Vec<Option<usize>>]) -> String {
 fn the_search_finds_the_expected_rules_as_well_as_recorded() {
     let rules = reqmd(&["list"]);
     let in_force = ids(&rules);
-    let yaml = fs::read_to_string("tests/search/drafts.yaml").unwrap();
-    let drafts: Vec<Draft> = serde_saphyr::from_str(&yaml).unwrap();
+    let drafts: Vec<Draft> = read("tests/search/drafts.yaml");
 
-    let yaml = fs::read_to_string("tests/search/queries.yaml").unwrap();
-    let queries: Vec<Query> = serde_saphyr::from_str(&yaml).unwrap();
-    let of_agents: Vec<Option<usize>> = queries.iter().flat_map(places_for_query).collect();
-    let shown = of_agents.iter().flatten().count();
+    let small = Path::new("tests/search");
+    let large = all_rules("search-all-rules");
+    let new_rules = queries_of(&drafts);
+    let new_rules_against_others = queries_of(&read("tests/search/more/drafts.yaml"));
+    let changes: Vec<Query> = read("tests/search/queries.yaml");
+    let mut short_lists = String::new();
+    for (name, folder, rules, queries) in [
+        ("new rule", small, 230, &new_rules),
+        ("new rule", &large, 1000, &new_rules),
+        (
+            "new rule against one of the 770",
+            &large,
+            1000,
+            &new_rules_against_others,
+        ),
+        ("changed rule", small, 230, &changes),
+        ("changed rule", &large, 1000, &changes),
+    ] {
+        let places = places_in_short_list(folder, queries);
+        short_lists += &short_list_row(name, rules, &places);
+    }
 
     // At the same time, as one after the other takes ten seconds.
     let (without, with): (Vec<_>, Vec<_>) = thread::scope(|scope| {
@@ -203,10 +283,13 @@ fn the_search_finds_the_expected_rules_as_well_as_recorded() {
         "# Results of the search\n\n\
          Written by `make search`, do not edit. {} drafts, {} rules in force.\n\n\
          {EXPLANATION}\n\
-         ## Queries of agents\n\n\
-         What agents really searched for when they were asked to change a rule, and the third rule that the change\n\
-         contradicts. They get a shorter list with up to 30 rules, which shows **{shown} of {}** of these rules.\n\n\
-         {TABLE_HEAD}{}\n\
+         ## What agents get, with 230 and with 1000 rules\n\n\
+         `reqmd related --text` shows agents up to 30 rules. A changed rule is harder: the query is about the rule that\n\
+         changes, and the expected rule is a third one that stands against the change. Those queries are the words that\n\
+         agents really used.\n\n\
+         | Query for a | Rules in the set | Expected rules | In the first 10 | In the first 20 | In the first 30 |\n\
+         | --- | --- | --- | --- | --- | --- |\n{short_lists}\n\
+         The tables below are about drafts in a file and the 230 rules.\n\n\
          ## With search words\n\n{}\n\
          ## Without search words\n\n{}\n\
          ## Each draft\n\n\
@@ -215,8 +298,6 @@ fn the_search_finds_the_expected_rules_as_well_as_recorded() {
          | --- | --- | --- | --- | --- |\n{single}",
         drafts.len(),
         in_force.len(),
-        of_agents.len(),
-        row("**all**", &of_agents),
         table(&drafts, &with),
         table(&drafts, &without),
     );
@@ -234,4 +315,5 @@ fn the_search_finds_the_expected_rules_as_well_as_recorded() {
 #[test]
 fn the_made_up_rules_are_valid() {
     reqmd(&["check"]);
+    reqmd_in(&all_rules("search-check"), &["check"]);
 }

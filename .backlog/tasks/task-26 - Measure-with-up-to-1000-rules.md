@@ -1,10 +1,14 @@
 ---
 id: TASK-26
 title: Measure with up to 1000 rules
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2027-01-01T23:49:18Z'
+updated_date: '2027-01-02T00:09:56Z'
+field_updated_at:
+  status: '2027-01-02T00:09:56.877Z'
+  content: '2027-01-02T00:09:56.877Z'
 labels: []
 dependencies: []
 references:
@@ -15,6 +19,10 @@ ordinal: 26000
 workflow_history:
   - at: '2027-01-01T23:49:20Z'
     status: In Progress
+  - at: '2027-01-02T00:09:56Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2, 3, 4, 5]}
 ---
 
 ## Description
@@ -29,9 +37,29 @@ Order: write the rules, let agents check them and all expectations without knowi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 770 more made-up rules are checked in apart from the 230, and `reqmd check` finds no problem in all 1000
-- [ ] #2 Two agents have looked for contradictions between the rules, and those confirmed are removed
-- [ ] #3 There are new drafts and changes that contradict new rules, written down before they are measured
-- [ ] #4 All expectations are checked again without knowing them against the 1000 rules
-- [ ] #5 `make search` reports the result for 230 and for 1000 rules
+- [x] #1 770 more made-up rules are checked in apart from the 230, and `reqmd check` finds no problem in all 1000
+- [x] #2 Two agents have looked for contradictions between the rules, and those confirmed are removed
+- [x] #3 There are new drafts and changes that contradict new rules, written down before they are measured
+- [x] #4 All expectations are checked again without knowing them against the 1000 rules
+- [x] #5 `make search` reports the result for 230 and for 1000 rules
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+`tests/search/more` has 770 more rules, 16 drafts that contradict them and its own `config.yaml`, `tests/agents/changes-more.json` has 16 changes. `make search` reports the result for 230 and for 1000 rules.
+
+- Two agents found 95 pairs that could contradict and 46 duplicates, 35 of the pairs among the 230. Those in the 770 were corrected or replaced, and checked once more. Some that only collide when read very strictly remain.
+- All 99 expectations were named by an agent that did not know them.
+- What agents get in a list of 30:
+
+| | 230 rules | 1000 rules |
+| --- | --- | --- |
+| new rule | 55 of 55 | 54 of 55 |
+| new rule against one of the 770 | | 18 of 18 |
+| changed rule with a hidden contradiction | 24 of 24 | 19 of 24 |
+
+- The tests are built with light optimisation now, as the measurement took 25 seconds without it and takes 5 with it.
+
+Next: improve the search for changed rules, then measure with agents.
+<!-- SECTION:FINAL_SUMMARY:END -->
