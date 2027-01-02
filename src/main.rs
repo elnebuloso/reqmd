@@ -399,8 +399,9 @@ fn related(project: &Project, rule: &str, search_words: &str) -> Result<Output, 
 }
 
 const NEXT_STEP: &str = "\
-If one of them and the new rule cannot both hold in some case, write nothing and ask the user which of the two holds, unless
-the user has already decided to change that rule. Otherwise write the rule with this one command:
+If one of them and the new rule cannot both hold in some case, write nothing yet and ask the user which of the two holds. If the
+user has decided to change a rule, only that rule is settled: a contradiction with any other is still a question to ask first,
+not a remark to add afterwards. Otherwise write the rule with this one command:
 reqmd add --prefix <KIND-DOMAIN> --title \"<what holds, in one short sentence>\" --text \"<the rule>\" --search-words \"<the same words>\" --judged \"<ID>: <a case and why both hold in it>\"
 Repeat `--judged` for the first 3 rules, not counting replaced ones. Further options, only if needed, there are no others:
 --replaces <ID>      it takes the place of this rule, which holds until the new one is built; `reqmd show <ID>` prints it in full
