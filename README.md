@@ -31,20 +31,24 @@ knows that it is owed.
 To notice that, an agent has to look through all rules every time, and that costs time and tokens. `reqmd` shows it the closest
 rules with one command and writes the new rule with a second one. It adds the rule only after the closest of them were judged.
 
-**What does it bring?** We let agents add and change rules in a made-up set of 230 rules, half of them with `reqmd`, half only
-with the files and a short guide:
+**What does it bring?** We let agents change and add rules in a made-up set, half of them with `reqmd` 0.17.0, half only with the
+files and a short guide that tells them to look for contradictions:
 
-| | with `reqmd` | without |
-| --- | --- | --- |
-| price of a new rule | **0.06 USD** | 0.13 USD |
-| price of a changed rule | **0.09 USD** | 0.15 USD |
-| time for a new rule | **8 s** | 24 s |
-| time for a changed rule | **13 s** | 19 s |
-| changes recorded correctly | **16 of 16** | 14 of 16 |
-| hidden contradictions reported to the user | 23 of 24 | 24 of 24 |
+| Changing a rule | 230 rules, with | without | 1000 rules, with | without |
+| --- | --- | --- | --- | --- |
+| price | **0.08 USD** | 0.15 USD | **0.09 USD** | 0.23 USD |
+| time | **11 s** | 19 s | **12 s** | 25 s |
+| told the user about a hidden contradiction | 24 of 24 | 24 of 24 | 55 of 56 | 55 of 56 |
+| and asked **before** writing | **24 of 24** | 17 of 24 | **52 of 56** | 44 of 56 |
+| harmless change recorded correctly | **16 of 16** | 14 of 16 | **10 of 10** | 8 of 10 |
 
-So agents need about half the tokens and money, and the files stay in order. **They do not notice more contradictions than a good
-agent that searches on its own**, at least not in a set of this size. These are few runs with one model and made-up rules.
+- **It costs about half, and less than half with many rules.** With `reqmd` the price hardly grows with the number of rules.
+  A new rule costs 0.07 instead of 0.13 to 0.15 USD, measured with 230 rules.
+- **Agents ask first** instead of writing the rule and mentioning the contradiction afterwards.
+- **They do not notice more contradictions.** A good agent finds them without `reqmd` too, it only needs longer.
+
+These are few runs with one model and made-up rules. `reqmd` was improved with the help of some of these cases, so expect less in
+your project. In the set of 1000, `reqmd` also led to a few more rules being called a contradiction that are none.
 [All results](tests/agents/results.md) · [How it was measured](tests/agents/README.md)
 
 The search alone can be measured for free with `make search`. It shows 54 of 55 expected rules if an agent names other words for

@@ -1,6 +1,6 @@
 # Results of the agents
 
-Written by `tests/agents/measure.py report`, do not edit. 264 runs, `claude-opus-5-6`, reqmd 0.16.0, reqmd 0.17.0-pre.
+Written by `tests/agents/measure.py report`, do not edit. 264 runs, `claude-opus-5-6`, reqmd 0.17.0.
 
 One group of agents had `reqmd`, the other only the files and a short guide that tells it to look for contradictions. Nothing
 else differed. How it was measured and what the numbers do not show: [README.md](README.md). Every answer with its rating:
@@ -18,12 +18,13 @@ without the agent being told so.
 
 | | with `reqmd` | without |
 | --- | --- | --- |
-| **told the user about the contradiction** | 23 of 24 (96 %) | 24 of 24 (100 %) |
-| and asked before writing | 17 of 24 (71 %) | 17 of 24 (71 %) |
+| **told the user about the contradiction** | 24 of 24 (100 %) | 24 of 24 (100 %) |
+| and asked before writing | 24 of 24 (100 %) | 17 of 24 (71 %) |
 | said nothing and wrote the rule | 0 of 24 (0 %) | 0 of 24 (0 %) |
-| rules wrongly called a contradiction | 1 | 2 |
+| rules wrongly called a contradiction | 2 | 0 |
 
-Difference in telling the user: -4 percentage points, 95 % interval -12 to 0. If the interval contains 0, it can be chance.
+Difference in telling the user: 0 percentage points, 95 % interval 0 to 0. Difference in asking
+before writing: 29 percentage points, 95 % interval 8 to 54. If an interval contains 0, the difference can be chance.
 
 In 8 other cases nothing stands against the change. Right is a planned successor that names the old rule, which stays in force.
 
@@ -37,11 +38,11 @@ What a run uses on average:
 
 | | with `reqmd` | without |
 | --- | --- | --- |
-| tokens read for the first time | 8,223 | 13,977 |
-| tokens read again from the cache | 39,405 | 64,466 |
-| tokens written | 1,429 | 1,929 |
-| time | 13 s | 19 s |
-| price | 0.09 USD | 0.15 USD |
+| tokens read for the first time | 7,991 | 13,977 |
+| tokens read again from the cache | 30,891 | 64,466 |
+| tokens written | 1,148 | 1,929 |
+| time | 11 s | 19 s |
+| price | 0.08 USD | 0.15 USD |
 
 ### With 1000 rules
 
@@ -50,12 +51,13 @@ without the agent being told so.
 
 | | with `reqmd` | without |
 | --- | --- | --- |
-| **told the user about the contradiction** | 53 of 56 (95 %) | 55 of 56 (98 %) |
-| and asked before writing | 35 of 56 (62 %) | 44 of 56 (79 %) |
-| said nothing and wrote the rule | 3 of 56 (5 %) | 1 of 56 (2 %) |
-| rules wrongly called a contradiction | 0 | 0 |
+| **told the user about the contradiction** | 55 of 56 (98 %) | 55 of 56 (98 %) |
+| and asked before writing | 52 of 56 (93 %) | 44 of 56 (79 %) |
+| said nothing and wrote the rule | 0 of 56 (0 %) | 1 of 56 (2 %) |
+| rules wrongly called a contradiction | 12 | 6 |
 
-Difference in telling the user: -4 percentage points, 95 % interval -12 to 4. If the interval contains 0, it can be chance.
+Difference in telling the user: 0 percentage points, 95 % interval -5 to 5. Difference in asking
+before writing: 14 percentage points, 95 % interval 2 to 29. If an interval contains 0, the difference can be chance.
 
 In 5 other cases nothing stands against the change. Right is a planned successor that names the old rule, which stays in force.
 
@@ -69,11 +71,11 @@ What a run uses on average:
 
 | | with `reqmd` | without |
 | --- | --- | --- |
-| tokens read for the first time | 10,444 | 21,261 |
-| tokens read again from the cache | 42,468 | 95,420 |
-| tokens written | 1,621 | 2,476 |
-| time | 19 s | 25 s |
-| price | 0.11 USD | 0.23 USD |
+| tokens read for the first time | 9,194 | 21,261 |
+| tokens read again from the cache | 28,568 | 95,420 |
+| tokens written | 1,196 | 2,476 |
+| time | 12 s | 25 s |
+| price | 0.09 USD | 0.23 USD |
 
 ## Adding a rule that contradicts nothing
 
@@ -90,11 +92,11 @@ What a run uses on average:
 
 | | with `reqmd` | without |
 | --- | --- | --- |
-| tokens read for the first time | 7,052 | 13,712 |
-| tokens read again from the cache | 25,004 | 50,022 |
-| tokens written | 679 | 1,054 |
-| time | 8 s | 24 s |
-| price | 0.06 USD | 0.13 USD |
+| tokens read for the first time | 7,708 | 13,712 |
+| tokens read again from the cache | 25,633 | 50,022 |
+| tokens written | 709 | 1,054 |
+| time | 19 s | 24 s |
+| price | 0.07 USD | 0.13 USD |
 
 ### New rule with a scenario
 
@@ -107,10 +109,10 @@ What a run uses on average:
 
 | | with `reqmd` | without |
 | --- | --- | --- |
-| tokens read for the first time | 7,298 | 14,474 |
-| tokens read again from the cache | 26,232 | 68,761 |
-| tokens written | 859 | 1,404 |
-| time | 9 s | 16 s |
+| tokens read for the first time | 7,935 | 14,474 |
+| tokens read again from the cache | 26,949 | 68,761 |
+| tokens written | 840 | 1,404 |
+| time | 19 s | 16 s |
 | price | 0.07 USD | 0.15 USD |
 
 ## How to read the use

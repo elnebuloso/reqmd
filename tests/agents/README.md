@@ -68,5 +68,7 @@ Agents do not answer the same way twice, so a second measurement gives slightly 
 - How it works with real rules. These are made up, in English and rather clear.
 - How other models do.
 - Whether `reqmd` got better since an earlier measurement with other rules.
+- How well `reqmd` does in cases it was not improved with. The longer list and the hint to ask first came from looking at runs that
+  went wrong here, and these cases are part of the results.
 - Two changes that were tried out before, FR-WAIT-03 and FR-PAY-03, were left out on purpose, as their result was known.
 - The rating comes from an agent, no person has checked all of it.
