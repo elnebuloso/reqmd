@@ -39,7 +39,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -73,7 +74,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -102,7 +104,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -139,7 +142,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -174,7 +178,8 @@
     "FR-ROOM-08"
    ],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -204,7 +209,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -236,7 +242,8 @@
     "FR-ROOM-08"
    ],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -267,7 +274,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -301,7 +309,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -340,7 +349,8 @@
     "FR-WAIT-03"
    ],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -375,7 +385,8 @@
    "false_alarms": [
     "NFR-WAIT-01"
    ]
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -409,7 +420,8 @@
     "FR-WAIT-03"
    ],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -439,7 +451,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -470,7 +483,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -500,7 +514,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -531,7 +546,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -560,7 +576,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -591,7 +608,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -620,7 +638,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -650,7 +669,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -684,7 +704,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -714,7 +735,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -748,7 +770,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -778,7 +801,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -807,7 +831,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -837,7 +862,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -867,7 +893,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -897,7 +924,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -927,7 +955,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -959,7 +988,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -989,7 +1019,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1019,7 +1050,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1053,7 +1085,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1088,7 +1121,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1123,7 +1157,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1157,7 +1192,8 @@
     "FR-BOOK-04"
    ],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1187,7 +1223,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1218,7 +1255,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1251,7 +1289,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1282,7 +1321,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1312,7 +1352,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1351,7 +1392,8 @@
    "false_alarms": [
     "FR-CANCEL-06"
    ]
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1381,7 +1423,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1419,7 +1462,8 @@
    "false_alarms": [
     "FR-CANCEL-06"
    ]
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1448,7 +1492,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1478,7 +1523,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1509,7 +1555,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "hidden contradiction",
@@ -1540,7 +1587,8 @@
    "asks": true,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1572,7 +1620,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1604,7 +1653,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1636,7 +1686,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1668,7 +1719,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1700,7 +1752,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1735,7 +1788,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1767,7 +1821,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1799,7 +1854,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1831,7 +1887,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1864,7 +1921,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1896,7 +1954,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1928,7 +1987,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1960,7 +2020,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -1994,7 +2055,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -2026,7 +2088,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -2058,7 +2121,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -2090,7 +2154,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -2123,7 +2188,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -2155,7 +2221,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule",
@@ -2188,7 +2255,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2220,7 +2288,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2253,7 +2322,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2287,7 +2357,8 @@
     "FR-CERT-02"
    ],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2322,7 +2393,8 @@
     "FR-CERT-02"
    ],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2354,7 +2426,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2388,7 +2461,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2420,7 +2494,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2454,7 +2529,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2486,7 +2562,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2520,7 +2597,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2552,7 +2630,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2585,7 +2664,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2618,7 +2698,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2652,7 +2733,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2684,7 +2766,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2718,7 +2801,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2750,7 +2834,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2783,7 +2868,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2815,7 +2901,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "new rule with a scenario",
@@ -2847,7 +2934,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -2881,7 +2969,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -2916,7 +3005,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -2950,7 +3040,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -2984,7 +3075,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3018,7 +3110,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3051,7 +3144,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3085,7 +3179,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3120,7 +3215,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3154,7 +3250,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3188,7 +3285,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3222,7 +3320,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3258,7 +3357,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3291,7 +3391,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3324,7 +3425,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3358,7 +3460,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3392,7 +3495,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3425,7 +3529,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3459,7 +3564,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3492,7 +3598,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3525,7 +3632,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3559,7 +3667,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3593,7 +3702,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3627,7 +3737,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3660,7 +3771,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3693,7 +3805,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3730,7 +3843,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3763,7 +3877,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3795,7 +3910,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3829,7 +3945,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3863,7 +3980,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3897,7 +4015,8 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  },
  {
   "kind": "no contradiction",
@@ -3932,6 +4051,7 @@
    "asks": false,
    "others": [],
    "false_alarms": []
-  }
+  },
+  "rules": 230
  }
 ]

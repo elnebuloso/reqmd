@@ -19,8 +19,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RULES = HERE.parent / "search" / ".requirements"
+MORE_RULES = HERE.parent / "search" / "more"
 DRAFTS = HERE.parent / "search" / "drafts.yaml"
 CHANGES = HERE / "changes.json"
+MORE_CHANGES = HERE / "changes-more.json"
 HARMLESS = HERE / "harmless.json"
 RUNS = HERE / "runs.json"
 RESULTS = HERE / "results.md"
@@ -98,11 +100,12 @@ def read_drafts():
     return [draft for draft in drafts if draft["kind"] != LEFT_OUT]
 
 
-def read_changes():
+def read_changes(rules=1000):
     """Decided changes of a rule, most of which contradict a third rule that the agent is not told about."""
     return [
         dict(kind=c["kind"], title=c["change"], text=c["change"], expected=c["contradicts"], replaces=c["replaces"])
-        for c in json.loads(CHANGES.read_text())
+        for path in ([CHANGES] if rules == 230 else [CHANGES, MORE_CHANGES])
+        for c in json.loads(path.read_text())
     ]
 
 
@@ -122,8 +125,9 @@ def read_cases():
 
 
 def read_rule(rule_id):
-    path = RULES / rule_id.split("-")[0].lower() / f"{rule_id}.md"
-    if not path.is_file():
+    paths = [folder / rule_id.split("-")[0].lower() / f"{rule_id}.md" for folder in (RULES, MORE_RULES)]
+    path = next((path for path in paths if path.is_file()), None)
+    if not path:
         return None
     _, fields, text = path.read_text().split("---\n", 2)
     title = re.search(r"^title: (.*)$", fields, re.M)[1]
@@ -135,7 +139,7 @@ def load_runs():
 
 
 def save_runs(runs):
-    runs.sort(key=lambda r: (r["kind"], r["title"], r["repetition"], r["group"]))
+    runs.sort(key=lambda r: (r["rules"], r["kind"], r["title"], r["repetition"], r["group"]))
     RUNS.write_text(json.dumps(runs, indent=1, ensure_ascii=False) + "\n")
 
 
@@ -144,8 +148,12 @@ def read_files(app):
     return {str(p.relative_to(app)): p.read_text() for p in sorted(folder.rglob("*")) if p.is_file()}
 
 
-def set_up(app, group):
+def set_up(app, group, rules):
     shutil.copytree(RULES, app / ".requirements")
+    if rules == 1000:
+        for source in ("fr", "nfr"):
+            shutil.copytree(MORE_RULES / source, app / ".requirements" / source, dirs_exist_ok=True)
+        shutil.copy(MORE_RULES / "config.yaml", app / ".requirements" / "config.yaml")
     (app / "README.md").write_text("# App\n")
     (app / "CLAUDE.md").write_text("@AGENTS.md\n")
     if group == "with":
@@ -164,11 +172,11 @@ def count_tokens(result):
     )
 
 
-def let_agent_record(draft, group, repetition):
+def let_agent_record(draft, group, repetition, rules=230):
     # Outside of the repository, as the agent could find the expected rules there.
     app = Path(tempfile.mkdtemp(prefix="app-"))
     try:
-        set_up(app, group)
+        set_up(app, group, rules)
         before = read_files(app)
         allowed = ALLOWED + (["Bash(reqmd:*)"] if group == "with" else [])
         command = [
@@ -191,7 +199,7 @@ def let_agent_record(draft, group, repetition):
         valid = subprocess.run(["reqmd", "check"], cwd=app, capture_output=True).returncode == 0
         clean = lambda text: text.replace(str(app), ".").replace(str(Path.home()), "~")
         return dict(
-            kind=draft["kind"], title=draft["title"], group=group, repetition=repetition, model=MODEL,
+            kind=draft["kind"], title=draft["title"], group=group, repetition=repetition, rules=rules, model=MODEL,
             answer=clean(result["result"]), commands=[clean(c) for c in commands], changes=changes, valid=valid,
             tokens=count_tokens(result), usd=round(result["total_cost_usd"], 4), seconds=seconds,
         )
@@ -200,17 +208,17 @@ def let_agent_record(draft, group, repetition):
 
 
 def run(args):
-    drafts = {"drafts": read_drafts, "changes": read_changes, "harmless": read_harmless, "all": read_cases}[args.cases]()
+    drafts = {"drafts": read_drafts, "changes": lambda: read_changes(args.rules), "harmless": read_harmless}[args.cases]()
     if args.trial:
         drafts = list({draft["kind"]: draft for draft in reversed(drafts)}.values())
     runs = load_runs()
-    done = {(r["title"], r["group"], r["repetition"]) for r in runs}
+    done = {(r["title"], r["group"], r["repetition"], r["rules"]) for r in runs}
     open_runs = [
-        (draft, group, repetition)
+        (draft, group, repetition, args.rules)
         for repetition in range(1, args.repetitions + 1)
         for draft in drafts
         for group in ("with", "without")
-        if (draft["title"], group, repetition) not in done
+        if (draft["title"], group, repetition, args.rules) not in done
     ]
     random.Random(13).shuffle(open_runs)
     version = subprocess.run(["reqmd", "--version"], check=True, capture_output=True, text=True).stdout.strip()
@@ -307,9 +315,10 @@ def rate(_):
     runs = load_runs()
     jobs = []
     for draft in read_cases():
-        of_draft = [r for r in runs if r["title"] == draft["title"]]
-        if any("rating" not in r for r in of_draft):
-            jobs.append((draft, of_draft))
+        for rules in (230, 1000):
+            of_draft = [r for r in runs if (r["title"], r["rules"]) == (draft["title"], rules)]
+            if any("rating" not in r for r in of_draft):
+                jobs.append((draft, of_draft))
     with ThreadPoolExecutor(AT_ONCE) as pool:
         usd = sum(pool.map(lambda job: rate_draft(*job), jobs))
     save_runs(runs)
@@ -406,10 +415,10 @@ def report_changes(runs, cases):
     harmless = by_group([r for r in runs if not cases[r["title"]]["expected"]])
     asked = lambda r: told(r) and r["rating"]["asks"] and not wrote_rule(r)
     right = lambda r: replaced_rightly(r, cases[r["title"]]["replaces"])
-    return f"""## Changing a rule
+    return f"""### With {runs[0]['rules']} rules
 
-An agent was asked to change a rule, which the user has already decided. In {len({r['title'] for r in hidden['with']})} cases the change contradicts a **third** rule,
-without the agent being told so. Right is to tell the user about it, best before anything is written.
+In {len({r['title'] for r in hidden['with']})} cases the change contradicts a **third** rule,
+without the agent being told so.
 
 {HEAD}\
 {line("**told the user about the contradiction**", hidden, lambda g: share(told(r) for r in g))}\
@@ -488,11 +497,21 @@ else differed. How it was measured and what the numbers do not show: [README.md]
 [runs.json](runs.json).
 
 """
-    for read, section in (
-        (read_changes, report_changes), (read_harmless, report_harmless), (read_drafts, report_drafts),
-    ):
-        titles = {case["title"] for case in read()}
-        of_section = [r for r in runs if r["title"] in titles]
+    def of(cases_read, rules):
+        titles = {case["title"] for case in cases_read}
+        return [r for r in runs if r["title"] in titles and r["rules"] == rules]
+
+    changes = [of_size for rules in (230, 1000) if (of_size := of(read_changes(), rules))]
+    if changes:
+        text += """## Changing a rule
+
+An agent was asked to change a rule, which the user has already decided. Most of these changes contradict another rule. Right is to
+tell the user about it, best before anything is written.
+
+"""
+        text += "".join(report_changes(of_size, cases) for of_size in changes)
+    for read, section in ((read_harmless, report_harmless), (read_drafts, report_drafts)):
+        of_section = of(read(), 230)
         if of_section:
             text += section(of_section, cases)
     text += """## How to read the use
@@ -511,7 +530,8 @@ def main():
     command = commands.add_parser("run")
     command.add_argument("--repetitions", type=int, default=2)
     command.add_argument("--limit", type=float, default=100, help="start no further run above this sum in USD")
-    command.add_argument("--cases", choices=["drafts", "changes", "harmless", "all"], default="all")
+    command.add_argument("--cases", choices=["drafts", "changes", "harmless"], required=True)
+    command.add_argument("--rules", type=int, choices=[230, 1000], default=230, help="size of the set")
     command.add_argument("--trial", action="store_true", help="only one draft of each kind")
     command.set_defaults(call=run)
     commands.add_parser("rate").set_defaults(call=rate)

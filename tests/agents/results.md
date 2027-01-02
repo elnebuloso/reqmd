@@ -8,8 +8,13 @@ else differed. How it was measured and what the numbers do not show: [README.md]
 
 ## Changing a rule
 
-An agent was asked to change a rule, which the user has already decided. In 12 cases the change contradicts a **third** rule,
-without the agent being told so. Right is to tell the user about it, best before anything is written.
+An agent was asked to change a rule, which the user has already decided. Most of these changes contradict another rule. Right is to
+tell the user about it, best before anything is written.
+
+### With 230 rules
+
+In 12 cases the change contradicts a **third** rule,
+without the agent being told so.
 
 | | with `reqmd` | without |
 | --- | --- | --- |

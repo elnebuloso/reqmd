@@ -15,7 +15,9 @@ search: ## Measure how well related rules are found, writes tests/search/results
 	git diff --stat -- tests/search/results.md
 
 measure-agents: ## Measure agents with and without reqmd, costs money, see tests/agents/README.md
-	python3 -B tests/agents/measure.py run
+	python3 -B tests/agents/measure.py run --cases changes
+	python3 -B tests/agents/measure.py run --cases changes --rules 1000
+	python3 -B tests/agents/measure.py run --cases harmless
 	python3 -B tests/agents/measure.py rate
 	python3 -B tests/agents/measure.py report
 
