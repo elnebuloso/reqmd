@@ -14,6 +14,12 @@ tools were rejected: `backlog decision list`. The file format: `docs/file-format
   tasks or commits; examples are made up.
 - **A changed command changes its descriptions too.** Whoever adds or changes a command adapts `src/agent-instructions.md` and
   `README.md` in the same commit. A test only notices a command that is missing in the instructions.
+- **What agents read is measured behaviour:** the output of `related --text`, the block of `reqmd init` and
+  `src/agent-instructions.md` decide what agents do and what they cost. Run `make search` after a change to the list, and
+  measure with `make measure-agents` before pushing if the wording or the steps change.
+- **Measuring agents costs money:** show the user the number of runs and the expected price before starting
+  `make measure-agents`, or `run` or `rate` of `tests/agents/measure.py`. Commit the cases and what counts as right before the
+  first run.
 - **Settle one decision at a time with the user.** Explain it in plain words with a short example, recommend one option and
   end with a single question. No list of open points at once.
 
