@@ -8,9 +8,12 @@ publish = false
 
 [dependencies]
 clap = { version = "4.6", features = ["derive"] }
+libc = "0.2"
+pulldown-cmark = { version = "0.13.6", default-features = false, features = ["html"] }
 rust-stemmers = { version = "2", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde-saphyr = { version = "3.2", default-features = false, features = ["deserialize", "comments"] }
+serde_json = "1"
 
 # The measurement of the search takes 25 seconds without it.
 [profile.dev]

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>reqmd</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="/logo.svg" alt="" width="34" height="34">
+      <strong>reqmd</strong>
+      <span class="dim" id="version"></span>
+    </div>
+    <nav id="views" aria-label="Views" hidden>
+      <button type="button" id="to-overview">Overview</button>
+      <button type="button" id="to-rules">Rules</button>
+    </nav>
+    <input type="search" id="query" aria-label="Search rules" placeholder="Search ID, title, text and tags" autocomplete="off" spellcheck="false" hidden>
+    <div class="tools">
+      <button type="button" id="to-problems" hidden></button>
+      <button type="button" id="theme">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <g class="sun"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"></path></g>
+          <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <p class="notice" id="trouble" role="alert" hidden></p>
+  <noscript><p class="notice">This page needs JavaScript. `reqmd list --full` prints the rules in a terminal.</p></noscript>
+
+  <main id="nothing" hidden>
+    <h1>No rules yet</h1>
+    <p>Each rule is a file in <code>.reqmd</code>. <code>reqmd agent-instructions</code> explains how to write the first one, and it appears here by itself.</p>
+  </main>
+
+  <main id="overview" hidden>
+    <div class="standing">
+      <h1 id="headline"></h1>
+      <div class="table">
+        <table>
+          <thead><tr>
+            <th scope="col">Domain</th><th scope="col" class="strokes" id="stroke"></th>
+            <th scope="col">Active</th><th scope="col">Planned</th><th scope="col">Retiring</th><th scope="col">No longer hold</th>
+          </tr></thead>
+          <tbody id="domains"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="needs" id="needs"></div>
+  </main>
+
+  <main id="rules" hidden>
+    <form id="filters" aria-label="Filters"></form>
+    <section id="list" aria-label="Rules">
+      <div class="shown">
+        <span id="shown" role="status"></span>
+        <button type="button" class="link" id="reset">Reset filters</button>
+        <button type="button" id="to-filters" aria-expanded="false" aria-controls="filters">Filters</button>
+      </div>
+      <ul id="rows"></ul>
+      <p id="none" hidden>No rule matches. Try fewer words, or reset the filters.</p>
+    </section>
+    <article id="detail" aria-label="Rule" tabindex="-1" hidden></article>
+  </main>
+</body>
+</html>

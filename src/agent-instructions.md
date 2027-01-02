@@ -19,6 +19,9 @@ come from a made-up library.
   `--search-words "renew, prolong"` also finds rules that use these words, as described below.
   Rules in force that name each other, in a relation or in the text, are always shown.
 
+`reqmd browser` shows all rules to the user as a page, with search and filters. It runs until it is stopped, so do not start it
+yourself: name the command if the user wants to look at the rules.
+
 If a change of behaviour goes against one, ask the user whether the rule changes too.
 
 ## Agree on domains first

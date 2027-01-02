@@ -1,3 +1,4 @@
+mod browser;
 mod change;
 mod check;
 mod create;
@@ -38,6 +39,8 @@ enum Command {
     AgentInstructions,
     /// Set up requirements in this folder and point agents to them in AGENTS.md
     Init,
+    /// Show the rules as a page in the browser, with search and filters, until Ctrl-C. Changes nothing
+    Browser(browser::BrowserArgs),
     #[command(flatten)]
     Project(ProjectCommand),
 }
@@ -221,6 +224,7 @@ fn run(command: Command, folder: &Path) -> Result<Output, String> {
             problems: Vec::new(),
         }),
         Command::Init => init::init(folder),
+        Command::Browser(args) => browser::run(&args, folder),
         Command::Project(command) => run_in_project(command, Project::load(folder)?),
     }
 }
@@ -487,6 +491,16 @@ fn render(project: &Project, requirement: &Requirement) -> String {
         lines.push(format!("tags: {}", header.tags.join(", ")));
     }
 
+    for (label, target) in links(project, requirement) {
+        let found = project.requirements.iter().find(|r| r.id == *target);
+        let target = found.map_or(format!("{target}  (not found)"), summary);
+        lines.push(format!("{label}: {target}"));
+    }
+    format!("{}\n\n{text}\n", lines.join("\n"))
+}
+
+/// The relations of a rule from both sides, each with its name.
+fn links<'a>(project: &'a Project, requirement: &'a Requirement) -> Vec<(&'static str, &'a Id)> {
     type Links = fn(&Requirement) -> &Vec<Id>;
     let kinds: [(&str, &str, Links); 3] = [
         ("exception to", "exception", |r| {
@@ -495,19 +509,14 @@ fn render(project: &Project, requirement: &Requirement) -> String {
         ("uses", "used by", |r| &r.header.relations.uses),
         ("replaces", "replaced by", |r| &r.header.replaces),
     ];
+    let mut found = Vec::new();
     for (label, reverse_label, links) in kinds {
-        for target in links(requirement) {
-            let found = project.requirements.iter().find(|r| r.id == *target);
-            let target = found.map_or(format!("{target}  (not found)"), summary);
-            lines.push(format!("{label}: {target}"));
-        }
-        for other in &project.requirements {
-            if links(other).contains(id) {
-                lines.push(format!("{reverse_label}: {}", summary(other)));
-            }
-        }
+        found.extend(links(requirement).iter().map(|id| (label, id)));
+        let others = project.requirements.iter();
+        let naming = others.filter(|other| links(other).contains(&requirement.id));
+        found.extend(naming.map(|other| (reverse_label, &other.id)));
     }
-    format!("{}\n\n{text}\n", lines.join("\n"))
+    found
 }
 
 fn summary(requirement: &Requirement) -> String {

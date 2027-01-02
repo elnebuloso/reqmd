@@ -19,8 +19,16 @@
   <a href="#install">Install</a> ·
   <a href="#first-steps">First steps</a> ·
   <a href="#work-with-agents">Work with agents</a> ·
+  <a href="#look-at-the-rules-in-the-browser">Browser</a> ·
   <a href="docs/file-format.md">File format</a>
 </p>
+
+<p align="center">
+  <img src="docs/images/browser-overview.png" width="900"
+       alt="reqmd browser: 982 rules hold and 14 are planned, a table counts them by domain and state, beside it a problem to fix and the planned rules">
+</p>
+
+<p align="center"><sub><code>reqmd browser</code> with a made-up set of 1000 rules</sub></p>
 
 ## Why
 
@@ -56,9 +64,10 @@ the same things, and 44 without them. Projects with a vocabulary of their own wi
 thing. [Results](tests/search/results.md) · [How it is measured](tests/search/README.md)
 
 - **Plain files:** one Markdown file per rule, versioned in Git, readable without the tool.
-- **Made for agents:** `reqmd init` tells them in `AGENTS.md` how to find, write and change rules.
+- **Made for agents, clear for people:** `reqmd init` tells agents in `AGENTS.md` how to find, write and change rules.
+  `reqmd browser` shows you what holds, what is planned and what needs fixing.
 - **Fits into a CI:** `reqmd check` reports broken files, and tests or code that name a rule that no longer holds.
-- **One program:** no server, no database, no account.
+- **One program:** nothing to host, no database, no account. The page in the browser is built in and works offline.
 
 This is an early version, and the file format and commands may still change.
 
@@ -197,6 +206,24 @@ in one step. Agents need `reqmd agent-instructions` only for more than that, suc
 instructions are part of the tool, so they always fit the installed version. The block itself does not change with an update:
 run `reqmd init` again to renew it. If your agent does not read `AGENTS.md`, point it to that file.
 
+## Look at the rules in the browser
+
+```sh
+reqmd browser
+```
+
+<img src="docs/images/browser-rules.png" width="900"
+     alt="The list of rules, with filters on the left and a rule on the right: its text, a scenario, why it exists and the rule it uses">
+
+This prints an address, by default `http://127.0.0.1:7376`, and serves a page there until you stop it with Ctrl-C. It changes
+nothing. The page shows what holds, what is planned and what `reqmd check` reports. You can search all rules, filter them by
+state, domain, kind and tag, and follow the relations from one rule to the next. Changed files show up within a minute.
+It is dark, a button switches to light and the browser remembers it.
+
+- **Port in use:** `reqmd` offers the next free one. `--port` sets another.
+- **Who can read the page:** only this machine. `--host 0.0.0.0` lets in everybody who reaches it over the network, without a
+  password and without encryption. Do not open the port to the internet.
+
 ## Commands
 
 | Command | What it does |
@@ -205,6 +232,7 @@ run `reqmd init` again to renew it. If your agent does not read `AGENTS.md`, poi
 | `reqmd agent-instructions` | Explain to a coding agent how to work with requirements |
 | `reqmd list` | List rules, by domain, tag or state; `--state active` leaves out rules that are `retiring` |
 | `reqmd show` | Print rules with their relations from both sides |
+| `reqmd browser` | Show the rules as a page in the browser, with search and filters |
 | `reqmd related` | Find the rules about the same thing as a rule or a draft, with `--search-words` also in other words; `--text` takes a new rule without a file and prints one line per rule |
 | `reqmd add` | Add a rule in one step, also with scenarios or in place of another, once the 3 closest ones are judged |
 | `reqmd create` | Add a rule from a file, for example with tags, once every related one is judged |
@@ -222,7 +250,8 @@ run `reqmd init` again to renew it. If your agent does not read `AGENTS.md`, poi
   contradiction. `reqmd` only makes sure that the closest rules it found were judged.
 - It does not manage tasks or plans.
 - It does not link rules to tests or code. It can only report wrong IDs in them.
-- It has no user interface, no MCP server and no import from other tools.
+- Its page in the browser only shows the rules, it does not change them.
+- It has no MCP server and no import from other tools.
 
 ## More
 
