@@ -75,7 +75,7 @@ enum ProjectCommand {
         /// An ID such as FR-LOAN-12, or a file such as draft.md with a rule that has no ID yet
         #[arg(required_unless_present = "text", conflicts_with = "text")]
         rule: Option<String>,
-        /// A new rule as text instead of a file, prints one line for each of the 30 closest rules
+        /// A new rule as text instead of a file, prints one line for each of the closest rules, up to 50
         #[arg(long)]
         text: Option<String>,
         /// Other names for the things in the rule, such as "voucher, cash, payout"
@@ -414,17 +414,23 @@ Then <...>\"          an example, more steps start with And
 
 /// Short, as an agent reads it before every new rule.
 fn related_to_text(project: &Project, text: &str, search_words: &str) -> Output {
-    let related = related::find(
-        project,
-        None,
-        &Header::default(),
-        text,
-        search_words,
-        &[],
-        related::SHORT,
-    );
-    let rules = related.matches.iter().chain(&related.neighbours);
-    let mut lines: String = rules.map(|rule| render_short(rule)).collect();
+    let no_fields = Header::default();
+    let closest = |words, most| related::find(project, None, &no_fields, text, words, &[], most);
+    let related = closest(search_words, related::SHORT);
+    let mut rules = related.matches;
+    rules.extend(related.neighbours);
+    if let Some(domain) = rules.first().map(|best| best.id.domain()) {
+        // A rule that stands against a change often shares its domain, but few words. Rare search words would push it
+        // back again.
+        let more = closest("", usize::MAX).matches.into_iter();
+        let same_domain = more.filter(|r| r.id.is_in_domain(&domain));
+        let missing: Vec<&Requirement> = same_domain
+            .filter(|r| !rules.iter().any(|shown| shown.id == r.id))
+            .take(related::SAME_DOMAIN)
+            .collect();
+        rules.extend(missing);
+    }
+    let mut lines: String = rules.iter().map(|rule| render_short(rule)).collect();
     if lines.is_empty() {
         lines += "no related rules\n";
     }

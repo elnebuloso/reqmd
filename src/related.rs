@@ -9,6 +9,8 @@ use crate::requirement::{Header, Id, Requirement, refers_to};
 pub const FULL: usize = 20;
 /// How many matches are shown with one line each.
 pub const SHORT: usize = 30;
+/// How many more of the domain of the best match follow them.
+pub const SAME_DOMAIN: usize = 20;
 
 pub struct Related<'a> {
     /// Best first.

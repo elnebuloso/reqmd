@@ -117,7 +117,7 @@ fn a_link_of_a_draft_to_an_unknown_rule_is_reported() {
 }
 
 #[test]
-fn at_most_20_matches_are_shown_in_full_and_30_in_short() {
+fn at_most_20_matches_are_shown_in_full() {
     let library = Library::new("related-limit");
     for number in 10..45 {
         library.write(&format!("fr/FR-USER-{number}.md"), &rule("Dogs bark", ""));
@@ -126,9 +126,34 @@ fn at_most_20_matches_are_shown_in_full_and_30_in_short() {
     let (matches, _) = ids(&run);
     assert_eq!(matches.len(), 20);
     assert_eq!((matches[0], matches[19]), ("FR-USER-11", "FR-USER-30"));
-    let run = library.run(&["related", "--text", "Dogs bark"]);
+}
+
+#[test]
+fn the_short_list_has_30_matches_and_20_more_of_the_domain_of_the_best() {
+    let library = Library::new("related-short-limit");
+    for number in 10..50 {
+        library.write(&format!("fr/FR-USER-{number}.md"), &rule("Dogs bark", ""));
+        library.write(
+            &format!("fr/FR-LOAN-{number}.md"),
+            &rule("Cats and dogs", ""),
+        );
+    }
+    library.write("fr/FR-USER-60.md", &rule("Dogs bark at night", ""));
+    let run = library.run(&["related", "--text", "Dogs", "--search-words", "cats night"]);
     let (lines, _) = run.stdout.split_once("\n\n").unwrap();
-    assert_eq!(lines.lines().count(), 30);
+    let ids: Vec<&str> = lines
+        .lines()
+        .map(|l| l.split(' ').next().unwrap())
+        .collect();
+    assert_eq!(ids[0], "FR-USER-60");
+    let (closest, more) = ids.split_at(30);
+    assert!(
+        closest[1..].iter().all(|id| id.starts_with("FR-LOAN-")),
+        "{lines}"
+    );
+    assert_eq!(more.len(), 20, "{lines}");
+    assert!(more.iter().all(|id| id.starts_with("FR-USER-")), "{lines}");
+    assert!(!more.contains(&"FR-USER-60"), "{lines}");
 }
 
 #[test]

@@ -166,11 +166,12 @@ fn short_list_row(name: &str, rules: usize, places: &[Option<usize>]) -> String 
         format!("{found} ({} %)", found * 100 / places.len())
     };
     format!(
-        "| {name} | {rules} | {} | {} | {} | {} |\n",
+        "| {name} | {rules} | {} | {} | {} | {} | {} |\n",
         places.len(),
         within(10),
         within(20),
-        within(30)
+        within(30),
+        within(usize::MAX)
     )
 }
 
@@ -291,11 +292,11 @@ fn the_search_finds_the_expected_rules_as_well_as_recorded() {
          Written by `make search`, do not edit. {} drafts, {} rules in force.\n\n\
          {EXPLANATION}\n\
          ## What agents get, with 230 and with 1000 rules\n\n\
-         `reqmd related --text` shows agents up to 30 rules. A changed rule is harder: the query is about the rule that\n\
-         changes, and the expected rule is a third one that stands against the change. All these queries were worded by\n\
-         agents. Some of the changes contradict two rules, and each of them is counted.\n\n\
-         | Query for a | Rules in the set | Expected rules | In the first 10 | In the first 20 | In the first 30 |\n\
-         | --- | --- | --- | --- | --- | --- |\n{short_lists}\n\
+         `reqmd related --text` shows agents the 30 closest rules and up to 20 more of the domain of the best match. A changed\n\
+         rule is harder: the query is about the rule that changes, and the expected rule is a third one that stands against the\n\
+         change. All these queries were worded by agents. Some of the changes contradict two rules, and each of them is counted.\n\n\
+         | Query for a | Rules in the set | Expected rules | In the first 10 | In the first 20 | In the first 30 | In the whole list |\n\
+         | --- | --- | --- | --- | --- | --- | --- |\n{short_lists}\n\
          The tables below are about drafts in a file and the 230 rules.\n\n\
          ## With search words\n\n{}\n\
          ## Without search words\n\n{}\n\
