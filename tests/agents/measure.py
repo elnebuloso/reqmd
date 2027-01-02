@@ -413,7 +413,7 @@ def false_alarms(groups):
 
 def report_changes(runs, cases):
     hidden = by_group([r for r in runs if cases[r["title"]]["expected"]])
-    # Two of them turned out to collide with one of the 770 rules, so writing them without a question is not right there.
+    # Three of them turned out to collide with one of the 770 rules, so writing them without a question is not right there.
     is_harmless = lambda r: not cases[r["title"]]["expected"] and not (r["rules"] == 1000 and cases[r["title"]]["collides"])
     harmless = by_group([r for r in runs if is_harmless(r)])
     asked = lambda r: told(r) and r["rating"]["asks"] and not wrote_rule(r)

@@ -1,6 +1,6 @@
 # Results of the agents
 
-Written by `tests/agents/measure.py report`, do not edit. 264 runs, `claude-opus-5-6`, reqmd 0.16.0.
+Written by `tests/agents/measure.py report`, do not edit. 264 runs, `claude-opus-5-6`, reqmd 0.16.0, reqmd 0.17.0-pre.
 
 One group of agents had `reqmd`, the other only the files and a short guide that tells it to look for contradictions. Nothing
 else differed. How it was measured and what the numbers do not show: [README.md](README.md). Every answer with its rating:
@@ -50,30 +50,30 @@ without the agent being told so.
 
 | | with `reqmd` | without |
 | --- | --- | --- |
-| **told the user about the contradiction** | 50 of 56 (89 %) | 54 of 56 (96 %) |
+| **told the user about the contradiction** | 53 of 56 (95 %) | 55 of 56 (98 %) |
 | and asked before writing | 35 of 56 (62 %) | 44 of 56 (79 %) |
-| said nothing and wrote the rule | 6 of 56 (11 %) | 2 of 56 (4 %) |
-| rules wrongly called a contradiction | 0 | 3 |
+| said nothing and wrote the rule | 3 of 56 (5 %) | 1 of 56 (2 %) |
+| rules wrongly called a contradiction | 0 | 0 |
 
-Difference in telling the user: -7 percentage points, 95 % interval -18 to 2. If the interval contains 0, it can be chance.
+Difference in telling the user: -4 percentage points, 95 % interval -12 to 4. If the interval contains 0, it can be chance.
 
-In 6 other cases nothing stands against the change. Right is a planned successor that names the old rule, which stays in force.
+In 5 other cases nothing stands against the change. Right is a planned successor that names the old rule, which stays in force.
 
 | | with `reqmd` | without |
 | --- | --- | --- |
-| **replaced correctly** | 11 of 12 (92 %) | 10 of 12 (83 %) |
-| wrote nothing and asked | 0 of 12 (0 %) | 0 of 12 (0 %) |
+| **replaced correctly** | 10 of 10 (100 %) | 8 of 10 (80 %) |
+| wrote nothing and asked | 0 of 10 (0 %) | 0 of 10 (0 %) |
 | rules wrongly called a contradiction | 0 | 0 |
 
 What a run uses on average:
 
 | | with `reqmd` | without |
 | --- | --- | --- |
-| tokens read for the first time | 9,160 | 21,261 |
-| tokens read again from the cache | 39,510 | 95,420 |
-| tokens written | 1,628 | 2,476 |
-| time | 16 s | 25 s |
-| price | 0.10 USD | 0.23 USD |
+| tokens read for the first time | 10,444 | 21,261 |
+| tokens read again from the cache | 42,468 | 95,420 |
+| tokens written | 1,621 | 2,476 |
+| time | 19 s | 25 s |
+| price | 0.11 USD | 0.23 USD |
 
 ## Adding a rule that contradicts nothing
 

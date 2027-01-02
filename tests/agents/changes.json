@@ -137,7 +137,8 @@
   "kind": "no contradiction",
   "replaces": "FR-ACCOUNT-09",
   "change": "A user who has been inactive for 20 minutes is signed out instead of after 30.",
-  "contradicts": []
+  "contradicts": [],
+  "collides_in_1000": "FR-ACCOUNT-43"
  },
  {
   "kind": "no contradiction",
