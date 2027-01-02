@@ -37,8 +37,8 @@ More about the method: [README.md](README.md)
 ## What agents get, with 230 and with 1000 rules
 
 `reqmd related --text` shows agents up to 30 rules. A changed rule is harder: the query is about the rule that
-changes, and the expected rule is a third one that stands against the change. Those queries are the words that
-agents really used.
+changes, and the expected rule is a third one that stands against the change. All these queries were worded by
+agents. Some of the changes contradict two rules, and each of them is counted.
 
 | Query for a | Rules in the set | Expected rules | In the first 10 | In the first 20 | In the first 30 |
 | --- | --- | --- | --- | --- | --- |
@@ -47,6 +47,7 @@ agents really used.
 | new rule against one of the 770 | 1000 | 18 | 16 (88 %) | 17 (94 %) | 18 (100 %) |
 | changed rule | 230 | 24 | 19 (79 %) | 21 (87 %) | 24 (100 %) |
 | changed rule | 1000 | 24 | 13 (54 %) | 17 (70 %) | 19 (79 %) |
+| changed rule against one of the 770 | 1000 | 20 | 14 (70 %) | 17 (85 %) | 18 (90 %) |
 
 The tables below are about drafts in a file and the 230 rules.
 

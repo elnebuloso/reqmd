@@ -234,6 +234,7 @@ fn the_search_finds_the_expected_rules_as_well_as_recorded() {
     let new_rules = queries_of(&drafts);
     let new_rules_against_others = queries_of(&read("tests/search/more/drafts.yaml"));
     let changes: Vec<Query> = read("tests/search/queries.yaml");
+    let changes_against_others: Vec<Query> = read("tests/search/more/queries.yaml");
     let mut short_lists = String::new();
     for (name, folder, rules, queries) in [
         ("new rule", small, 230, &new_rules),
@@ -246,6 +247,12 @@ fn the_search_finds_the_expected_rules_as_well_as_recorded() {
         ),
         ("changed rule", small, 230, &changes),
         ("changed rule", &large, 1000, &changes),
+        (
+            "changed rule against one of the 770",
+            &large,
+            1000,
+            &changes_against_others,
+        ),
     ] {
         let places = places_in_short_list(folder, queries);
         short_lists += &short_list_row(name, rules, &places);
@@ -285,8 +292,8 @@ fn the_search_finds_the_expected_rules_as_well_as_recorded() {
          {EXPLANATION}\n\
          ## What agents get, with 230 and with 1000 rules\n\n\
          `reqmd related --text` shows agents up to 30 rules. A changed rule is harder: the query is about the rule that\n\
-         changes, and the expected rule is a third one that stands against the change. Those queries are the words that\n\
-         agents really used.\n\n\
+         changes, and the expected rule is a third one that stands against the change. All these queries were worded by\n\
+         agents. Some of the changes contradict two rules, and each of them is counted.\n\n\
          | Query for a | Rules in the set | Expected rules | In the first 10 | In the first 20 | In the first 30 |\n\
          | --- | --- | --- | --- | --- | --- |\n{short_lists}\n\
          The tables below are about drafts in a file and the 230 rules.\n\n\

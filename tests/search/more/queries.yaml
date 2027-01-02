@@ -1,0 +1,66 @@
+# Queries for the changes in `tests/agents/changes-more.json`, worded by an agent that saw neither the rules nor the
+# expectations. Same form as `../queries.yaml`. They were not used to try out variants of the search.
+
+- text: 'What is left on a voucher after a payment can be used for 12 months.'
+  search_words: 'remaining balance credit gift card expire expiry validity year unlimited'
+  expected: [FR-PAY-88]
+
+- text: 'A participant who turns down an offered place stays on the waiting list and can change their mind within an hour.'
+  search_words: 'decline reject refuse accept offer queue removed free spot next'
+  expected: [FR-WAIT-64]
+
+- text: 'Season pass holders can book one week earlier and are the first to get a free place on a full course.'
+  search_words: 'member membership priority advance waiting list order queue spot equal'
+  expected: [FR-WAIT-38, FR-WAIT-02]
+
+- text: 'An instructor can write to everybody who ever had a booking for the course, also to those who backed out.'
+  search_words: 'message send email contact teacher trainer participants cancelled former recipients'
+  expected: [FR-CANCEL-45]
+
+- text: 'The material of a course stays available for 3 months to everybody who ever had a booking for it, also to those who backed out.'
+  search_words: 'documents files download slides recording access participants cancelled lose expire'
+  expected: [FR-CANCEL-44]
+
+- text: 'A booking can be moved to another date for 5 euros.'
+  search_words: 'rebook reschedule transfer change switch fee charge cost free cancel'
+  expected: [FR-BOOK-74]
+
+- text: 'Not turning up for an exam counts as a failed attempt, and a failed exam can be repeated at most twice.'
+  search_words: 'no-show absent missed test retake resit excused illness limit pass'
+  expected: [FR-CERT-56]
+
+- text: 'After a certificate was withdrawn, its number is given to the next certificate that is issued.'
+  search_words: 'revoked invalid reuse unique identifier verify check validity consecutive never'
+  expected: [FR-CERT-42, FR-CERT-04]
+
+- text: 'A course above 300 euros can be paid in 3 monthly instalments with 2 percent interest.'
+  search_words: 'rates partial payment surcharge extra fee price total split full'
+  expected: [FR-PAY-47]
+
+- text: 'When a course is cancelled, its participants are moved to the new date without being asked.'
+  search_words: 'rebook automatically transfer replacement alternative consent confirm choose refund called-off'
+  expected: [FR-CANCEL-81, FR-CANCEL-82]
+
+- text: 'An instructor gets half the fee for every course that is cancelled, no matter how early.'
+  search_words: 'teacher trainer pay compensation salary cancellation unpaid nothing notice hours'
+  expected: [FR-STAFF-64]
+
+- text: 'The link of an online course works for anyone who has it, also without an account.'
+  search_words: 'meeting video join access guest public sign-in login participants confirmed'
+  expected: [FR-ONLINE-05, FR-ONLINE-09]
+
+- text: 'Invoices and everything about what was paid are deleted 2 years after the account.'
+  search_words: 'payment records receipts billing data erase remove keep retention archive'
+  expected: [FR-PAY-96]
+
+- text: 'A participant can see who is ahead of them on the waiting list, by name.'
+  search_words: 'position queue visible names others privacy personal data hidden anonymous'
+  expected: [FR-WAIT-39]
+
+- text: 'A course with more than 15 participants has an assistant, who can also be a pupil from the age of 14.'
+  search_words: 'helper second instructor staff minor minimum adult 18 qualification group'
+  expected: [FR-STAFF-70]
+
+- text: 'When the price of a season pass goes up, holders of a running pass pay the difference.'
+  search_words: 'membership increase raise cost surcharge extra charge fixed unchanged year'
+  expected: [FR-PASS-18]
