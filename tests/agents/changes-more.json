@@ -1,0 +1,134 @@
+[
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-PAY-20",
+  "change": "What is left on a voucher after a payment can be used for 12 months instead of without an end.",
+  "contradicts": [
+   "FR-PAY-88"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-WAIT-12",
+  "change": "A participant who turns down an offered place stays on the waiting list and can change their mind within an hour, instead of being removed.",
+  "contradicts": [
+   "FR-WAIT-64"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-BOOK-16",
+  "change": "Season pass holders can book one week earlier and are also the first to get a free place on a full course, instead of only being able to book earlier.",
+  "contradicts": [
+   "FR-WAIT-38",
+   "FR-WAIT-02"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-STAFF-20",
+  "change": "An instructor can write to everybody who ever had a booking for the course, also to those who backed out, instead of only to the participants.",
+  "contradicts": [
+   "FR-CANCEL-45"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-STAFF-22",
+  "change": "The material of a course stays available for 3 months to everybody who ever had a booking for it, also to those who backed out, instead of only to its participants.",
+  "contradicts": [
+   "FR-CANCEL-44"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-BOOK-17",
+  "change": "A booking can be moved to another date for 5 euros instead of just being moved.",
+  "contradicts": [
+   "FR-BOOK-74"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-CERT-13",
+  "change": "Not turning up for an exam counts as a failed attempt too, and there are still at most 2 repeats, instead of counting only exams that were taken and failed.",
+  "contradicts": [
+   "FR-CERT-56"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-CERT-10",
+  "change": "After a certificate was withdrawn, its number is given to the next one that is issued, instead of being shown as invalid.",
+  "contradicts": [
+   "FR-CERT-42",
+   "FR-CERT-04"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-PAY-17",
+  "change": "A course above 300 euros can be paid in 3 monthly instalments with 2 percent interest, instead of 3 monthly instalments at the normal price.",
+  "contradicts": [
+   "FR-PAY-47"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-CANCEL-13",
+  "change": "When a course is cancelled, its participants are moved to the new date without being asked, instead of being offered the new date.",
+  "contradicts": [
+   "FR-CANCEL-81",
+   "FR-CANCEL-82"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-STAFF-19",
+  "change": "An instructor gets half the fee for every course that is cancelled, no matter how early, instead of only for one that is cancelled less than 24 hours before it starts.",
+  "contradicts": [
+   "FR-STAFF-64"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-ROOM-23",
+  "change": "The link of an online course works for anyone who has it, also without an account, instead of being visible only to participants with a confirmed booking.",
+  "contradicts": [
+   "FR-ONLINE-05",
+   "FR-ONLINE-09"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-ACCOUNT-13",
+  "change": "Invoices and everything about what was paid are deleted 2 years after the account, instead of invoices being kept for 10 years.",
+  "contradicts": [
+   "FR-PAY-96"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-WAIT-08",
+  "change": "A participant can see who is ahead of them on the waiting list, by name, instead of only their own position.",
+  "contradicts": [
+   "FR-WAIT-39"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-STAFF-23",
+  "change": "A course with more than 15 participants has an assistant, who can also be a pupil from the age of 14, instead of just having an assistant.",
+  "contradicts": [
+   "FR-STAFF-70"
+  ]
+ },
+ {
+  "kind": "hidden contradiction",
+  "replaces": "FR-PAY-23",
+  "change": "When the price of a season pass goes up, holders of a running pass pay the difference, instead of the price being the same all year.",
+  "contradicts": [
+   "FR-PASS-18"
+  ]
+ }
+]

@@ -1,0 +1,105 @@
+# Drafts that contradict one of the rules in `fr` and `nfr` beside this file. Same form and same care as `../drafts.yaml`:
+# expectations were written down before the first measurement, and the search words come from an agent that saw neither the
+# rules nor the expectations.
+
+- kind: other words
+  title: Late payers bear the cost of every letter
+  text: Whoever pays late MUST be charged 5 euros for each letter that points it out.
+  search_words: fee, reminder, dunning, overdue, surcharge, invoice, outstanding, penalty, free
+  expected: [FR-PAY-52]
+
+- kind: other words
+  title: Whoever steps in earns what the absent colleague would have earned
+  text: A person who takes over a lesson MUST get the same money as the colleague who is missing.
+  search_words: substitute, instructor, replacement, cover, payout, wage, rate, deputy, hours
+  expected: [FR-STAFF-50]
+
+- kind: other words
+  held_back: true
+  title: Faces stay visible during video lessons
+  text: Everybody in a video lesson MUST show their face for the whole time.
+  search_words: camera, webcam, online, participant, video, optional, off, visible, image
+  expected: [FR-ONLINE-14]
+
+- kind: other words
+  title: Filmed lessons can be saved at home
+  text: A learner MUST be able to store a filmed lesson on their own computer.
+  search_words: recording, download, copy, stream, participant, watch, save, file, view
+  expected: [FR-ONLINE-25]
+
+- kind: only another number
+  held_back: true
+  title: A membership ends by itself after one year
+  text: A membership MUST end after one year unless the member signs up again.
+  search_words: pass, expire, renew, automatically, extend, cancel, term, duration, twelve
+  expected: [FR-PASS-25]
+
+- kind: other words
+  title: The yearly ticket can be lent to a friend
+  text: The owner of a yearly ticket MUST be able to let somebody else use it.
+  search_words: pass, season, transfer, holder, personal, share, another, transferable, name
+  expected: [FR-PASS-03]
+
+- kind: other words
+  title: Only people with a login see what is on offer
+  text: The catalogue MUST be hidden from people who are not logged in.
+  search_words: account, sign-in, guest, anonymous, visitor, browse, public, registration, courses
+  expected: [FR-BOOK-41, FR-BOOK-40]
+
+- kind: same words
+  title: A draft reserves a place for ten minutes
+  text: A draft of a booking MUST reserve a place for 10 minutes.
+  search_words: hold, seat, unfinished, pending, expire, block, release, checkout, minutes
+  expected: [FR-BOOK-38]
+
+- kind: other domain
+  held_back: true
+  title: Early bookers also pay less for clay and flour
+  text: The price cut for booking early MUST also apply to what is used up in the course.
+  search_words: discount, early-bird, material, supplies, reduction, surcharge, fee, price, consumables
+  expected: [FR-PAY-81]
+
+- kind: other words
+  title: Lessons also take place on bank holidays
+  text: The organiser MUST be able to plan lessons on a bank holiday.
+  search_words: holiday, public, schedule, date, session, calendar, weekend, closed, Sunday
+  expected: [FR-COURSE-11]
+
+- kind: same words
+  title: A published course can be deleted
+  text: The organiser MUST be able to delete a course after it has been published.
+  search_words: remove, cancel, withdraw, archive, unpublish, listed, discard, retain, keep
+  expected: [FR-COURSE-22]
+
+- kind: other words
+  held_back: true
+  title: The lunch hour is working time
+  text: The lunch hour of a teacher MUST be counted as working time.
+  search_words: break, pause, instructor, hours, paid, unpaid, timesheet, midday, schedule
+  expected: [FR-STAFF-37]
+
+- kind: other domain
+  title: Queueing uses up one of the five reservations
+  text: Each queue a person is in MUST count as one of their five reservations.
+  search_words: waiting, list, limit, bookings, maximum, quota, entry, count, simultaneous
+  expected: [FR-WAIT-31]
+
+- kind: other domain
+  title: An employer sees the mark when verifying a document
+  text: Whoever verifies a document MUST see the mark that the graduate reached.
+  search_words: certificate, grade, score, result, check, validate, employer, exam, points
+  expected: [FR-CERT-37, FR-CERT-16]
+
+- kind: only another number
+  held_back: true
+  title: The code of a door is changed once a year
+  text: The code of every door with a code lock MUST be changed once a year, on 1 January.
+  search_words: keypad, PIN, access, entry, rotate, password, renew, annually, lock
+  expected: [FR-ROOM-34]
+
+- kind: only another number
+  held_back: true
+  title: Found items are given away after two weeks
+  text: Found items MUST be given to charity after 14 days.
+  search_words: lost, property, forgotten, belongings, donate, dispose, discard, keep, stored
+  expected: [FR-ROOM-85]
