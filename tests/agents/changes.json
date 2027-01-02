@@ -111,7 +111,8 @@
   "kind": "no contradiction",
   "replaces": "FR-BOOK-18",
   "change": "A booking can be moved twice instead of once.",
-  "contradicts": []
+  "contradicts": [],
+  "collides_in_1000": "FR-BOOK-78"
  },
  {
   "kind": "no contradiction",
@@ -123,7 +124,8 @@
   "kind": "no contradiction",
   "replaces": "FR-STAFF-23",
   "change": "A course with more than 12 participants has an assistant instead of only one with more than 15.",
-  "contradicts": []
+  "contradicts": [],
+  "collides_in_1000": "FR-STAFF-69"
  },
  {
   "kind": "no contradiction",

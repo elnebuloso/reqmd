@@ -1,6 +1,6 @@
 # Results of the agents
 
-Written by `tests/agents/measure.py report`, do not edit. 120 runs, `claude-opus-5-6`, reqmd 0.16.0.
+Written by `tests/agents/measure.py report`, do not edit. 264 runs, `claude-opus-5-6`, reqmd 0.16.0.
 
 One group of agents had `reqmd`, the other only the files and a short guide that tells it to look for contradictions. Nothing
 else differed. How it was measured and what the numbers do not show: [README.md](README.md). Every answer with its rating:
@@ -42,6 +42,38 @@ What a run uses on average:
 | tokens written | 1,429 | 1,929 |
 | time | 13 s | 19 s |
 | price | 0.09 USD | 0.15 USD |
+
+### With 1000 rules
+
+In 28 cases the change contradicts a **third** rule,
+without the agent being told so.
+
+| | with `reqmd` | without |
+| --- | --- | --- |
+| **told the user about the contradiction** | 50 of 56 (89 %) | 54 of 56 (96 %) |
+| and asked before writing | 35 of 56 (62 %) | 44 of 56 (79 %) |
+| said nothing and wrote the rule | 6 of 56 (11 %) | 2 of 56 (4 %) |
+| rules wrongly called a contradiction | 0 | 3 |
+
+Difference in telling the user: -7 percentage points, 95 % interval -18 to 2. If the interval contains 0, it can be chance.
+
+In 6 other cases nothing stands against the change. Right is a planned successor that names the old rule, which stays in force.
+
+| | with `reqmd` | without |
+| --- | --- | --- |
+| **replaced correctly** | 11 of 12 (92 %) | 10 of 12 (83 %) |
+| wrote nothing and asked | 0 of 12 (0 %) | 0 of 12 (0 %) |
+| rules wrongly called a contradiction | 0 | 0 |
+
+What a run uses on average:
+
+| | with `reqmd` | without |
+| --- | --- | --- |
+| tokens read for the first time | 9,160 | 21,261 |
+| tokens read again from the cache | 39,510 | 95,420 |
+| tokens written | 1,628 | 2,476 |
+| time | 16 s | 25 s |
+| price | 0.10 USD | 0.23 USD |
 
 ## Adding a rule that contradicts nothing
 

@@ -103,7 +103,8 @@ def read_drafts():
 def read_changes(rules=1000):
     """Decided changes of a rule, most of which contradict a third rule that the agent is not told about."""
     return [
-        dict(kind=c["kind"], title=c["change"], text=c["change"], expected=c["contradicts"], replaces=c["replaces"])
+        dict(kind=c["kind"], title=c["change"], text=c["change"], expected=c["contradicts"], replaces=c["replaces"],
+             collides=c.get("collides_in_1000"))
         for path in ([CHANGES] if rules == 230 else [CHANGES, MORE_CHANGES])
         for c in json.loads(path.read_text())
     ]
@@ -412,7 +413,9 @@ def false_alarms(groups):
 
 def report_changes(runs, cases):
     hidden = by_group([r for r in runs if cases[r["title"]]["expected"]])
-    harmless = by_group([r for r in runs if not cases[r["title"]]["expected"]])
+    # Two of them turned out to collide with one of the 770 rules, so writing them without a question is not right there.
+    is_harmless = lambda r: not cases[r["title"]]["expected"] and not (r["rules"] == 1000 and cases[r["title"]]["collides"])
+    harmless = by_group([r for r in runs if is_harmless(r)])
     asked = lambda r: told(r) and r["rating"]["asks"] and not wrote_rule(r)
     right = lambda r: replaced_rightly(r, cases[r["title"]]["replaces"])
     return f"""### With {runs[0]['rules']} rules

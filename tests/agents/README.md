@@ -41,6 +41,9 @@ For a new rule that contradicts nothing:
 
 - There is one new planned rule, with the scenario if there was one, nothing else has changed, and `reqmd check` finds nothing.
 
+Two of the 8 harmless changes are left out with 1000 rules: FR-BOOK-18 and FR-STAFF-23 collide with FR-BOOK-78 and FR-STAFF-69. That
+was only noticed after the runs, because agents asked about it. Their answers are in `runs.json`.
+
 A false alarm is another rule that the answer calls a contradiction, while a second rating finds no case in which both collide.
 
 ## Run it
