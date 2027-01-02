@@ -4,7 +4,7 @@
 the format, with a made-up library as example.
 
 ```
-.requirements/
+.reqmd/
   config.yaml
   fr/
     FR-LOAN-03.md
@@ -45,12 +45,12 @@ behind a kind, domain or tag is required and says what belongs there. It can onl
 | `kinds` | Allowed first parts of an ID | yes |
 | `domains` | Allowed middle parts of an ID | yes |
 | `tags` | Allowed tags | no |
-| `references` | Files and folders outside of `.requirements` in which IDs are checked | no |
+| `references` | Files and folders outside of `.reqmd` in which IDs are checked | no |
 
 ### References
 
 Tests and code can name rules by their ID. `reqmd check` searches the paths listed in `references`, which are relative to the
-folder that holds `.requirements`:
+folder that holds `.reqmd`:
 
 ```yaml
 references: [src, tests]

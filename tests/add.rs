@@ -30,7 +30,7 @@ fn added(library: &Library, options: &[&str]) -> String {
     let run = add(library, options);
     assert!(run.success, "{}{}", run.stdout, run.stderr);
     assert!(library.run(&["check"]).success);
-    library.read(".requirements/fr/FR-USER-02.md")
+    library.read(".reqmd/fr/FR-USER-02.md")
 }
 
 #[test]
@@ -66,7 +66,7 @@ fn a_title_that_yaml_would_change_is_put_in_quotes() {
         let args = [&ADD[..2], &[title.as_str()], &ADD[3..], &[LAST]].concat();
         let run = library.run(&args);
         assert!(run.success, "{}{}", run.stdout, run.stderr);
-        let rule = library.read(".requirements/fr/FR-USER-02.md");
+        let rule = library.read(".reqmd/fr/FR-USER-02.md");
         assert!(rule.contains(line), "{rule}");
         assert!(library.run(&["check"]).success);
     }
@@ -154,7 +154,7 @@ fn a_successor_leaves_the_old_rule_until_it_is_active() {
         "{}",
         run.stdout
     );
-    let rule = library.read(".requirements/fr/FR-USER-02.md");
+    let rule = library.read(".reqmd/fr/FR-USER-02.md");
     assert!(
         rule.contains("state: planned\nreplaces: [FR-USER-01]\n---\n"),
         "{rule}"
@@ -165,7 +165,7 @@ fn a_successor_leaves_the_old_rule_until_it_is_active() {
     refused(&library, &active, "--reason");
     let run = library.run(&[&active[..], &["--reason=Too strict"]].concat());
     assert!(run.success, "{}{}", run.stdout, run.stderr);
-    let old = library.read(".requirements/fr/FR-USER-01.md");
+    let old = library.read(".reqmd/fr/FR-USER-01.md");
     assert!(
         old.contains("state: replaced\nreason: 'Too strict'\n"),
         "{old}"

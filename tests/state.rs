@@ -22,7 +22,7 @@ fn rule(library: &Library, id: &str, title: &str, fields: &str) {
 }
 
 fn state(library: &Library, id: &str) -> String {
-    let file = library.read(&format!(".requirements/fr/{id}.md"));
+    let file = library.read(&format!(".reqmd/fr/{id}.md"));
     let line = file.lines().find(|line| line.starts_with("state:"));
     line.unwrap()["state: ".len()..].to_string()
 }
@@ -52,7 +52,7 @@ fn a_planned_rule_is_activated_or_discarded() {
     changed(&library, &["discard", "FR-LOAN-20", "--reason", "Too long"]);
     assert!(
         library
-            .read(".requirements/fr/FR-LOAN-20.md")
+            .read(".reqmd/fr/FR-LOAN-20.md")
             .contains("state: discarded\nreason: 'Too long'\n")
     );
     assert_check_is_clean(&library);
@@ -76,7 +76,7 @@ fn a_retired_rule_names_the_rules_in_force_that_still_refer_to_it() {
     let output = changed(&library, &["retire", "FR-LOAN-03", "--reason", "Unused"]);
     assert!(
         library
-            .read(".requirements/fr/FR-LOAN-03.md")
+            .read(".reqmd/fr/FR-LOAN-03.md")
             .contains("state: retired\nreason: 'Unused'\n")
     );
     for id in ["FR-LOAN-12", "FR-USER-01", "FR-USER-05"] {
@@ -125,7 +125,7 @@ fn the_last_activated_successor_replaces_the_old_rule() {
     assert_eq!(state(&library, "FR-USER-03"), "active");
     assert!(
         library
-            .read(".requirements/fr/FR-USER-01.md")
+            .read(".reqmd/fr/FR-USER-01.md")
             .contains("state: replaced\nreason: 'Split'\n")
     );
     assert_check_is_clean(&library);
@@ -144,7 +144,7 @@ fn discarding_the_last_missing_successor_replaces_the_old_rule() {
     assert_eq!(state(&library, "FR-USER-03"), "discarded");
     assert!(
         library
-            .read(".requirements/fr/FR-USER-01.md")
+            .read(".reqmd/fr/FR-USER-01.md")
             .contains("reason: 'Only adults'\n")
     );
     assert_check_is_clean(&library);
@@ -185,7 +185,7 @@ fn nothing_changes_while_the_project_is_ambiguous() {
 }
 
 fn reason_lines(library: &Library, id: &str) -> Vec<String> {
-    let file = library.read(&format!(".requirements/fr/{id}.md"));
+    let file = library.read(&format!(".reqmd/fr/{id}.md"));
     file.lines()
         .filter(|line| line.starts_with("reason:"))
         .map(str::to_string)
@@ -287,7 +287,7 @@ fn a_successor_of_a_rule_that_will_be_dropped_does_not_replace_it_too_early() {
 #[test]
 fn retiring_names_the_titles_and_the_configuration_that_refer_to_the_rule() {
     let library = Library::new("state-names");
-    let config = library.read(".requirements/config.yaml");
+    let config = library.read(".reqmd/config.yaml");
     library.write(
         "config.yaml",
         &config.replace("returning books", "returning books, see FR-LOAN-08"),

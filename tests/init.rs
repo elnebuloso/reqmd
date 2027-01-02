@@ -35,22 +35,22 @@ fn an_empty_folder_becomes_a_valid_project_and_a_second_run_changes_nothing() {
     let agents = library.read("AGENTS.md");
     assert!(agents.starts_with(START) && agents.ends_with(&format!("{END}\n")));
     assert!(agents.contains("reqmd agent-instructions"));
-    let config = library.read(".requirements/config.yaml");
+    let config = library.read(".reqmd/config.yaml");
     assert!(config.starts_with("schema: v1\n"));
     let check = library.run(&["check"]);
     assert!(check.success, "{}{}", check.stdout, check.stderr);
 
     init(&library);
     assert_eq!(library.read("AGENTS.md"), agents);
-    assert_eq!(library.read(".requirements/config.yaml"), config);
+    assert_eq!(library.read(".reqmd/config.yaml"), config);
 }
 
 #[test]
 fn an_existing_configuration_stays_as_it_is() {
     let library = Library::new("init-config");
-    let before = library.read(".requirements/config.yaml");
+    let before = library.read(".reqmd/config.yaml");
     init(&library);
-    assert_eq!(library.read(".requirements/config.yaml"), before);
+    assert_eq!(library.read(".reqmd/config.yaml"), before);
 }
 
 #[test]
@@ -94,7 +94,7 @@ fn broken_markers_are_refused_and_nothing_is_written() {
         assert!(!run.success);
         assert!(run.stderr.contains("AGENTS.md"), "{}", run.stderr);
         assert_eq!(library.read("AGENTS.md"), content);
-        assert!(!library.folder.join(".requirements").exists());
+        assert!(!library.folder.join(".reqmd").exists());
     }
 }
 
@@ -105,7 +105,7 @@ fn a_folder_inside_of_a_project_is_refused() {
     let run = library.run_in("src", &["init"]);
     assert!(!run.success);
     assert!(run.stderr.contains("belongs to"), "{}", run.stderr);
-    assert!(!library.folder.join("src/.requirements").exists());
+    assert!(!library.folder.join("src/.reqmd").exists());
 }
 
 #[test]
@@ -118,7 +118,7 @@ fn the_instructions_are_printed_without_a_project_and_their_example_is_valid() {
     let (example, _) = rest.split_once("```").unwrap();
     let draft: String = example.lines().map(|l| format!("{}\n", l.trim())).collect();
     init(&library);
-    let config = library.read(".requirements/config.yaml");
+    let config = library.read(".reqmd/config.yaml");
     let config = config.replace("domains: {}", "domains:\n  loan: Borrowing books");
     library.write("config.yaml", &config);
     fs::write(library.folder.join("draft.md"), draft).unwrap();

@@ -77,7 +77,7 @@ impl Library {
     pub fn new(name: &str) -> Self {
         let folder = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(name);
         let _ = fs::remove_dir_all(&folder);
-        fs::create_dir_all(folder.join(".requirements/fr")).unwrap();
+        fs::create_dir_all(folder.join(".reqmd/fr")).unwrap();
         let library = Library { folder };
         library.write("config.yaml", CONFIG);
         library.write("fr/FR-LOAN-03.md", EXTEND);
@@ -89,7 +89,7 @@ impl Library {
     }
 
     pub fn write(&self, path: &str, content: &str) {
-        fs::write(self.folder.join(".requirements").join(path), content).unwrap();
+        fs::write(self.folder.join(".reqmd").join(path), content).unwrap();
     }
 
     pub fn run(&self, args: &[&str]) -> Run {
@@ -111,7 +111,7 @@ impl Library {
 }
 
 impl Library {
-    /// Writes a draft beside `.requirements`.
+    /// Writes a draft beside `.reqmd`.
     pub fn draft(&self, fields: &str, text: &str) {
         let content = format!("---\n{fields}\n---\n{text}\n");
         fs::write(self.folder.join("draft.md"), content).unwrap();
@@ -132,7 +132,7 @@ impl Library {
 
     /// Path and content of every file of the project.
     pub fn requirements(&self) -> Vec<(PathBuf, String)> {
-        let folder = self.folder.join(".requirements/fr");
+        let folder = self.folder.join(".reqmd/fr");
         let mut files: Vec<PathBuf> = fs::read_dir(folder)
             .unwrap()
             .map(|entry| entry.unwrap().path())

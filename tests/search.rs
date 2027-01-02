@@ -118,16 +118,16 @@ fn all_rules(name: &str) -> PathBuf {
     let folder = Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
     let _ = fs::remove_dir_all(&folder);
     for kind in ["fr", "nfr"] {
-        let target = folder.join(".requirements").join(kind);
+        let target = folder.join(".reqmd").join(kind);
         fs::create_dir_all(&target).unwrap();
-        for source in ["tests/search/.requirements", "tests/search/more"] {
+        for source in ["tests/search/.reqmd", "tests/search/more"] {
             for file in fs::read_dir(Path::new(source).join(kind)).unwrap() {
                 let file = file.unwrap();
                 fs::copy(file.path(), target.join(file.file_name())).unwrap();
             }
         }
     }
-    let config = folder.join(".requirements/config.yaml");
+    let config = folder.join(".reqmd/config.yaml");
     fs::copy("tests/search/more/config.yaml", config).unwrap();
     folder
 }

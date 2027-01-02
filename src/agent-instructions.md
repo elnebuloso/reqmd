@@ -1,7 +1,7 @@
 # Working with requirements in reqmd
 
 A requirement is one rule about what the system does (`fr`) or how well it does it (`nfr`). Each rule is one Markdown file
-in `.requirements`, and its file name is its ID, such as `FR-LOAN-12`: the kind, the domain and a number. The examples here
+in `.reqmd`, and its file name is its ID, such as `FR-LOAN-12`: the kind, the domain and a number. The examples here
 come from a made-up library.
 
 `reqmd` shows you the rules a new one could contradict. Whether it does is for you to judge, and for the user to decide.
@@ -23,7 +23,7 @@ If a change of behaviour goes against one, ask the user whether the rule changes
 
 ## Agree on domains first
 
-`.requirements/config.yaml` lists the allowed kinds, domains and tags, each with a sentence that says what belongs there:
+`.reqmd/config.yaml` lists the allowed kinds, domains and tags, each with a sentence that says what belongs there:
 
 ```yaml
 domains:
@@ -60,7 +60,7 @@ If you find a rule in the list that cannot hold together with the new one, ask t
 
 **For a rule with a `rationale`, `tags` or `uses`** write a draft:
 
-1. Write a draft outside of `.requirements`, such as `draft.md`, in the language of the existing rules:
+1. Write a draft outside of `.reqmd`, such as `draft.md`, in the language of the existing rules:
 
    ```markdown
    ---

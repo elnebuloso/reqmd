@@ -26,7 +26,7 @@ pub struct Config {
     pub domains: BTreeMap<String, String>,
     #[serde(default, deserialize_with = "sentences")]
     pub tags: BTreeMap<String, String>,
-    /// Files and folders outside of `.requirements` in which IDs are checked.
+    /// Files and folders outside of `.reqmd` in which IDs are checked.
     #[serde(default)]
     pub references: Vec<String>,
 }
@@ -43,7 +43,7 @@ fn sentences<'de, D: Deserializer<'de>>(list: D) -> Result<BTreeMap<String, Stri
 
 #[derive(Clone)]
 pub struct Project {
-    /// The folder that holds `.requirements`.
+    /// The folder that holds `.reqmd`.
     pub folder: PathBuf,
     start: PathBuf,
     pub config_path: String,
@@ -58,7 +58,7 @@ impl Project {
     /// Loads the project that `start` lies in, from the nearest folder above that has requirements.
     pub fn load(start: &Path) -> Result<Self, String> {
         let root = find_root(start).ok_or(
-            "no `.requirements/config.yaml` in this folder or above, set up a project with `reqmd init`",
+            "no `.reqmd/config.yaml` in this folder or above, set up a project with `reqmd init`",
         )?;
         let show = |path: &Path| shown_from(start, path);
 
@@ -104,11 +104,11 @@ fn shown_from(start: &Path, path: &Path) -> String {
         .to_string()
 }
 
-/// The nearest `.requirements` in `start` or above.
+/// The nearest `.reqmd` in `start` or above.
 pub fn find_root(start: &Path) -> Option<PathBuf> {
     start
         .ancestors()
-        .map(|folder| folder.join(".requirements"))
+        .map(|folder| folder.join(".reqmd"))
         .find(|folder| folder.join("config.yaml").is_file())
 }
 

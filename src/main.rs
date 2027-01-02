@@ -160,7 +160,7 @@ struct AddArgs {
 
 #[derive(Args)]
 struct CreateArgs {
-    /// File with the new rule in the usual format, outside of .requirements
+    /// File with the new rule in the usual format, outside of .reqmd
     draft: PathBuf,
     /// Kind and domain of the new rule, such as FR-LOAN
     #[arg(long)]

@@ -90,7 +90,7 @@ The example is a made-up library. Set up requirements in the folder of your proj
 reqmd init
 ```
 
-Every rule belongs to a domain. Replace `domains: {}` in `.requirements/config.yaml` with your first one:
+Every rule belongs to a domain. Replace `domains: {}` in `.reqmd/config.yaml` with your first one:
 
 ```yaml
 domains:
@@ -112,7 +112,7 @@ the rule. No other rule exists yet, so there is nothing to judge:
 
 ```console
 $ reqmd create extend.md --prefix FR-LOAN --search-words "renew, prolong, period"
-created FR-LOAN-01: .requirements/fr/FR-LOAN-01.md
+created FR-LOAN-01: .reqmd/fr/FR-LOAN-01.md
 ```
 
 The second rule, `reserved.md`, is an exception to the first and not built yet:
@@ -157,7 +157,7 @@ Then run the command again with the list:
 
 ```console
 $ reqmd create reserved.md --prefix FR-LOAN --search-words "renew, hold, waiting" --review reserved.review.yaml
-created FR-LOAN-02: .requirements/fr/FR-LOAN-02.md
+created FR-LOAN-02: .reqmd/fr/FR-LOAN-02.md
 $ reqmd check
 no problems in 2 requirement(s)
 ```
@@ -166,7 +166,7 @@ The drafts and the list are no longer needed.
 
 ## Check IDs in tests and code
 
-Tests and code often name a rule by its ID. List the files and folders to search in `.requirements/config.yaml`, and
+Tests and code often name a rule by its ID. List the files and folders to search in `.reqmd/config.yaml`, and
 `reqmd check` also reports IDs there that do not exist or whose rule no longer holds:
 
 ```yaml

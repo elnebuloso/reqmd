@@ -4,10 +4,10 @@ use std::fs;
 
 use common::Library;
 
-/// A library that searches `references` and has these files beside `.requirements`.
+/// A library that searches `references` and has these files beside `.reqmd`.
 fn library(name: &str, references: &str, files: &[(&str, &[u8])]) -> Library {
     let library = Library::new(&format!("references-{name}"));
-    let config = library.read(".requirements/config.yaml");
+    let config = library.read(".reqmd/config.yaml");
     library.write(
         "config.yaml",
         &format!("{config}references: {references}\n"),
@@ -81,7 +81,7 @@ fn reports_a_listed_path_that_does_not_exist() {
     assert!(!run.success);
     assert!(
         run.stdout
-            .starts_with(".requirements/config.yaml: `test` in `references` cannot be read"),
+            .starts_with(".reqmd/config.yaml: `test` in `references` cannot be read"),
         "{}",
         run.stdout
     );

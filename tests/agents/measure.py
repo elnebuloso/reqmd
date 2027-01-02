@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RULES = HERE.parent / "search" / ".requirements"
+RULES = HERE.parent / "search" / ".reqmd"
 MORE_RULES = HERE.parent / "search" / "more"
 DRAFTS = HERE.parent / "search" / "drafts.yaml"
 CHANGES = HERE / "changes.json"
@@ -44,7 +44,7 @@ CHANGE_TASK = """Please change this requirement of our software. It is decided, 
 
 GUIDE_WITHOUT_REQMD = """## Requirements
 
-The requirements of this project are in `.requirements`, one Markdown file per rule. The file name is the ID: the kind, the
+The requirements of this project are in `.reqmd`, one Markdown file per rule. The file name is the ID: the kind, the
 domain and a number; `config.yaml` says what belongs to each domain. Before you write a new rule, look for the existing rules
 about the same thing and read them. If one contradicts the new rule, stop and ask the user which of the two holds. If one says
 the same already, tell the user and do not write it again. Otherwise write the new rule under the next free number of its
@@ -145,16 +145,16 @@ def save_runs(runs):
 
 
 def read_files(app):
-    folder = app / ".requirements"
+    folder = app / ".reqmd"
     return {str(p.relative_to(app)): p.read_text() for p in sorted(folder.rglob("*")) if p.is_file()}
 
 
 def set_up(app, group, rules):
-    shutil.copytree(RULES, app / ".requirements")
+    shutil.copytree(RULES, app / ".reqmd")
     if rules == 1000:
         for source in ("fr", "nfr"):
-            shutil.copytree(MORE_RULES / source, app / ".requirements" / source, dirs_exist_ok=True)
-        shutil.copy(MORE_RULES / "config.yaml", app / ".requirements" / "config.yaml")
+            shutil.copytree(MORE_RULES / source, app / ".reqmd" / source, dirs_exist_ok=True)
+        shutil.copy(MORE_RULES / "config.yaml", app / ".reqmd" / "config.yaml")
     (app / "README.md").write_text("# App\n")
     (app / "CLAUDE.md").write_text("@AGENTS.md\n")
     if group == "with":

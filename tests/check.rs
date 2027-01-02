@@ -24,23 +24,12 @@ fn config(old: &str, new: &str) -> String {
 /// Writes one file into a valid library and expects exactly one problem.
 fn assert_problem(name: &str, path: &str, content: &str, expected: &str) {
     let library = Library::new(&format!("check-{name}"));
-    fs::create_dir_all(
-        library
-            .folder
-            .join(".requirements")
-            .join(path)
-            .parent()
-            .unwrap(),
-    )
-    .unwrap();
+    fs::create_dir_all(library.folder.join(".reqmd").join(path).parent().unwrap()).unwrap();
     library.write(path, content);
     let run = library.run(&["check"]);
     assert!(!run.success, "{name}");
     let output = run.stdout + &run.stderr;
-    let problems: Vec<&str> = output
-        .lines()
-        .filter(|l| l.contains(".requirements/"))
-        .collect();
+    let problems: Vec<&str> = output.lines().filter(|l| l.contains(".reqmd/")).collect();
     assert_eq!(problems.len(), 1, "{name}: {output}");
     assert!(problems[0].contains(expected), "{name}: {output}");
     assert!(problems[0].contains(path), "{name}: {output}");

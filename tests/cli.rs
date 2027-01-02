@@ -100,11 +100,11 @@ fn unreadable_files_are_reported_and_the_others_still_shown() {
     library.write("fr/notes.md", "Some notes");
     let run = library.run(&["list"]);
     assert_eq!(run.stdout.lines().count(), 4);
-    assert!(run.stderr.contains(".requirements/fr/FR-LOAN-04.md: "));
+    assert!(run.stderr.contains(".reqmd/fr/FR-LOAN-04.md: "));
     assert!(run.stderr.contains("line 3"), "{}", run.stderr);
     assert!(
         run.stderr
-            .contains(".requirements/fr/notes.md: `notes` is not an ID")
+            .contains(".reqmd/fr/notes.md: `notes` is not an ID")
     );
     assert!(!run.success);
 }

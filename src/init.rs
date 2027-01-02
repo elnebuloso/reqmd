@@ -19,7 +19,7 @@ const END: &str = "<!-- REQMD GUIDELINES END -->";
 const GUIDELINES: &str = "
 ## Requirements
 
-The requirements of this project are in `.requirements` and managed with `reqmd`. Before you write or change one, or change
+The requirements of this project are in `.reqmd` and managed with `reqmd`. Before you write or change one, or change
 behaviour that one could describe, run this as your first step:
 
 ```sh
@@ -32,7 +32,7 @@ but adding or replacing a rule, such as retiring one, run `reqmd agent-instructi
 
 /// Sets up the project in `folder` and leaves alone what is there already.
 pub fn init(folder: &Path) -> Result<Output, String> {
-    let root = folder.join(".requirements");
+    let root = folder.join(".reqmd");
     if let Some(found) = find_root(folder).filter(|found| *found != root) {
         return Err(format!(
             "this folder belongs to the project with {}",
@@ -50,11 +50,11 @@ pub fn init(folder: &Path) -> Result<Output, String> {
     let mut lines = Vec::new();
     let config = root.join("config.yaml");
     if config.exists() {
-        lines.push(".requirements/config.yaml exists, left as it is");
+        lines.push(".reqmd/config.yaml exists, left as it is");
     } else {
-        fs::create_dir_all(&root).map_err(|e| format!(".requirements: {e}"))?;
+        fs::create_dir_all(&root).map_err(|e| format!(".reqmd: {e}"))?;
         write_new(&config, CONFIG)?;
-        lines.push("created .requirements/config.yaml, add domains before the first rule");
+        lines.push("created .reqmd/config.yaml, add domains before the first rule");
     }
     if after == before {
         lines.push("AGENTS.md is up to date");

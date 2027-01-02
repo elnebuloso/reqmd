@@ -93,7 +93,7 @@ fn a_judged_rule_is_written_unchanged_under_the_next_number() {
     assert!(run.success, "{}", run.stderr);
     assert!(run.stdout.contains("created FR-LOAN-32"), "{}", run.stdout);
     assert_eq!(
-        library.read(".requirements/fr/FR-LOAN-32.md"),
+        library.read(".reqmd/fr/FR-LOAN-32.md"),
         library.read("draft.md")
     );
     let check = library.run(&["check"]);
@@ -225,7 +225,7 @@ fn a_rationale_is_taken_over_from_the_draft() {
         "--search-words=law",
     ]);
     assert!(run.success, "{}", run.stderr);
-    let created = library.read(".requirements/fr/FR-USER-02.md");
+    let created = library.read(".reqmd/fr/FR-USER-02.md");
     assert!(
         created.contains("\nrationale: The law demands it\n"),
         "{created}"
@@ -246,6 +246,6 @@ fn search_words_are_needed_and_find_rules_but_do_not_get_into_the_new_one() {
     library.review(&[("FR-USER-01", "unrelated", "")]);
     let run = library.run(&[&words[..], &["--review", "list.yaml"]].concat());
     assert!(run.success, "{}", run.stderr);
-    let created = library.read(".requirements/fr/FR-USER-02.md");
+    let created = library.read(".reqmd/fr/FR-USER-02.md");
     assert_eq!(created, library.read("draft.md"));
 }

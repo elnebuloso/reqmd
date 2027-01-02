@@ -3,7 +3,7 @@
 `reqmd related` has to show the rules a new one could contradict, and a rule it does not show is easily overlooked. Here it is
 measured how well that works. The rules are about a made-up course booking, so everybody can repeat the measurement.
 
-- `.requirements/`: 230 rules. Try it yourself in this folder, for example with `reqmd related FR-CANCEL-01`.
+- `.reqmd/`: 230 rules. Try it yourself in this folder, for example with `reqmd related FR-CANCEL-01`.
 - `more/`: 770 more rules, so that a set of 1000 can be measured too, and its own `drafts.yaml`
   and `queries.yaml`. Five authors wrote them with
   different words for the same things. The 230 stay as they are, so that results can be compared.

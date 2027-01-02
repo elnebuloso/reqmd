@@ -34,7 +34,7 @@ fn an_existing_rule_finds_others_in_force_but_not_itself() {
             .contains("A reader can extend a loan before it is due.")
     );
 
-    let by_path = library.run(&["related", ".requirements/fr/FR-LOAN-12.md"]);
+    let by_path = library.run(&["related", ".reqmd/fr/FR-LOAN-12.md"]);
     assert_eq!(by_path.stdout, run.stdout);
 }
 

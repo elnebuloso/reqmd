@@ -48,7 +48,7 @@ fn a_planned_rule_is_replaced_at_once_and_needs_a_reason() {
     refused(&library, &["--reason", " "], "--reason");
     written(&library, &["--reason", "It's too long"]);
     assert_eq!(
-        library.read(".requirements/fr/FR-LOAN-20.md"),
+        library.read(".reqmd/fr/FR-LOAN-20.md"),
         "---
 title: A loan lasts four weeks
 state: replaced
@@ -65,10 +65,10 @@ A loan lasts four weeks.
 #[test]
 fn an_active_rule_stays_until_its_successor_is_active() {
     let library = library("replace-active", "planned", "FR-LOAN-12");
-    let before = library.read(".requirements/fr/FR-LOAN-12.md");
+    let before = library.read(".reqmd/fr/FR-LOAN-12.md");
     let output = written(&library, &[]);
     assert!(output.contains("FR-LOAN-12 stays `active`"), "{output}");
-    assert_eq!(library.read(".requirements/fr/FR-LOAN-12.md"), before);
+    assert_eq!(library.read(".reqmd/fr/FR-LOAN-12.md"), before);
     assert!(library.run(&["check"]).success);
 }
 
