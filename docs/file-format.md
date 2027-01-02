@@ -126,7 +126,8 @@ The files hold no dates, Git knows when a state changed.
 | `uses` | This rule builds on the other one, for example on a term it defines. |
 
 If a rule uses another one or is an exception to it, only its own file says so. `reqmd show` prints the relation for both. Two
-rules may use each other if each of them really builds on the other.
+rules may use each other if each of them really builds on the other. Exceptions must not run in a circle, not even over
+several rules, as no rule would be left that the others are an exception to.
 
 A rule that is `planned`, `active` or `retiring` can only refer to
 rules in one of these three states; one that no longer holds keeps its relations as they are. No rule refers to or replaces itself.

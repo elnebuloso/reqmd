@@ -316,6 +316,59 @@ fn reports_problems_of_the_fields() {
 }
 
 #[test]
+fn reports_a_circle_of_exceptions_once() {
+    let exception_to = |id: &str| {
+        rule(&format!(
+            "state: active\nrelations:\n  exception_to: [{id}]"
+        ))
+    };
+    assert_problem(
+        "circle-of-two",
+        "fr/FR-LOAN-03.md",
+        &exception_to("FR-LOAN-12"),
+        "circle: FR-LOAN-03 -> FR-LOAN-12 -> FR-LOAN-03,",
+    );
+
+    let library = Library::new("check-circle-of-three");
+    library.write("fr/FR-LOAN-03.md", &exception_to("FR-LOAN-07"));
+    library.write("fr/FR-LOAN-07.md", &exception_to("FR-LOAN-12"));
+    // Leads into the circle without being a part of it.
+    library.write("fr/FR-LOAN-01.md", &exception_to("FR-LOAN-03"));
+    let run = library.run(&["check"]);
+    assert!(!run.success);
+    assert_eq!(run.stdout.lines().count(), 1, "{}", run.stdout);
+    assert!(
+        run.stdout
+            .contains("circle: FR-LOAN-03 -> FR-LOAN-07 -> FR-LOAN-12 -> FR-LOAN-03,"),
+        "{}",
+        run.stdout
+    );
+}
+
+#[test]
+fn allows_circles_of_uses_and_of_rules_no_longer_in_force() {
+    let library = Library::new("check-allowed-circles");
+    for (id, other) in [("06", "07"), ("07", "06")] {
+        library.write(
+            &format!("fr/FR-LOAN-{id}.md"),
+            &rule(&format!(
+                "state: active\nrelations:\n  uses: [FR-LOAN-{other}]"
+            )),
+        );
+    }
+    for (id, other) in [("08", "09"), ("09", "08")] {
+        library.write(
+            &format!("fr/FR-LOAN-{id}.md"),
+            &rule(&format!(
+                "state: retired\nreason: R\nrelations:\n  exception_to: [FR-LOAN-{other}]"
+            )),
+        );
+    }
+    let run = library.run(&["check"]);
+    assert!(run.success, "{}", run.stdout);
+}
+
+#[test]
 fn reports_problems_of_the_links() {
     for (name, fields, expected) in [
         (

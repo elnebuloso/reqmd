@@ -1,4 +1,4 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, VecDeque};
 use std::path::Path;
 
 use crate::project::Project;
@@ -15,6 +15,7 @@ pub fn run(project: &Project) -> Vec<String> {
         }
         found.extend(fields(project, requirement));
         found.extend(links(project, requirement));
+        found.extend(circle(project, requirement));
         found.extend(replacing(project, requirement));
         problems.extend(
             found
@@ -161,6 +162,37 @@ fn links(project: &Project, requirement: &Requirement) -> Vec<String> {
         }
     }
     problems
+}
+
+/// Finds the shortest circle of exceptions in which `requirement` has the lowest ID, so that each is reported only once.
+fn circle(project: &Project, requirement: &Requirement) -> Option<String> {
+    if requirement.header.state.no_longer_holds() {
+        return None;
+    }
+    let mut paths = VecDeque::from([vec![requirement]]);
+    let mut seen = BTreeSet::new();
+    while let Some(path) = paths.pop_front() {
+        for id in &path[path.len() - 1].header.relations.exception_to {
+            if *id == requirement.id && path.len() > 1 {
+                let ids: Vec<String> = path.iter().map(|r| r.id.to_string()).collect();
+                return Some(format!(
+                    "`exception_to` runs in a circle: {} -> {id}, remove it from the rule that is no exception",
+                    ids.join(" -> ")
+                ));
+            }
+            let next = project
+                .requirements
+                .iter()
+                .find(|r| r.id == *id && !r.header.state.no_longer_holds());
+            if let Some(next) = next
+                && *id > requirement.id
+                && seen.insert(id)
+            {
+                paths.push_back([&path[..], &[next]].concat());
+            }
+        }
+    }
+    None
 }
 
 /// Returns the violations with their line, counted from the start of the text.
